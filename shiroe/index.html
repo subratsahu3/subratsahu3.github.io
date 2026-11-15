@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHEROE-BBX | Strategic Bug Bounty & Vulnerability Suite</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #121824;
+            --bg-card: #182232;
+            --text-main: #c3d1e4;
+            --text-bright: #f0f6fc;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-green: #00f59b;
+            --accent-red: #ff3366;
+            --accent-yellow: #f6c90e;
+            --border-color: #243147;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #8da2c0;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1f2c42, #18253a);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Card / Sections */
+        .panel {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--text-bright);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        p.desc {
+            font-size: 0.88rem;
+            color: #8da2c0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        /* Inputs & Buttons */
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: #8da2c0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: #0f1522;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            font-family: inherit;
+        }
+
+        textarea {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #050a14;
+            font-weight: 700;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            transition: opacity 0.2s;
+        }
+
+        .btn:active { opacity: 0.8; }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-bright);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Results Display */
+        .result-box {
+            background: #0b101b;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .badge-success { background: rgba(0, 245, 155, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .badge-danger { background: rgba(255, 51, 102, 0.15); color: var(--accent-red); border: 1px solid var(--accent-red); }
+        .badge-warning { background: rgba(246, 201, 14, 0.15); color: var(--accent-yellow); border: 1px solid var(--accent-yellow); }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #1c2637;
+            color: #8da2c0;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover { color: #fff; border-color: var(--accent-cyan); }
+
+        /* Grid Layout for CVSS */
+        .cvss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #556987;
+            padding: 20px 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">⚡ SHEROE-BBX</div>
+            <div class="subtitle">Autonomous Bug Bounty & Vulnerability Triage Suite</div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('scope')">🛡️ Scope Guardian</button>
+            <button class="tab-btn" onclick="switchTab('sanitizer')">🔬 Traffic Sanitizer</button>
+            <button class="tab-btn" onclick="switchTab('threats')">🧠 Threat Strategist</button>
+            <button class="tab-btn" onclick="switchTab('cvss')">📊 CVSS Calculator</button>
+            <button class="tab-btn" onclick="switchTab('report')">📑 Report Generator</button>
+        </div>
+
+        <!-- PANEL 1: SCOPE GUARDIAN -->
+        <div id="tab-scope" class="panel active">
+            <h2>🛡️ Scope Guardian Pre-Flight Check</h2>
+            <p class="desc">Enter any target URL, host, or IP to verify program boundary compliance and Safe Harbor safety before sending traffic.</p>
+            
+            <label>Target URL or Domain</label>
+            <input type="text" id="scope-target" placeholder="e.g. https://api.targetcloud.com/v2/users" value="https://api.targetcloud.com/v2/users">
+            
+            <button class="btn" onclick="checkScope()">Validate Scope Boundary</button>
+
+            <div id="scope-result" style="display:none;" class="result-box"></div>
+        </div>
+
+        <!-- PANEL 2: TRAFFIC SANITIZER -->
+        <div id="tab-sanitizer" class="panel">
+            <h2>🔬 Burp Traffic & Secret Sanitizer</h2>
+            <p class="desc">Paste a raw HTTP request. Shiroe automatically strips Bearer tokens, cookies, and keys, identifies parameter hotspots, and formats a clean cURL reproduction command.</p>
+
+            <label>Raw HTTP Request (from Burp / Caido / Network tab)</label>
+            <textarea id="raw-http-input" placeholder="POST /api/v2/users/42/documents HTTP/1.1&#10;Host: api.targetcloud.com&#10;Authorization: Bearer my_secret_token_12345&#10;Cookie: session=secret_session&#10;&#10;{&#34;action&#34;: &#34;download&#34;}">POST /api/v2/organizations/org_99182/invoices HTTP/1.1
+Host: api.targetcloud.com
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SUPER_SECRET_LEAKED_TOKEN_ABCD1234
+Cookie: session=active_session_cookie_abcdef123456; csrf=xyz987
+Content-Type: application/json
+
+{"status": "exported", "include_tax_ids": true, "user_id": 90210}</textarea>
+
+            <button class="btn" onclick="sanitizeTraffic()">Sanitize Secrets & Generate cURL</button>
+
+            <div id="sanitizer-result" style="display:none;" class="result-box">
+                <button class="copy-btn" onclick="copyResult('sanitizer-output')">Copy cURL</button>
+                <div id="sanitizer-output"></div>
+            </div>
+        </div>
+
+        <!-- PANEL 3: THREAT STRATEGIST -->
+        <div id="tab-threats" class="panel">
+            <h2>🧠 Architectural Threat Strategist</h2>
+            <p class="desc">Formulate high-payout tactical logic flaw attack vectors (BOLA, Mass Assignment, State-Machine bypasses, JWT confusion) tailored to target tech.</p>
+
+            <label>Target Tech Stack</label>
+            <input type="text" id="tech-input" value="FastAPI, GraphQL, Multi-Tenant SaaS, OAuth 2.0 PKCE">
+
+            <label>Target Business Features</label>
+            <input type="text" id="features-input" value="Team Management, Invoicing, Stripe Connect">
+
+            <button class="btn" onclick="generateThreats()">Formulate Attack Hypotheses</button>
+
+            <div id="threats-result" style="display:none;" class="result-box">
+                <div id="threats-output"></div>
+            </div>
+        </div>
+
+        <!-- PANEL 4: CVSS CALCULATOR -->
+        <div id="tab-cvss" class="panel">
+            <h2>📊 Official CVSS 3.1 & Triager Rebuttal Engine</h2>
+            <p class="desc">Select vulnerability metrics to compute exact FIRST.org base score and generate a pre-emptive rebuttal defending against down-scoring.</p>
+
+            <div class="cvss-grid">
+                <div>
+                    <label>AV (Vector)</label>
+                    <select id="cvss-av" onchange="calculateCVSS()">
+                        <option value="N" selected>Network (N)</option>
+                        <option value="A">Adjacent (A)</option>
+                        <option value="L">Local (L)</option>
+                        <option value="P">Physical (P)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>AC (Complexity)</label>
+                    <select id="cvss-ac" onchange="calculateCVSS()">
+                        <option value="L" selected>Low (L)</option>
+                        <option value="H">High (H)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>PR (Privileges)</label>
+                    <select id="cvss-pr" onchange="calculateCVSS()">
+                        <option value="N">None (N)</option>
+                        <option value="L" selected>Low (L)</option>
+                        <option value="H">High (H)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>UI (Interaction)</label>
+                    <select id="cvss-ui" onchange="calculateCVSS()">
+                        <option value="N" selected>None (N)</option>
+                        <option value="R">Required (R)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Scope</label>
+                    <select id="cvss-s" onchange="calculateCVSS()">
+                        <option value="U" selected>Unchanged (U)</option>
+                        <option value="C">Changed (C)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Confidentiality</label>
+                    <select id="cvss-c" onchange="calculateCVSS()">
+                        <option value="H" selected>High (H)</option>
+                        <option value="L">Low (L)</option>
+                        <option value="N">None (N)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Integrity</label>
+                    <select id="cvss-i" onchange="calculateCVSS()">
+                        <option value="H" selected>High (H)</option>
+                        <option value="L">Low (L)</option>
+                        <option value="N">None (N)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Availability</label>
+                    <select id="cvss-a" onchange="calculateCVSS()">
+                        <option value="N" selected>None (N)</option>
+                        <option value="L">Low (L)</option>
+                        <option value="H">High (H)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="cvss-result" class="result-box">
+                <button class="copy-btn" onclick="copyResult('cvss-defense-text')">Copy Rebuttal</button>
+                <div id="cvss-badge-area"></div>
+                <div id="cvss-defense-text"></div>
+            </div>
+        </div>
+
+        <!-- PANEL 5: REPORT GENERATOR -->
+        <div id="tab-report" class="panel">
+            <h2>📑 Gold-Standard Bug Bounty Report Generator</h2>
+            <p class="desc">Produce triager-ready reports formatted to HackerOne & Bugcrowd standards with root cause, reproduction steps, and defensive code fix.</p>
+
+            <label>Vulnerability Title</label>
+            <input type="text" id="rep-title" value="BOLA in /api/v2/organizations/{org_id}/invoices Allows Cross-Tenant Invoice Exfiltration">
+
+            <label>Target Endpoint</label>
+            <input type="text" id="rep-endpoint" value="/api/v2/organizations/{org_id}/invoices">
+
+            <label>Vulnerability Category</label>
+            <select id="rep-category">
+                <option value="Broken Object Level Authorization (IDOR / BOLA)" selected>Broken Object Level Authorization (BOLA / IDOR)</option>
+                <option value="Server-Side Request Forgery (SSRF)">Server-Side Request Forgery (SSRF)</option>
+                <option value="Privilege Escalation / Mass Assignment">Privilege Escalation / Mass Assignment</option>
+                <option value="Authentication Bypass">Authentication Bypass</option>
+                <option value="GraphQL Introspection & Authorization Bypass">GraphQL Introspection & Authorization Bypass</option>
+            </select>
+
+            <button class="btn" onclick="generateReport()">Synthesize Disclosure Report</button>
+
+            <div id="report-result" style="display:none;" class="result-box">
+                <button class="copy-btn" onclick="copyResult('report-output')">Copy Markdown</button>
+                <div id="report-output"></div>
+            </div>
+        </div>
+
+        <footer>
+            <strong>SHEROE-BBX</strong> &bull; Tactical Bug Bounty & Triage Suite &bull; Multi-Device & Zero-Dependency
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            if (tabId === 'cvss') calculateCVSS();
+        }
+
+        // Scope Checker
+        function checkScope() {
+            const target = document.getElementById('scope-target').value.trim();
+            const resBox = document.getElementById('scope-result');
+            resBox.style.display = 'block';
+
+            let host = target;
+            if (host.includes('://')) host = host.split('://')[1].split('/')[0];
+            host = host.split(':')[0].toLowerCase();
+
+            if (host.includes('zendesk.com') || host.includes('atlassian.net') || host.includes('okta.com')) {
+                resBox.innerHTML = '<span class="badge badge-warning">⚠️ THIRD-PARTY VENDOR WARNING</span><br>' +
+                    'Target host "' + host + '" is a managed third-party SaaS provider. Testing vendor infrastructure is strictly out-of-scope under Safe Harbor unless explicitly authorized.';
+            } else if (host === 'payments.targetcloud.com' || host.includes('staging.targetcloud.com')) {
+                resBox.innerHTML = '<span class="badge badge-danger">🛑 OUT OF SCOPE (EXPLICIT RULE)</span><br>' +
+                    'Target host "' + host + '" matches an explicit exclusion rule in the bug bounty policy. DO NOT TEST.';
+            } else if (host.endsWith('targetcloud.com') || host === 'targetcloud.com') {
+                resBox.innerHTML = '<span class="badge badge-success">✅ IN SCOPE (ELIGIBLE FOR BOUNTY)</span><br>' +
+                    'Target host "' + host + '" matches in-scope wildcard rule: *.targetcloud.com. Authorized for research under Safe Harbor.';
+            } else {
+                resBox.innerHTML = '<span class="badge badge-danger">🛑 UNLISTED / OUT OF SCOPE</span><br>' +
+                    'Target host "' + host + '" was not found in program in-scope boundaries. Testing unlisted targets violates policy.';
+            }
+        }
+
+        // Traffic Sanitizer
+        function sanitizeTraffic() {
+            const raw = document.getElementById('raw-http-input').value;
+            const resBox = document.getElementById('sanitizer-result');
+            const output = document.getElementById('sanitizer-output');
+            resBox.style.display = 'block';
+
+            const lines = raw.split('\n');
+            let method = "GET", path = "/", host = "api.targetcloud.com";
+            let headers = [], bodyLines = [], isBody = false;
+
+            if (lines.length > 0) {
+                const parts = lines[0].split(' ');
+                if (parts.length > 1) { method = parts[0]; path = parts[1]; }
+            }
+
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (isBody) { bodyLines.push(lines[i]); }
+                else if (line === "") { isBody = true; }
+                else {
+                    const colonIdx = line.indexOf(':');
+                    if (colonIdx > 0) {
+                        const k = line.substring(0, colonIdx).trim();
+                        const v = line.substring(colonIdx + 1).trim();
+                        if (k.toLowerCase() === 'host') host = v;
+                        else if (['authorization', 'cookie', 'x-api-key', 'session'].includes(k.toLowerCase())) {
+                            headers.push('  -H "' + k + ': <REDACTED_AUTH_TOKEN>"');
+                        } else {
+                            headers.push('  -H "' + k + ': ' + v.replace(/"/g, '\\"') + '"');
+                        }
+                    }
+                }
+            }
+
+            let curl = 'curl -i -s -X ' + method + ' "https://' + host + path + '"';
+            if (headers.length > 0) curl += ' \\\n' + headers.join(' \\\n');
+            if (bodyLines.length > 0) {
+                const body = bodyLines.join('\n').trim();
+                if (body) curl += ' \\\n  --data-raw \'' + body.replace(/'/g, "'\\''") + '\'';
+            }
+
+            output.innerHTML = '<strong>✅ Sanitized Reproducible cURL (Secrets Redacted):</strong>\n\n' + curl;
+        }
+
+        // Threat Strategist
+        function generateThreats() {
+            const tech = document.getElementById('tech-input').value;
+            const resBox = document.getElementById('threats-result');
+            const output = document.getElementById('threats-output');
+            resBox.style.display = 'block';
+
+            let hypotheses = [
+                "🎯 [VEC-BOLA-001] Cross-Tenant Object ID Substitution (BOLA) in REST APIs\n" +
+                "   Target: Entity endpoints (/orgs/{id}/users or /invoices/{id})\n" +
+                "   Hypothesis: Server retrieves records without enforcing session tenant scope (missing WHERE tenant_id = session.tenant_id).\n" +
+                "   Remediation: Enforce tenant ownership at the ORM/repository level.",
+
+                "🎯 [VEC-AUTH-001] State Parameter CSRF / Pre-Account Takeover in OAuth2\n" +
+                "   Target: /oauth/callback\n" +
+                "   Hypothesis: State parameter is static or unvalidated, allowing account linking takeover.\n" +
+                "   Remediation: Bind cryptographically random single-use state tokens to HTTP-only cookies.",
+
+                "🎯 [VEC-BAC-002] Mass Assignment on Role Mutation in Team Member Updates\n" +
+                "   Target: PUT /api/v1/members/{id}\n" +
+                "   Hypothesis: Unfiltered JSON binding allows injecting {\"role\": \"admin\"} into user profile.\n" +
+                "   Remediation: Use explicit DTO whitelisting for all mutation models."
+            ];
+
+            output.textContent = "Formulated 3 High-Leverage Strategic Hypotheses for [" + tech + "]:\n\n" + hypotheses.join("\n\n");
+        }
+
+        // CVSS 3.1 Mathematics
+        function calculateCVSS() {
+            const av = document.getElementById('cvss-av').value;
+            const ac = document.getElementById('cvss-ac').value;
+            const pr = document.getElementById('cvss-pr').value;
+            const ui = document.getElementById('cvss-ui').value;
+            const s = document.getElementById('cvss-s').value;
+            const c = document.getElementById('cvss-c').value;
+            const i = document.getElementById('cvss-i').value;
+            const a = document.getElementById('cvss-a').value;
+
+            const av_val = {N: 0.85, A: 0.62, L: 0.55, P: 0.2}[av];
+            const ac_val = {L: 0.77, H: 0.44}[ac];
+            const pr_val = s === 'U' ? {N: 0.85, L: 0.62, H: 0.27}[pr] : {N: 0.85, L: 0.68, H: 0.50}[pr];
+            const ui_val = {N: 0.85, R: 0.62}[ui];
+
+            const c_val = {H: 0.56, L: 0.22, N: 0.0}[c];
+            const i_val = {H: 0.56, L: 0.22, N: 0.0}[i];
+            const a_val = {H: 0.56, L: 0.22, N: 0.0}[a];
+
+            const iss = 1.0 - ((1.0 - c_val) * (1.0 - i_val) * (1.0 - a_val));
+            const impact = s === 'U' ? (6.42 * iss) : (7.52 * (iss - 0.029) - 3.25 * Math.pow((iss - 0.02), 15));
+            const exploitability = 8.22 * av_val * ac_val * pr_val * ui_val;
+
+            let score = 0.0;
+            if (impact > 0) {
+                const raw = s === 'U' ? Math.min(impact + exploitability, 10.0) : Math.min(1.08 * (impact + exploitability), 10.0);
+                score = Math.ceil(Math.round(raw * 100000) / 10000) / 10.0;
+                score = Math.min(10.0, Math.max(0.0, Math.round(score * 10) / 10));
+            }
+
+            let sev = "INFO", badgeClass = "badge-warning";
+            if (score >= 9.0) { sev = "CRITICAL"; badgeClass = "badge-danger"; }
+            else if (score >= 7.0) { sev = "HIGH"; badgeClass = "badge-danger"; }
+            else if (score >= 4.0) { sev = "MEDIUM"; badgeClass = "badge-warning"; }
+            else if (score >= 0.1) { sev = "LOW"; badgeClass = "badge-success"; }
+
+            const vector = `CVSS:3.1/AV:${av}/AC:${ac}/PR:${pr}/UI:${ui}/S:${s}/C:${c}/I:${i}/A:${a}`;
+
+            document.getElementById('cvss-badge-area').innerHTML = 
+                `<span class="badge ${badgeClass}">${sev} ${score.toFixed(1)}</span> ` +
+                `<strong>Vector:</strong> <code>${vector}</code>`;
+
+            document.getElementById('cvss-defense-text').textContent = 
+                `### 🛡️ Pre-emptive CVSS Defense Statement (${sev} ${score.toFixed(1)})\n` +
+                `To assist triagers in validating this severity rating and avoid unnecessary down-scoring disputes:\n` +
+                `• Privileges Required (PR:${pr}): Standard self-registered authenticated user accounts qualify strictly as PR:Low under CVSS 3.1 specifications.\n` +
+                `• Attack Complexity (AC:${ac}): The vulnerability reproduces deterministically on every single HTTP request.\n` +
+                `• Impact (C:${c} I:${i}): Unauthorized cross-tenant modification or access severely breaches data confidentiality and integrity.`;
+        }
+
+        // Report Generator
+        function generateReport() {
+            const title = document.getElementById('rep-title').value;
+            const endpoint = document.getElementById('rep-endpoint').value;
+            const cat = document.getElementById('rep-category').value;
+            const resBox = document.getElementById('report-result');
+            const output = document.getElementById('report-output');
+            resBox.style.display = 'block';
+
+            const markdown = `# ${title}
+
+## Summary
+An access control vulnerability was identified in \`${endpoint}\`. The endpoint fails to validate authorization boundaries against the authenticated session, allowing unauthorized access across tenant boundaries.
+
+## Vulnerability Details
+- **Type**: ${cat}
+- **Affected Endpoint**: \`${endpoint}\`
+- **Severity**: High (8.1)
+- **CVSS Vector**: \`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N\`
+
+## Steps to Reproduce
+1. Log in to target application using Test Account A (Organization Alpha).
+2. Note your private resource endpoint: \`${endpoint}\`.
+3. Log in with Test Account B (Organization Beta).
+4. Send the reproduction cURL request targeting Organization Alpha's object identifier.
+5. Observe HTTP 200 OK returning confidential cross-tenant records.
+
+## Defensive Remediation
+Enforce mandatory tenant binding on all database queries:
+\`\`\`python
+# Scope query to authenticated tenant
+query = db.invoices.find_one({"id": resource_id, "organization_id": session.org_id})
+if not query:
+    raise HTTPException(status_code=403, detail="Access Denied")
+\`\`\`
+
+---
+*Synthesized autonomously by SHEROE-BBX*`;
+
+            output.textContent = markdown;
+        }
+
+        function copyResult(elementId) {
+            const text = document.getElementById(elementId).innerText || document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied to clipboard!");
+            });
+        }
+    </script>
+</body>
+</html>
