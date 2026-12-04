@@ -365,15 +365,16 @@
     }
     .liquid-card:hover::before { opacity: 1; }
 
-    /* Smooth Scroll-Reveal Physics */
+    /* Smooth Scroll-Reveal Physics (Slow-In Slow-Out + Follow-Through Spring) */
     .reveal {
       opacity: 0;
-      transform: translateY(26px) scale(0.985);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 26px, 0) scale(0.975);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.34, 1.38, 0.64, 1);
+      will-change: transform, opacity;
     }
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .eyebrow {
@@ -961,7 +962,8 @@
       border-color: var(--jc, var(--accent));
       box-shadow: 0 0 18px var(--js, var(--accent-soft));
     }
-    .jutsu-btn:active { transform: scale(0.95); }
+    .jutsu-btn:active { transform: scale3d(1.07, 0.9, 1); }
+    .jutsu-btn.hidden-pill { display: none; }
 
     /* Animated AI Chat Bubbles & Code Blocks */
     @keyframes msgPopIn {
@@ -1226,18 +1228,17 @@
         <span style="font-family:var(--mono); font-size:0.78rem; color:var(--muted);">Senku AI · Sheroe AI · AgentOps DAG · Windows PowerShell 7.4</span>
       </div>
 
-      <div class="anime-arsenal liquid-card">
-        <div class="arsenal-label"><span class="eyebrow-dot"></span> ANIME COMBAT &amp; ILLUSION ENGINE // SELECT TECHNIQUE</div>
-        <div class="arsenal-btns">
-          <button class="jutsu-btn" style="--jc:#ff2a3c;--js:rgba(255,42,60,0.45)" onclick="castTechnique('bankai')">⚔️ Bankai Blast</button>
-          <button class="jutsu-btn" style="--jc:#c084fc;--js:rgba(192,132,252,0.45)" onclick="castTechnique('aizen')">🌀 Aizen Illusion</button>
-          <button class="jutsu-btn" style="--jc:#3b82f6;--js:rgba(59,130,246,0.45)" onclick="castTechnique('madara')">☄️ Madara Meteor</button>
-          <button class="jutsu-btn" style="--jc:#ef4444;--js:rgba(239,68,68,0.45)" onclick="castTechnique('itachi')">🐦‍⬛ Itachi Crows</button>
-          <button class="jutsu-btn" style="--jc:#00f0ff;--js:rgba(0,240,255,0.45)" onclick="castTechnique('kakashi')">⚡ Kakashi Raikiri</button>
-          <button class="jutsu-btn" style="--jc:#38bdf8;--js:rgba(56,189,248,0.45)" onclick="castTechnique('samurai')">🗡️ Samurai Slash</button>
-          <button class="jutsu-btn" style="--jc:#facc15;--js:rgba(250,204,21,0.45)" onclick="castTechnique('kunai')">🔱 Kunai Cut</button>
-          <button class="jutsu-btn" style="--jc:#ff8c00;--js:rgba(255,140,0,0.45)" onclick="castTechnique('naruto')">🌪️ Sage Jutsu</button>
+      <div class="anime-arsenal liquid-card" id="anime-arsenal">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; flex-wrap:wrap; gap:8px;">
+          <div class="arsenal-label"><span class="eyebrow-dot"></span> BLEACH &amp; NARUTO ALL-CHARACTER VFX // SELECT OR RUN IN SHELL</div>
+          <div class="vfx-filter-tabs" id="main-roster-tabs">
+            <button class="vfx-ftab active" onclick="filterRosterBar('all', this, document.getElementById('anime-arsenal'))">All (20)</button>
+            <button class="vfx-ftab" onclick="filterRosterBar('bleach', this, document.getElementById('anime-arsenal'))">Bleach All (8)</button>
+            <button class="vfx-ftab" onclick="filterRosterBar('naruto', this, document.getElementById('anime-arsenal'))">Naruto All (10)</button>
+            <button class="vfx-ftab" onclick="filterRosterBar('shinobi', this, document.getElementById('anime-arsenal'))">Samurai &amp; Kunai</button>
+          </div>
         </div>
+        <div class="arsenal-btns" id="main-roster-btns" style="width:100%;"></div>
       </div>
 
       <div class="workstation-grid">
@@ -1413,7 +1414,7 @@
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="https://subratsahu3.github.io/isomorph/" target="_blank" class="btn-pill primary">Open ISOMORPH ↗</a>
-            <a href="systems/index.html" class="btn-pill">10 Systems Lab ↗</a>
+            <a href="systems/index.html?fx=madara" target="_blank" class="btn-pill">10 Systems Lab ↗</a>
           </div>
         </div>
         <div class="feature-mockup">
@@ -1458,9 +1459,14 @@
 
       <div class="arcade-wrap liquid-card">
         <div class="arcade-hud">
-          <span>DESTRUCTIBLE TEXT MATRIX // <strong id="arcade-mode" style="color:var(--accent-alt);">AUTO-PILOT ACTIVE</strong></span>
+          <span>SHIROE WATCHING // <strong id="arcade-mode" style="color:var(--accent-alt);">AUTO-PILOT ACTIVE</strong></span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button class="q-chip" onclick="resetArcade('SHIROE WATCHING')">👁 Shiroe Watching</button>
+            <button class="q-chip" onclick="resetArcade('VILLAIN IN MASK')">🎭 Villain Mask</button>
+            <button class="q-chip" onclick="resetArcade('AI THAT SHIPS')">🚀 AI Ships</button>
+            <button class="q-chip" onclick="resetArcade()">↻ Reset</button>
+          </div>
           <span>SCORE: <strong id="arcade-score" style="color:#fff;">0</strong> &nbsp;|&nbsp; BRICKS LEFT: <strong id="arcade-left" style="color:var(--accent);">--</strong></span>
-          <button class="q-chip" onclick="resetArcade()">↻ Reset Matrix</button>
         </div>
         <canvas id="arcade-canvas" width="1040" height="300"></canvas>
       </div>
@@ -1506,8 +1512,8 @@
     <footer>
       <span>© 2026 Subrat Sahu (@subratsahu3) · The Villain in Mask (仮面の策士)</span>
       <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
-        <a href="systems/index.html">10 Systems Lab ↗</a>
-        <a href="shiroe/index.html">Sheroe BBX Suite ↗</a>
+        <a href="systems/index.html?fx=madara" target="_blank">10 Systems Lab ↗</a>
+        <a href="shiroe/index.html?fx=kakashi" target="_blank">Sheroe BBX Suite ↗</a>
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
@@ -1593,11 +1599,23 @@
       playSfx(theme === 'naruto' ? 680 : theme === 'aizen' ? 520 : 420, 0.1, 'triangle');
     }
 
+    function initMainRoster() {
+      const box = document.getElementById('main-roster-btns');
+      const roster = window.ANIME_ROSTER || {};
+      if (!box) return;
+      box.innerHTML = Object.entries(roster).map(([id, m]) =>
+        `<button class="jutsu-btn" data-vfx-group="${m.group}" style="--jc:${m.color};--js:${m.color}66" onclick="castTechnique('${id}')">${m.label}</button>`
+      ).join('');
+    }
+    initMainRoster();
+
     function castTechnique(tech) {
-      if (tech === 'bankai' || tech === 'itachi') setAnimeTheme('noir', null, true);
-      else if (tech === 'aizen' || tech === 'madara' || tech === 'kakashi' || tech === 'samurai') setAnimeTheme('aizen', null, true);
-      else if (tech === 'naruto' || tech === 'kunai') setAnimeTheme('naruto', null, true);
-      if (window.triggerAnimeVfx) window.triggerAnimeVfx(tech);
+      const k = String(tech || 'ichigo').toLowerCase();
+      if (['ichigo', 'bankai', 'itachi', 'yamamoto', 'urahara', 'guy'].some(x => k.includes(x))) setAnimeTheme('noir', null, true);
+      else if (['aizen', 'madara', 'kakashi', 'sasuke', 'pain', 'byakuya', 'hitsugaya', 'samurai'].some(x => k.includes(x))) setAnimeTheme('aizen', null, true);
+      else setAnimeTheme('naruto', null, true);
+      if (window.triggerAnimeVfx) return window.triggerAnimeVfx(k);
+      return k;
     }
 
     // Active Nav ScrollSpy
@@ -1618,7 +1636,7 @@
     // --- 4. CURSOR + 3D PORTRAIT TILT + LIQUID CARD SPOTLIGHT ---
     const cDot = document.getElementById('cursor-dot');
     const cRing = document.getElementById('cursor-ring');
-    let mx = -200, my = -200, rx = -200, ry = -200;
+    let mx = -200, my = -200, rx = -200, ry = -200, lastCurTs = 0;
 
     window.addEventListener('mousemove', (e) => {
       mx = e.clientX; my = e.clientY;
@@ -1633,54 +1651,72 @@
         if (my >= pr.top - 100 && my <= pr.bottom + 100) {
           const dx = (mx - (pr.left + pr.width / 2)) / pr.width;
           const dy = (my - (pr.top + pr.height / 2)) / pr.height;
-          profileOrb.style.transform = `rotateY(${dx * 14}deg) rotateX(${-dy * 14}deg)`;
+          profileOrb.style.transform = `perspective(800px) rotateY(${dx * 14}deg) rotateX(${-dy * 14}deg)`;
         }
       }
     });
-    function animCursor() {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    function animCursor(now) {
+      const dt = lastCurTs ? Math.min(2.2, (now - lastCurTs) / 16.667) : 1;
+      lastCurTs = now;
+      const ease = 1 - Math.pow(1 - 0.19, dt);
+      rx += (mx - rx) * ease; ry += (my - ry) * ease;
       cRing.style.left = rx + 'px'; cRing.style.top = ry + 'px';
       requestAnimationFrame(animCursor);
     }
-    animCursor();
+    requestAnimationFrame(animCursor);
 
-    // --- 5. AMBIENT COSMIC / SAKURA EMBER FIELD + ORBITAL PORTRAIT PARTICLES ---
+    // --- 5. DT-NORMALIZED AMBIENT EMBER FIELD + HIDPI ORBITAL PORTRAIT PARTICLES ---
     const aB = document.getElementById('ambient-canvas');
     const aBCtx = aB.getContext('2d');
-    let cw = aB.width = window.innerWidth, ch = aB.height = window.innerHeight;
-    window.addEventListener('resize', () => { cw = aB.width = window.innerWidth; ch = aB.height = window.innerHeight; });
+    let cw = window.innerWidth, ch = window.innerHeight, bgDpr = 1;
+    function resizeAmbient() {
+      bgDpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth; ch = window.innerHeight;
+      aB.width = Math.floor(cw * bgDpr); aB.height = Math.floor(ch * bgDpr);
+      aBCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
+    }
+    resizeAmbient();
+    window.addEventListener('resize', resizeAmbient);
 
     const bgDots = [];
     for (let i = 0; i < (window.innerWidth > 768 ? 50 : 20); i++) {
       bgDots.push({
         x: Math.random() * cw, y: Math.random() * ch,
         vx: (Math.random() - 0.5) * 0.35, vy: -0.2 - Math.random() * 0.45,
-        r: Math.random() * 1.9 + 0.7, petal: i % 4 === 0, angle: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.025
+        r: Math.random() * 1.9 + 0.7, petal: i % 4 === 0, angle: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.025,
+        phase: Math.random() * 6.28
       });
     }
 
     const pCanvas = document.getElementById('portrait-aura-canvas');
     const pCtx = pCanvas.getContext('2d');
-    pCanvas.width = 440; pCanvas.height = 365;
+    const pDpr = Math.min(window.devicePixelRatio || 1, 2);
+    pCanvas.width = Math.floor(440 * pDpr); pCanvas.height = Math.floor(365 * pDpr);
+    pCtx.setTransform(pDpr, 0, 0, pDpr, 0, 0);
     const auraSparks = Array.from({ length: 46 }, (_, idx) => ({
       angle: (idx / 46) * Math.PI * 2,
       radius: 148 + Math.random() * 44,
       speed: (idx % 2 === 0 ? 1 : -1) * (0.004 + Math.random() * 0.006),
       size: Math.random() * 2.2 + 1,
-      driftY: (Math.random() - 0.5) * 28,
       accent: idx % 3 === 0
     }));
 
+    let lastAmbTs = 0;
     function drawAmbientAndAura(ts) {
+      const dt = lastAmbTs ? Math.min(2.2, (ts - lastAmbTs) / 16.667) : 1;
+      lastAmbTs = ts;
       aBCtx.clearRect(0, 0, cw, ch);
       for (const p of bgDots) {
-        p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+        p.phase += 0.03 * dt;
+        p.x += (p.vx + Math.sin(p.phase) * 0.16) * dt;
+        p.y += p.vy * dt;
+        p.angle += p.spin * dt;
         if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
         if (p.petal) {
           aBCtx.save();
           aBCtx.translate(p.x, p.y); aBCtx.rotate(p.angle);
           aBCtx.beginPath(); aBCtx.ellipse(0, 0, p.r * 2.1, p.r * 0.9, 0, 0, Math.PI * 2);
-          aBCtx.fillStyle = currentAccentHex; aBCtx.globalAlpha = 0.32; aBCtx.fill();
+          aBCtx.fillStyle = currentAccentHex; aBCtx.globalAlpha = 0.34; aBCtx.fill();
           aBCtx.restore();
         } else {
           aBCtx.beginPath(); aBCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -1689,21 +1725,20 @@
       }
       aBCtx.globalAlpha = 1;
 
-      // Orbital energy sparks + scroll scatter burst around Portrait Orb
       pCtx.clearRect(0, 0, 440, 365);
       const s = Math.min(1, window.scrollY / 380);
+      pCtx.save();
+      pCtx.globalCompositeOperation = 'lighter';
       for (const sp of auraSparks) {
-        sp.angle += sp.speed;
+        sp.angle += sp.speed * dt;
         const rad = sp.radius + s * 110;
         const x = 220 + Math.cos(sp.angle) * rad;
         const y = 182 + Math.sin(sp.angle) * rad - s * 75;
-        pCtx.globalAlpha = Math.max(0.15, (1 - s) * 0.85);
+        pCtx.globalAlpha = Math.max(0.15, (1 - s) * 0.88);
         pCtx.fillStyle = sp.accent ? currentAccentHex : '#00f0ff';
-        pCtx.shadowColor = sp.accent ? currentAccentHex : '#00f0ff';
-        pCtx.shadowBlur = 8;
         pCtx.beginPath(); pCtx.arc(x, y, sp.size, 0, Math.PI * 2); pCtx.fill();
       }
-      pCtx.shadowBlur = 0; pCtx.globalAlpha = 1;
+      pCtx.restore();
       requestAnimationFrame(drawAmbientAndAura);
     }
     requestAnimationFrame(drawAmbientAndAura);
@@ -1832,18 +1867,12 @@
       addAiMsg('user', escapeHtml(prompt));
       aiHistory.push({ role: 'user', text: prompt });
 
-      // Detect natural-language Anime Combat / Illusion trigger directly in AI prompt
+      // Detect ALL Bleach, Naruto & Shinobi character/skill triggers cleanly from prompt
       const low = prompt.toLowerCase();
-      let triggeredTech = null;
-      if (low.includes('bankai') || low.includes('getsuga') || low.includes('ichigo')) triggeredTech = 'bankai';
-      else if (low.includes('aizen') || low.includes('kyoka') || low.includes('illusion')) triggeredTech = 'aizen';
-      else if (low.includes('madara') || low.includes('uchiha') || low.includes('meteor') || low.includes('susanoo')) triggeredTech = 'madara';
-      else if (low.includes('itachi') || low.includes('tsukuyomi') || low.includes('amaterasu') || low.includes('crow')) triggeredTech = 'itachi';
-      else if (low.includes('kakashi') || low.includes('chidori') || low.includes('raikiri')) triggeredTech = 'kakashi';
-      else if (low.includes('samurai') || low.includes('katana')) triggeredTech = 'samurai';
-      else if (low.includes('kunai') || low.includes('cut matrix')) triggeredTech = 'kunai';
-      else if (low.includes('naruto') || low.includes('rasen') || low.includes('jutsu') || low.includes('sage')) triggeredTech = 'naruto';
-      if (triggeredTech) castTechnique(triggeredTech);
+      const extraAliases = ['bankai','getsuga','kyoka','illusion','senbonzakura','hyorinmaru','toshiro','zaraki','zanka','benihime','cero','kirin','indra','susanoo','meteor','tsukuyomi','amaterasu','crow','chidori','raikiri','kamui','hiraishin','sand','gates','nightguy','mokuton','shinra','katana','slash','jutsu','rasen','sage','cut matrix'];
+      const rosterKeys = Object.keys(window.ANIME_ROSTER || {});
+      const matchedTerm = [...rosterKeys, ...extraAliases].find(k => low.includes(k));
+      const triggeredTech = matchedTerm ? castTechnique(matchedTerm) : null;
 
       const k = localStorage.getItem('subrat_gemini_key');
       if (k) {
@@ -1887,17 +1916,8 @@
     async function smartLocalAiReply(q, mode, triggeredTech) {
       const t = q.toLowerCase();
       if (triggeredTech) {
-        const lines = {
-          bankai: `**【 卍解 · 天鎖斬月 】** Tensa Zangetsu unleashed! Diagonal **Getsuga Tensho** energy wave executed at 60fps. Notice how zero external video assets were needed — pure mathematical Canvas physics + multi-voice WebAudio synth.`,
-          aizen: `**【 鏡花水月 · Shatter 】** *When were you under the impression Kyoka Suigetsu wasn't already active?* Reality glass shattered across all viewport nodes. Explore **Phantasm-Mesh** in Services for defensive deception tech.`,
-          madara: `**【 天碍震星 · Madara Uchiha 】** Dual Rinnegan × Susanoo blades invoked, dropping a flaming meteor across the DOM! Compare that shockwave physics to the **ChaosArena** & **DeltaCRDT** simulations in \`systems/index.html\`.`,
-          itachi: `**【 月読 · Itachi Uchiha 】** Crimson Tsukuyomi eclipse + **28 Karasu Crows** dispersed. Illusion layers isolated safely inside \`#anime-vfx-canvas\`.`,
-          kakashi: `**【 雷切 · Kakashi Raikiri 】** Recursive fractal **Chidori** lightning blade cracked the viewport in <2ms per frame!`,
-          samurai: `**【 一閃 · Cyber Samurai 】** Autonomous katana runner executed triple Iaijutsu cross-slashes across the workspace!`,
-          kunai: `**【 苦無・瞬身 】** 10 Shinobi Kunai with paper-bomb tags cut diagonally across the matrix!`,
-          naruto: `**【 風遁・螺旋手裏剣 】** Sage Mode Rasenshuriken turbine detonated!`,
-        };
-        return lines[triggeredTech] || 'Technique executed!';
+        const m = (window.ANIME_ROSTER || {})[triggeredTech] || {};
+        return `**【 ${m.jp || '卍解'} 】 ${m.sub || triggeredTech.toUpperCase()}** deployed at 60–120fps (` + '`dt`' + `-normalized Canvas + WebAudio synth + Anticipation/Follow-Through motion). Try another Bleach or Naruto character or run ` + '`Invoke-All`' + ` in PowerShell!`;
       }
 
       if (t.includes('live') || t.includes('telemetry') || t.includes('stats') || t.includes('github') || t.includes('pypi')) {
@@ -1932,8 +1952,8 @@
     const psCmds = [
       'Get-Help', 'Get-Profile', 'Get-ChildItem', 'Get-Content', 'Get-Location', 'Set-Location',
       'Get-Skills', 'Get-Projects', 'Get-Process', 'Get-Date', 'Get-History', 'Get-PyPI', 'Get-GitHub',
-      'Test-Connection', 'Invoke-Bankai', 'Invoke-Aizen', 'Invoke-Madara', 'Invoke-Itachi',
-      'Invoke-Kakashi', 'Invoke-Samurai', 'Invoke-Kunai', 'Invoke-Jutsu', 'Invoke-All',
+      'Test-Connection', 'Invoke-Bankai', 'Invoke-Jutsu', 'Invoke-All',
+      ...Object.keys(window.ANIME_ROSTER || {}).map(k => 'Invoke-' + k.charAt(0).toUpperCase() + k.slice(1)),
       'Invoke-AI', 'Start-Resume', 'Clear-Host', 'ls', 'cd', 'cat', 'pwd', 'ps', 'ping', 'calc', 'echo'
     ];
 
@@ -2033,7 +2053,7 @@
 
       switch (cmd) {
         case 'get-help': case 'help':
-          out = `<span style="color:#fde047;">FILE &amp; SHELL:</span> pwd, cd &lt;dir&gt;, ls/dir, cat &lt;file&gt;, ps, date, history, calc &lt;expr&gt;, clear<br><span style="color:#38bdf8;">LIVE &amp; AI   :</span> Get-PyPI, Get-GitHub, ping &lt;host&gt;, Invoke-AI &lt;prompt&gt;, open systems|shiroe|resume<br><span style="color:#ff4d2a;">ANIME VFX   :</span> Invoke-Bankai, Invoke-Aizen, Invoke-Madara, Invoke-Itachi, Invoke-Kakashi, Invoke-Samurai, Invoke-Kunai, Invoke-Jutsu, Invoke-All`;
+          out = `<span style="color:#fde047;">FILE &amp; SHELL:</span> pwd, cd &lt;dir&gt;, ls/dir, cat &lt;file&gt;, ps, date, history, calc &lt;expr&gt;, clear<br><span style="color:#38bdf8;">LIVE &amp; AI   :</span> Get-PyPI, Get-GitHub, ping &lt;host&gt;, Invoke-AI &lt;prompt&gt;, open systems|shiroe|resume<br><span style="color:#ff4d2a;">BLEACH VFX  :</span> Invoke-Ichigo, Invoke-Aizen, Invoke-Byakuya, Invoke-Hitsugaya, Invoke-Kenpachi, Invoke-Yamamoto, Invoke-Urahara, Invoke-Ulquiorra<br><span style="color:#fb923c;">NARUTO VFX  :</span> Invoke-Naruto, Invoke-Sasuke, Invoke-Madara, Invoke-Itachi, Invoke-Kakashi, Invoke-Minato, Invoke-Gaara, Invoke-Guy, Invoke-Hashirama, Invoke-Pain<br><span style="color:#facc15;">COMBO       :</span> Invoke-Samurai, Invoke-Kunai, Invoke-All`;
           break;
         case 'get-location': case 'pwd':
           out = `Path: <span style="color:#a5f3fc;">${escapeHtml(psCwd)}</span>`;
@@ -2095,42 +2115,10 @@
             out = `<span style="color:#34d399;">= ${escapeHtml(String(val))}</span>`;
           } catch (e) { out = '<span style="color:#f87171;">Usage: calc 256 * 1024</span>'; }
           break;
-        case 'invoke-bankai':
-          castTechnique('bankai');
-          out = `<span style="color:#ff2a3c; font-weight:700;">【 卍解 · TENSA ZANGETSU 】</span> Getsuga Tensho Blast detonated!`;
-          break;
-        case 'invoke-aizen':
-          castTechnique('aizen');
-          out = `<span style="color:#c084fc; font-weight:700;">【 鏡花水月 · AIZEN 】</span> Mirror shattered — Kyoka Suigetsu Illusion active!`;
-          break;
-        case 'invoke-madara':
-          castTechnique('madara');
-          out = `<span style="color:#60a5fa; font-weight:700;">【 天碍震星 · MADARA 】</span> Susanoo &amp; Tengai Shinsei Meteor unleashed!`;
-          break;
-        case 'invoke-itachi':
-          castTechnique('itachi');
-          out = `<span style="color:#ef4444; font-weight:700;">【 月読 · ITACHI 】</span> Tsukuyomi Crimson Moon &amp; 28 Karasu Crows summoned!`;
-          break;
-        case 'invoke-kakashi':
-          castTechnique('kakashi');
-          out = `<span style="color:#00f0ff; font-weight:700;">【 雷切 · KAKASHI 】</span> Raikiri / Chidori lightning arcs discharged!`;
-          break;
-        case 'invoke-samurai':
-          castTechnique('samurai');
-          out = `<span style="color:#38bdf8; font-weight:700;">【 一閃 · SAMURAI 】</span> Triple Iaijutsu katana slash strike executed!`;
-          break;
-        case 'invoke-kunai':
-          castTechnique('kunai');
-          out = `<span style="color:#facc15; font-weight:700;">【 苦無 · KUNAI CUT 】</span> Shinobi Kunai + paper bombs sliced across matrix!`;
-          break;
-        case 'invoke-jutsu':
-          castTechnique('naruto');
-          out = `<span style="color:#ff8c00; font-weight:700;">【 螺旋手裏剣 · NARUTO 】</span> Sage Mode Rasenshuriken shockwave unleashed!`;
-          break;
         case 'invoke-all':
-          out = `<span style="color:#fde047; font-weight:700;">EXECUTING FULL ANIME COMBAT SEQUENCE...</span> Bankai -> Aizen -> Samurai -> Kunai -> Madara -> Itachi -> Kakashi!`;
-          ['bankai', 'kunai', 'samurai', 'aizen', 'itachi', 'kakashi', 'madara'].forEach((fx, i) => {
-            setTimeout(() => castTechnique(fx), i * 1150);
+          out = `<span style="color:#fde047; font-weight:700;">EXECUTING BLEACH × NARUTO ALL-STAR SEQUENCE...</span>`;
+          ['ichigo', 'byakuya', 'hitsugaya', 'aizen', 'ulquiorra', 'yamamoto', 'naruto', 'sasuke', 'kakashi', 'itachi', 'minato', 'madara', 'pain'].forEach((fx, i) => {
+            setTimeout(() => castTechnique(fx), i * 1050);
           });
           break;
         case 'invoke-ai':
@@ -2139,11 +2127,11 @@
           break;
         case 'start-resume': case 'open': {
           const target = (arg || 'resume').toLowerCase();
-          if (target.includes('system')) { window.open('systems/index.html', '_blank'); out = 'Opened 10 Systems Lab (systems/index.html).'; }
-          else if (target.includes('shiroe')) { window.open('shiroe/index.html', '_blank'); out = 'Opened SHEROE-BBX Suite (shiroe/index.html).'; }
-          else if (target.includes('git')) { window.open('https://github.com/subratsahu3', '_blank'); out = 'Opened github.com/subratsahu3.'; }
-          else if (target.includes('link')) { window.open('https://www.linkedin.com/in/subratsahu3', '_blank'); out = 'Opened LinkedIn profile.'; }
-          else { window.open('Subrat_Sahu_Resume.pdf', '_blank'); out = 'Opened Subrat_Sahu_Resume.pdf.'; }
+          if (target.includes('system')) { castTechnique('madara'); window.open('systems/index.html?fx=madara', '_blank'); out = 'Opened 10 Systems Lab with Madara VFX.'; }
+          else if (target.includes('shiroe')) { castTechnique('kakashi'); window.open('shiroe/index.html?fx=kakashi', '_blank'); out = 'Opened SHEROE-BBX Suite with Kakashi VFX.'; }
+          else if (target.includes('git')) { castTechnique('kunai'); window.open('https://github.com/subratsahu3', '_blank'); out = 'Opened github.com/subratsahu3.'; }
+          else if (target.includes('link')) { castTechnique('minato'); window.open('https://www.linkedin.com/in/subratsahu3', '_blank'); out = 'Opened LinkedIn profile.'; }
+          else { castTechnique('ichigo'); window.open('Subrat_Sahu_Resume.pdf', '_blank'); out = 'Opened Subrat_Sahu_Resume.pdf.'; }
           break;
         }
         case 'get-pypi': {
@@ -2180,7 +2168,14 @@
         case 'clear-host': case 'cls': case 'clear':
           psLog.innerHTML = ''; return;
         default:
-          out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type <span style="color:#fde047;">Get-Help</span> or try <span style="color:#38bdf8;">ls, cd, cat README.md, Invoke-Bankai, Get-PyPI</span>.</span>`;
+          if (cmd.startsWith('invoke-')) {
+            const techName = cmd.slice(7);
+            const invoked = castTechnique(techName);
+            const meta = (window.ANIME_ROSTER || {})[invoked] || {};
+            out = `<span style="color:${meta.color || '#ff4d2a'}; font-weight:700;">【 ${meta.jp || '卍解'} 】</span> ${escapeHtml(meta.sub || cmd.toUpperCase())} unleashed!`;
+          } else {
+            out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type <span style="color:#fde047;">Get-Help</span> or try <span style="color:#38bdf8;">ls, cd, cat README.md, Invoke-Byakuya, Invoke-Madara</span>.</span>`;
+          }
       }
       if (pipePart && out) out = applyPipeline(out, pipePart);
       appendPsEntry(raw, out);
@@ -2248,35 +2243,58 @@
     }
     loadRepos();
 
-    // --- 11. PLAY SECTION: BRICK BREAKER WITH NEON TRAIL + AUTO-PILOT DEMO ---
+    // --- 11. PLAY SECTION: "SHIROE WATCHING" BRICK BREAKER + GLASSES TRACKING + SQUASH & STRETCH ---
     const aCanvas = document.getElementById('arcade-canvas'), aCtx = aCanvas.getContext('2d');
+    const aDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const AW = 1040, AH = 300;
+    aCanvas.width = Math.floor(AW * aDpr);
+    aCanvas.height = Math.floor(AH * aDpr);
+    aCtx.setTransform(aDpr, 0, 0, aDpr, 0, 0);
+
     const BITMAP_FONT = {
       A: ['01110','10001','10001','11111','10001','10001'],
+      C: ['01111','10000','10000','10000','10000','01111'],
+      E: ['11111','10000','11110','10000','10000','11111'],
+      G: ['01111','10000','10011','10001','10001','01111'],
       H: ['10001','10001','11111','10001','10001','10001'],
       I: ['11111','00100','00100','00100','00100','11111'],
+      K: ['10001','10010','11100','10010','10001','10001'],
+      L: ['10000','10000','10000','10000','10000','11111'],
+      M: ['10001','11011','10101','10001','10001','10001'],
+      N: ['10001','11001','10101','10011','10001','10001'],
+      O: ['01110','10001','10001','10001','10001','01110'],
       P: ['11110','10001','11110','10000','10000','10000'],
+      R: ['11110','10001','11110','10100','10010','10001'],
       S: ['01111','10000','01110','00001','00001','11110'],
       T: ['11111','00100','00100','00100','00100','00100'],
+      V: ['10001','10001','10001','10001','01010','00100'],
+      W: ['10001','10001','10001','10101','11011','10001'],
       ' ': ['00','00','00','00','00','00']
     };
-    let bricks = [], sparks = [], trail = [], paddleX = 460, ball = { x: 520, y: 225, vx: 4.3, vy: -4.1 }, score = 0;
-    let lastManualInput = 0;
-    const paddleW = 132, paddleH = 11;
+    let bricks = [], sparks = [], trail = [], paddleX = 454, ball = { x: 520, y: 225, vx: 4.4, vy: -4.2 }, score = 0;
+    let lastManualInput = 0, activePhrase = 'SHIROE WATCHING';
+    let paddleSquash = 0, ballSquash = 0, glintTimer = 0;
+    const paddleW = 136, paddleH = 11;
 
-    function resetArcade() {
+    function resetArcade(nextPhrase) {
+      if (nextPhrase) activePhrase = nextPhrase;
       bricks = []; sparks = []; trail = []; score = 0;
-      ball = { x: 520, y: 225, vx: 4.3, vy: -4.1 };
-      const phrase = 'AI THAT SHIPS';
-      let cursorX = 88;
-      const bs = 14, gap = 3, startY = 34;
-      for (const ch of phrase) {
+      ball = { x: 520, y: 225, vx: 4.4, vy: -4.2 };
+      let totalCols = -1.2;
+      for (const ch of activePhrase) totalCols += (BITMAP_FONT[ch] || BITMAP_FONT[' '])[0].length + 1.2;
+      const unit = Math.max(8, Math.min(14, Math.floor((AW - 72) / Math.max(1, totalCols))));
+      const gap = Math.max(2, Math.floor(unit * 0.18));
+      const bs = unit - gap;
+      const startY = 30;
+      let cursorX = (AW - totalCols * unit) / 2;
+      for (const ch of activePhrase) {
         const glyph = BITMAP_FONT[ch] || BITMAP_FONT[' '];
         for (let r = 0; r < glyph.length; r++) {
           for (let c = 0; c < glyph[r].length; c++) {
-            if (glyph[r][c] === '1') bricks.push({ x: cursorX + c * (bs + gap), y: startY + r * (bs + gap), w: bs, h: bs, alive: true, row: r });
+            if (glyph[r][c] === '1') bricks.push({ x: cursorX + c * unit, y: startY + r * unit, w: bs, h: bs, alive: true, row: r });
           }
         }
-        cursorX += (glyph[0].length + 1.3) * (bs + gap);
+        cursorX += (glyph[0].length + 1.2) * unit;
       }
       updateArcadeHud();
     }
@@ -2284,59 +2302,110 @@
       document.getElementById('arcade-score').textContent = score;
       document.getElementById('arcade-left').textContent = bricks.filter(b => b.alive).length;
     }
-    resetArcade();
+    resetArcade('SHIROE WATCHING');
 
     aCanvas.addEventListener('mousemove', (e) => {
       lastManualInput = Date.now();
       document.getElementById('arcade-mode').textContent = 'PLAYER CONTROL';
       const r = aCanvas.getBoundingClientRect();
-      paddleX = Math.max(0, Math.min(aCanvas.width - paddleW, (e.clientX - r.left) * (aCanvas.width / r.width) - paddleW / 2));
+      paddleX = Math.max(0, Math.min(AW - paddleW, (e.clientX - r.left) * (AW / r.width) - paddleW / 2));
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         lastManualInput = Date.now();
         document.getElementById('arcade-mode').textContent = 'PLAYER CONTROL';
-        paddleX = e.key === 'ArrowLeft' ? Math.max(0, paddleX - 38) : Math.min(aCanvas.width - paddleW, paddleX + 38);
+        paddleX = e.key === 'ArrowLeft' ? Math.max(0, paddleX - 38) : Math.min(AW - paddleW, paddleX + 38);
       }
     });
 
-    function tickArcade() {
-      aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
+    function drawShiroeWatching(bx, by, nowSec) {
+      const cx = AW / 2, cy = 158;
+      const lookX = Math.max(-7, Math.min(7, (bx - cx) * 0.018));
+      const lookY = Math.max(-4, Math.min(4, (by - cy) * 0.025));
+      aCtx.save();
+      // Soft atmospheric aura behind eyes
+      const bgGrad = aCtx.createRadialGradient(cx, cy, 10, cx, cy, 175);
+      bgGrad.addColorStop(0, currentAccentHex + '22');
+      bgGrad.addColorStop(1, 'transparent');
+      aCtx.fillStyle = bgGrad;
+      aCtx.fillRect(cx - 180, cy - 120, 360, 240);
 
-      // Seamless Auto-Pilot Demo when visitor hasn't moved paddle for > 2.5s
+      // Shiroe Tactical Half-Rim Glasses + Ball-Tracking Pupils
+      [-58, 58].forEach((offsetX) => {
+        const lx = cx + offsetX;
+        aCtx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+        aCtx.lineWidth = 2;
+        aCtx.strokeRect(lx - 36, cy - 16, 72, 32);
+        // Tracking Iris Glow
+        aCtx.fillStyle = currentAccentHex;
+        aCtx.globalAlpha = 0.42;
+        aCtx.beginPath(); aCtx.arc(lx + lookX, cy + lookY, 8.5, 0, Math.PI * 2); aCtx.fill();
+        aCtx.fillStyle = '#00f0ff';
+        aCtx.globalAlpha = 0.72;
+        aCtx.beginPath(); aCtx.arc(lx + lookX, cy + lookY, 3.2, 0, Math.PI * 2); aCtx.fill();
+        // Glasses Diagonal Anime Glint Sweep
+        const cycle = (nowSec * 0.55) % 2.4;
+        if (cycle < 0.45) {
+          const sx = (lx - 36) + (cycle / 0.45) * 72;
+          aCtx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+          aCtx.beginPath();
+          aCtx.moveTo(sx, cy - 15); aCtx.lineTo(sx + 10, cy - 15);
+          aCtx.lineTo(sx - 6, cy + 15); aCtx.lineTo(sx - 16, cy + 15);
+          aCtx.closePath(); aCtx.fill();
+        }
+      });
+      // Glasses nose bridge
+      aCtx.globalAlpha = 0.35; aCtx.strokeStyle = '#fff'; aCtx.lineWidth = 2;
+      aCtx.beginPath(); aCtx.moveTo(cx - 22, cy - 5); aCtx.lineTo(cx + 22, cy - 5); aCtx.stroke();
+      aCtx.globalAlpha = 0.22; aCtx.font = '600 10px "JetBrains Mono", monospace';
+      aCtx.fillStyle = '#cbd5e1'; aCtx.textAlign = 'center';
+      aCtx.fillText('SHIROE // TACTICAL OBSERVATION', cx, cy + 36);
+      aCtx.restore();
+    }
+
+    let lastArcTs = 0;
+    function tickArcade(now) {
+      const dt = lastArcTs ? Math.min(2.2, (now - lastArcTs) / 16.667) : 1;
+      lastArcTs = now;
+      aCtx.clearRect(0, 0, AW, AH);
+
+      drawShiroeWatching(ball.x, ball.y, now * 0.001);
+
       if (Date.now() - lastManualInput > 2500) {
         document.getElementById('arcade-mode').textContent = 'AUTO-PILOT ACTIVE';
-        const targetX = ball.x - paddleW / 2;
-        paddleX += (targetX - paddleX) * 0.14;
-        paddleX = Math.max(0, Math.min(aCanvas.width - paddleW, paddleX));
+        const ease = 1 - Math.pow(1 - 0.14, dt);
+        paddleX += ((ball.x - paddleW / 2) - paddleX) * ease;
+        paddleX = Math.max(0, Math.min(AW - paddleW, paddleX));
       }
 
-      ball.x += ball.vx; ball.y += ball.vy;
-      if (ball.x < 7 || ball.x > aCanvas.width - 7) ball.vx *= -1;
-      if (ball.y < 7) ball.vy *= -1;
+      ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+      if (ball.x < 7 || ball.x > AW - 7) { ball.vx *= -1; ball.x = Math.max(7, Math.min(AW - 7, ball.x)); ballSquash = 1; }
+      if (ball.y < 7) { ball.vy *= -1; ball.y = 7; ballSquash = 1; }
 
-      const py = aCanvas.height - 26;
+      const py = AH - 26;
       if (ball.vy > 0 && ball.y >= py - 7 && ball.y <= py + paddleH && ball.x >= paddleX - 4 && ball.x <= paddleX + paddleW + 4) {
         const hitPos = (ball.x - (paddleX + paddleW / 2)) / (paddleW / 2);
-        ball.vx = hitPos * 5.8 + (Math.random() - 0.5) * 0.4;
+        ball.vx = hitPos * 6 + (Math.random() - 0.5) * 0.35;
         ball.vy = -Math.abs(ball.vy);
+        paddleSquash = 1;
+        ballSquash = 1;
         playSfx(480, 0.03);
       }
-      if (ball.y > aCanvas.height + 20) {
-        ball.x = paddleX + paddleW / 2; ball.y = py - 14; ball.vy = -4.1;
+      if (ball.y > AH + 20) {
+        ball.x = paddleX + paddleW / 2; ball.y = py - 14; ball.vy = -4.2;
       }
 
       trail.push({ x: ball.x, y: ball.y });
-      if (trail.length > 10) trail.shift();
+      if (trail.length > 12) trail.shift();
 
       let remaining = 0;
       for (const b of bricks) {
         if (!b.alive) continue;
         remaining++;
         if (ball.x > b.x - 5 && ball.x < b.x + b.w + 5 && ball.y > b.y - 5 && ball.y < b.y + b.h + 5) {
-          b.alive = false; ball.vy *= -1; score += 10;
+          b.alive = false; ball.vy *= -1; score += 10; ballSquash = 1;
           playSfx(680 + b.row * 40, 0.03);
-          for (let k = 0; k < 6; k++) sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 4.5, vy: (Math.random() - 0.5) * 4.5, life: 24 });
+          for (let k = 0; k < 7; k++) sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5, life: 24 });
           updateArcadeHud();
         } else {
           aCtx.fillStyle = b.row < 2 ? '#ffffff' : b.row < 4 ? '#cbd5e1' : currentAccentHex;
@@ -2345,31 +2414,45 @@
       }
       if (remaining === 0 && bricks.length > 0) resetArcade();
 
-      // Ball neon motion trail
+      // Ball neon arc trail
+      aCtx.save();
+      aCtx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < trail.length; i++) {
         aCtx.globalAlpha = (i + 1) / (trail.length * 2.2);
         aCtx.fillStyle = currentAccentHex;
         aCtx.beginPath();
-        aCtx.arc(trail[i].x, trail[i].y, 2.5 + (i / trail.length) * 3.5, 0, Math.PI * 2);
+        aCtx.arc(trail[i].x, trail[i].y, 2.2 + (i / trail.length) * 3.8, 0, Math.PI * 2);
         aCtx.fill();
       }
-      aCtx.globalAlpha = 1;
+      aCtx.restore();
 
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.life--;
+        const s = sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 0.08 * dt; s.life -= dt;
         aCtx.fillStyle = currentAccentHex; aCtx.globalAlpha = Math.max(0, s.life / 24);
         aCtx.fillRect(s.x, s.y, 3, 3);
         if (s.life <= 0) sparks.splice(i, 1);
       }
       aCtx.globalAlpha = 1;
 
+      // 01. Paddle Squash & Stretch Spring on ball catch
+      paddleSquash = Math.max(0, paddleSquash - 0.1 * dt);
+      ballSquash = Math.max(0, ballSquash - 0.12 * dt);
+      const pw = paddleW + paddleSquash * 14, ph = paddleH - paddleSquash * 3.5;
+      const px = paddleX - paddleSquash * 7, adjPy = py + paddleSquash * 3;
       aCtx.fillStyle = currentAccentHex;
-      if (aCtx.roundRect) { aCtx.beginPath(); aCtx.roundRect(paddleX, py, paddleW, paddleH, 6); aCtx.fill(); }
-      else { aCtx.fillRect(paddleX, py, paddleW, paddleH); }
+      if (aCtx.roundRect) { aCtx.beginPath(); aCtx.roundRect(px, adjPy, pw, ph, 6); aCtx.fill(); }
+      else { aCtx.fillRect(px, adjPy, pw, ph); }
 
-      aCtx.fillStyle = '#ffffff'; aCtx.shadowColor = currentAccentHex; aCtx.shadowBlur = 16;
-      aCtx.beginPath(); aCtx.arc(ball.x, ball.y, 6.5, 0, Math.PI * 2); aCtx.fill();
-      aCtx.shadowBlur = 0;
+      // Velocity-oriented Squash & Stretch Ball
+      aCtx.save();
+      aCtx.translate(ball.x, ball.y);
+      aCtx.rotate(Math.atan2(ball.vy, ball.vx));
+      const stretchX = 1 + ballSquash * 0.35 + Math.min(0.22, Math.hypot(ball.vx, ball.vy) * 0.02);
+      const squashY = 1 / stretchX;
+      aCtx.scale(stretchX, squashY);
+      aCtx.fillStyle = '#ffffff';
+      aCtx.beginPath(); aCtx.arc(0, 0, 6.5, 0, Math.PI * 2); aCtx.fill();
+      aCtx.restore();
 
       requestAnimationFrame(tickArcade);
     }
