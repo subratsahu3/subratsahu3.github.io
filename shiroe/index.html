@@ -248,16 +248,44 @@
             color: #556987;
             padding: 20px 0 10px 0;
         }
+        /* Liquid Glass & Animation Enhancements */
+        .panel {
+            background: linear-gradient(145deg, rgba(24, 34, 50, 0.8), rgba(10, 15, 26, 0.92));
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+        .btn { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, opacity 0.2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(0, 242, 254, 0.45); }
+        .top-mini-nav {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            gap: 10px; margin-bottom: 14px; font-size: 0.8rem;
+        }
+        .mini-nav-link {
+            color: var(--accent-cyan); text-decoration: none; font-weight: 700;
+            padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(0, 242, 254, 0.35);
+            background: rgba(0, 242, 254, 0.06); transition: all 0.2s;
+        }
+        .mini-nav-link:hover { background: rgba(0, 242, 254, 0.18); box-shadow: 0 0 14px rgba(0, 242, 254, 0.3); }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="top-mini-nav">
+            <a href="../index.html" class="mini-nav-link">← Main Portfolio</a>
+            <div style="display:flex; gap:8px;">
+                <a href="../systems/index.html" class="mini-nav-link">10 Systems Lab ↗</a>
+                <a href="https://github.com/subratsahu3" target="_blank" class="mini-nav-link">GitHub ↗</a>
+            </div>
+        </div>
         <header>
             <div class="logo">⚡ SHEROE-BBX</div>
-            <div class="subtitle">Autonomous Bug Bounty & Vulnerability Triage Suite</div>
+            <div class="subtitle">Autonomous Bug Bounty &amp; Vulnerability Triage Suite</div>
             <div style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 242, 254, 0.1); border: 1px solid var(--accent-cyan); padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan);">
-                👑 OPERATOR: Subrat Sahu (Shiroe) &bull; <span style="color: var(--accent-green);">FULL ADMINISTRATOR PRIVILEGES</span>
+                <img src="../profile.png" alt="Subrat" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--accent-cyan);" />
+                OPERATOR: Subrat Sahu (Shiroe) &bull; <span style="color: var(--accent-green);">FULL ADMINISTRATOR PRIVILEGES</span>
             </div>
+            <div id="subpage-vfx-mount" style="margin-top:14px; display:flex; justify-content:center; flex-wrap:wrap;"></div>
         </header>
 
         <!-- Navigation Tabs -->
@@ -637,6 +665,17 @@ if not query:
                 alert("Copied to clipboard!");
             });
         }
+    </script>
+    <script src="../anime-fx.js"></script>
+    <script>
+        if (window.bindPremiumPageFX) window.bindPremiumPageFX('#subpage-vfx-mount');
+        document.querySelectorAll('.result-box').forEach(box => {
+            new MutationObserver(() => {
+                box.classList.remove('fx-pulse');
+                void box.offsetWidth;
+                box.classList.add('fx-pulse');
+            }).observe(box, { childList: true, characterData: true, subtree: true });
+        });
     </script>
 </body>
 </html>

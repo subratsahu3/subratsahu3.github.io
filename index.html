@@ -898,6 +898,115 @@
     @media (max-width: 480px) {
       .sfx-btn { display: none; }
     }
+
+    /* Premium Liquid Glass Button Sheen + Card Animations */
+    .btn-pill { position: relative; overflow: hidden; }
+    .btn-pill::after {
+      content: '';
+      position: absolute;
+      top: -40%; left: -120%;
+      width: 65%; height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .btn-pill:hover::after { left: 150%; }
+
+    /* Bleach × Shinobi Anime Technique Dock */
+    .anime-arsenal {
+      margin-top: 1.4rem;
+      padding: 14px 18px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+    .arsenal-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .arsenal-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .jutsu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s, color 0.2s;
+    }
+    .jutsu-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      color: #fff;
+      border-color: var(--jc, var(--accent));
+      box-shadow: 0 0 18px var(--js, var(--accent-soft));
+    }
+    .jutsu-btn:active { transform: scale(0.95); }
+
+    /* Animated AI Chat Bubbles & Code Blocks */
+    @keyframes msgPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ai-msg { animation: msgPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    .ai-code-wrap {
+      margin-top: 8px;
+      border-radius: 10px;
+      background: #04060d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .ai-code-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+    .copy-code-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ai-code-pre {
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: #a5f3fc;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.45;
+    }
+    .ps-line-in { animation: msgPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
 </head>
 <body data-theme="noir">
@@ -1117,6 +1226,20 @@
         <span style="font-family:var(--mono); font-size:0.78rem; color:var(--muted);">Senku AI · Sheroe AI · AgentOps DAG · Windows PowerShell 7.4</span>
       </div>
 
+      <div class="anime-arsenal liquid-card">
+        <div class="arsenal-label"><span class="eyebrow-dot"></span> ANIME COMBAT &amp; ILLUSION ENGINE // SELECT TECHNIQUE</div>
+        <div class="arsenal-btns">
+          <button class="jutsu-btn" style="--jc:#ff2a3c;--js:rgba(255,42,60,0.45)" onclick="castTechnique('bankai')">⚔️ Bankai Blast</button>
+          <button class="jutsu-btn" style="--jc:#c084fc;--js:rgba(192,132,252,0.45)" onclick="castTechnique('aizen')">🌀 Aizen Illusion</button>
+          <button class="jutsu-btn" style="--jc:#3b82f6;--js:rgba(59,130,246,0.45)" onclick="castTechnique('madara')">☄️ Madara Meteor</button>
+          <button class="jutsu-btn" style="--jc:#ef4444;--js:rgba(239,68,68,0.45)" onclick="castTechnique('itachi')">🐦‍⬛ Itachi Crows</button>
+          <button class="jutsu-btn" style="--jc:#00f0ff;--js:rgba(0,240,255,0.45)" onclick="castTechnique('kakashi')">⚡ Kakashi Raikiri</button>
+          <button class="jutsu-btn" style="--jc:#38bdf8;--js:rgba(56,189,248,0.45)" onclick="castTechnique('samurai')">🗡️ Samurai Slash</button>
+          <button class="jutsu-btn" style="--jc:#facc15;--js:rgba(250,204,21,0.45)" onclick="castTechnique('kunai')">🔱 Kunai Cut</button>
+          <button class="jutsu-btn" style="--jc:#ff8c00;--js:rgba(255,140,0,0.45)" onclick="castTechnique('naruto')">🌪️ Sage Jutsu</button>
+        </div>
+      </div>
+
       <div class="workstation-grid">
         <!-- Integrated AI Panel -->
         <div class="ws-panel liquid-card">
@@ -1125,12 +1248,16 @@
               <span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span>
               <span style="margin-left:8px; color:#fff; font-weight:700;">NEURAL AI // SENKU × SHEROE</span>
             </div>
-            <button class="mode-btn" style="border:1px solid var(--border); color:#fff;" onclick="toggleByok()">🔑 Live Gemini Key</button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="mode-btn" style="border:1px solid var(--border); color:#fff;" onclick="toggleByok()">🔑 API Key</button>
+              <button class="mode-btn" style="border:1px solid var(--border); color:#cbd5e1;" onclick="exportAiChat()" title="Export transcript">📥 Export</button>
+              <button class="mode-btn" style="border:1px solid var(--border); color:#cbd5e1;" onclick="clearAiChat()" title="Reset conversation">🗑️</button>
+            </div>
           </div>
 
           <div class="byok-box" id="byok-box">
-            <span>Optional Gemini Key (browser-only):</span>
-            <input type="password" id="gemini-key-in" class="glass-field" style="padding:5px 10px; font-size:0.75rem;" placeholder="AIzaSy... (blank = built-in)" />
+            <span>Gemini (<code>AIza...</code>) or Groq (<code>gsk_...</code>) Key (browser-only):</span>
+            <input type="password" id="gemini-key-in" class="glass-field" style="padding:5px 10px; font-size:0.75rem;" placeholder="AIza... or gsk_... (blank = built-in smart engine)" />
             <button class="accent-btn" style="padding:5px 10px;" onclick="saveKey()">Save</button>
             <button class="q-chip" onclick="clearKey()">Clear</button>
           </div>
@@ -1145,19 +1272,21 @@
           <div class="ai-feed" id="ai-feed">
             <div class="ai-msg bot">
               <span class="ai-sender"><img src="profile.png" alt="AI" style="width:16px;height:16px;border-radius:50%;object-fit:cover;"/> SENKU AI // INTEGRATED CORE</span>
-              10 billion percent online! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, or switch to <strong>Sheroe Hook</strong> / <strong>AgentOps DAG</strong> for instant workflow generation.
+              10 billion percent online! Ask for <strong>Python/FastAPI code</strong>, live <strong>GitHub/PyPI telemetry</strong>, architecture breakdowns, or command anime skills like <code>"unleash bankai"</code>, <code>"cast aizen illusion"</code>, or <code>"summon madara"</code>!
             </div>
           </div>
 
           <div class="quick-row">
-            <button class="q-chip" onclick="sendQuickAi('Tell me about SpecLab on PyPI')">SpecLab PyPI</button>
-            <button class="q-chip" onclick="sendQuickAi('Explain AgentOps DAG and HITL')">AgentOps DAG</button>
+            <button class="q-chip" onclick="sendQuickAi('Show live PyPI & GitHub telemetry')">Live PyPI/GitHub</button>
+            <button class="q-chip" onclick="sendQuickAi('Write Python AgentOps DAG code')">Python DAG Code</button>
+            <button class="q-chip" onclick="sendQuickAi('Unleash Bleach Bankai Getsuga Tensho')">⚔️ Bankai</button>
+            <button class="q-chip" onclick="sendQuickAi('Cast Aizen Kyoka Suigetsu illusion')">🌀 Aizen</button>
+            <button class="q-chip" onclick="sendQuickAi('Summon Madara Uchiha meteor power')">☄️ Madara</button>
             <button class="q-chip" onclick="sendQuickAi('Generate a viral hook for Python AI')">Viral Hook</button>
-            <button class="q-chip" onclick="sendQuickAi('Why hire Subrat Sahu?')">Hire Subrat</button>
           </div>
 
           <div class="ai-input-row">
-            <input type="text" id="ai-input" class="glass-field" placeholder="Ask Senku / Sheroe / AgentOps AI..." autocomplete="off" />
+            <input type="text" id="ai-input" class="glass-field" placeholder="Ask Senku, generate code, or trigger Bankai / Aizen / Madara..." autocomplete="off" />
             <button class="accent-btn" onclick="handleAiSend()">SEND ↗</button>
           </div>
         </div>
@@ -1174,23 +1303,29 @@
 
           <div class="ps-chips">
             <button class="ps-chip" onclick="runPs('Get-Help')">Get-Help</button>
-            <button class="ps-chip" onclick="runPs('Get-Profile')">Get-Profile</button>
-            <button class="ps-chip" onclick="runPs('Get-ChildItem')">Get-ChildItem</button>
-            <button class="ps-chip" onclick="runPs('Get-Skills')">Get-Skills</button>
+            <button class="ps-chip" onclick="runPs('ls')">ls</button>
+            <button class="ps-chip" onclick="runPs('cat README.md')">cat README.md</button>
+            <button class="ps-chip" onclick="runPs('Get-PyPI')">Get-PyPI</button>
             <button class="ps-chip" onclick="runPs('Invoke-Bankai')">Invoke-Bankai</button>
-            <button class="ps-chip" onclick="runPs('Invoke-Jutsu')">Invoke-Jutsu</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Aizen')">Invoke-Aizen</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Madara')">Invoke-Madara</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Itachi')">Invoke-Itachi</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Kakashi')">Invoke-Kakashi</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Samurai')">Invoke-Samurai</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Kunai')">Invoke-Kunai</button>
+            <button class="ps-chip" onclick="runPs('Invoke-All')">Invoke-All</button>
             <button class="ps-chip" onclick="runPs('Clear-Host')">Clear-Host</button>
           </div>
 
           <div class="ps-body">
             <div class="ps-log" id="ps-log">
-              <div style="color:#93c5fd;">PowerShell 7.4.6 — Subrat Sahu Neural Shell</div>
-              <div style="color:#cbd5e1; margin-bottom:8px;">Type <span style="color:#fde047;">Get-Help</span> or click any cmdlet pill above. Supports <span style="color:#60a5fa;">↑/↓</span> &amp; <span style="color:#60a5fa;">Tab</span> completion.</div>
+              <div style="color:#93c5fd;">PowerShell 7.4.6 — Subrat Sahu Neural Shell (VFS + Pipelines + Live API + Anime VFX)</div>
+              <div style="color:#cbd5e1; margin-bottom:8px;">Type <span style="color:#fde047;">Get-Help</span>, <span style="color:#38bdf8;">cd / ls / cat / ps / ping / calc / Get-PyPI</span>, or click any anime cmdlet above. Supports <span style="color:#60a5fa;">↑/↓</span>, <span style="color:#60a5fa;">Tab</span>, &amp; <span style="color:#60a5fa;">| Select-String</span>.</div>
             </div>
 
             <div class="ps-row">
-              <span class="ps-prompt">PS D:\Subrat&gt;</span>
-              <input type="text" id="ps-input" class="ps-in" placeholder="Get-Profile, Invoke-Bankai, Invoke-AI 'hi'..." autocomplete="off" />
+              <span class="ps-prompt" id="ps-prompt-lbl">PS D:\Subrat&gt;</span>
+              <input type="text" id="ps-input" class="ps-in" placeholder="ls, cd agentops-platform, Invoke-Bankai, Invoke-AI 'code'..." autocomplete="off" />
             </div>
           </div>
         </div>
@@ -1370,11 +1505,16 @@
 
     <footer>
       <span>© 2026 Subrat Sahu (@subratsahu3) · The Villain in Mask (仮面の策士)</span>
-      <a href="#home">Back to top ↑</a>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <a href="systems/index.html">10 Systems Lab ↗</a>
+        <a href="shiroe/index.html">Sheroe BBX Suite ↗</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
     </footer>
 
   </main>
 
+  <script src="anime-fx.js"></script>
   <script>
     // --- 0. PRELOADER CLEANUP ---
     setTimeout(() => { const p = document.getElementById('preloader'); if (p) p.remove(); }, 1250);
@@ -1431,14 +1571,14 @@
       } catch (e) {}
     }
 
-    // --- 3. THEME SWITCHER ---
+    // --- 3. THEME SWITCHER + SCROLLSPY + GLOBAL PAGE FX ---
     let currentAccentHex = '#ff4d2a';
     const seals = {
-      noir: { seal: '仮面の策士 · 10 BILLION %', hex: '#ff4d2a' },
-      aizen: { seal: '鏡花水月 · SOVEREIGN', hex: '#a855f7' },
-      naruto: { seal: '螺旋手裏剣 · SAGE MODE', hex: '#ff8c00' }
+      noir: { seal: '仮面の策士 · 10 BILLION %', hex: '#ff4d2a', fx: 'bankai' },
+      aizen: { seal: '鏡花水月 · SOVEREIGN', hex: '#a855f7', fx: 'aizen' },
+      naruto: { seal: '螺旋手裏剣 · SAGE MODE', hex: '#ff8c00', fx: 'naruto' }
     };
-    function setAnimeTheme(theme, btn) {
+    function setAnimeTheme(theme, btn, skipVfx = false) {
       document.body.setAttribute('data-theme', theme);
       const info = seals[theme] || seals.noir;
       currentAccentHex = info.hex;
@@ -1449,8 +1589,31 @@
         const idx = theme === 'noir' ? 0 : theme === 'aizen' ? 1 : 2;
         document.querySelectorAll('.mode-btn')[idx]?.classList.add('active');
       }
+      if (!skipVfx && window.triggerAnimeVfx) window.triggerAnimeVfx(info.fx);
       playSfx(theme === 'naruto' ? 680 : theme === 'aizen' ? 520 : 420, 0.1, 'triangle');
     }
+
+    function castTechnique(tech) {
+      if (tech === 'bankai' || tech === 'itachi') setAnimeTheme('noir', null, true);
+      else if (tech === 'aizen' || tech === 'madara' || tech === 'kakashi' || tech === 'samurai') setAnimeTheme('aizen', null, true);
+      else if (tech === 'naruto' || tech === 'kunai') setAnimeTheme('naruto', null, true);
+      if (window.triggerAnimeVfx) window.triggerAnimeVfx(tech);
+    }
+
+    // Active Nav ScrollSpy
+    const navSections = ['home', 'about', 'services', 'workstation', 'projects', 'play', 'contact']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 140;
+      let activeId = 'home';
+      for (const sec of navSections) {
+        if (y >= sec.offsetTop) activeId = sec.id;
+      }
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+      });
+    }, { passive: true });
+    if (window.bindPremiumPageFX) window.bindPremiumPageFX();
 
     // --- 4. CURSOR + 3D PORTRAIT TILT + LIQUID CARD SPOTLIGHT ---
     const cDot = document.getElementById('cursor-dot');
@@ -1555,15 +1718,21 @@
     }, 2600);
 
     // --- 7. SERVICES EXPANDER ---
-    function toggleService(row) { row.classList.toggle('open'); playSfx(540, 0.04); }
+    function toggleService(row) {
+      row.classList.toggle('open');
+      row.classList.add('fx-pulse');
+      setTimeout(() => row.classList.remove('fx-pulse'), 500);
+      playSfx(540, 0.04);
+    }
 
-    // --- 8. INTEGRATED AI CORE ---
+    // --- 8. FULLY FUNCTIONAL INTEGRATED AI CORE (MEMORY + LIVE TELEMETRY + CODE + ANIME VFX) ---
     let aiMode = 'senku';
+    const aiHistory = [];
     const aiModes = {
-      senku: { name: "SENKU AI // KNOWLEDGE CORE", sys: "You are Senku AI, Subrat Sahu's sharp, factual engineering assistant." },
-      sheroe: { name: "SHEROE AI // VIRAL HOOK ENGINE", sys: "You are Sheroe AI. Write punchy 3-second hooks and retention beats for short-form engineering videos." },
-      agentops: { name: "AGENTOPS // DAG ORCHESTRATOR", sys: "You are AgentOps Engine. Outline a 3-layer topological DAG workflow with Flash/Pro routing and HITL gates." },
-      villain: { name: "THE VILLAIN IN MASK // STRATEGIST", sys: "You are Subrat's Log Horizon strategist persona. Provide concise, systems-first architectural insight." }
+      senku: { name: "SENKU AI // KNOWLEDGE CORE", sys: "You are Senku AI, Subrat Sahu's brilliant engineering assistant. Give concise, high-signal technical answers and real Python/TypeScript/PowerShell snippets when asked." },
+      sheroe: { name: "SHEROE AI // VIRAL HOOK ENGINE", sys: "You are Sheroe AI. Write punchy 3-second pattern-interrupt hooks, retention beats, and looping outros for tech/AI content." },
+      agentops: { name: "AGENTOPS // DAG ORCHESTRATOR", sys: "You are AgentOps Engine. Architect multi-agent topological DAG execution graphs with Flash/Pro routing, rollback guards, and HITL gates." },
+      villain: { name: "THE VILLAIN IN MASK // STRATEGIST", sys: "You are Subrat's Log Horizon strategist persona. Provide razor-sharp systems architecture & adversarial edge-case reasoning." }
     };
 
     function setAiMode(mode, btn) {
@@ -1571,7 +1740,7 @@
       document.querySelectorAll('.ai-tab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       playSfx(580, 0.04);
-      addAiMsg('bot', `Switched mode to <strong>${aiModes[mode].name}</strong>. Ready.`);
+      addAiMsg('bot', `Switched neural core to <strong>${aiModes[mode].name}</strong>. Memory active (${aiHistory.length} turns).`);
     }
     function toggleByok() {
       const box = document.getElementById('byok-box'); box.classList.toggle('open');
@@ -1580,15 +1749,78 @@
     }
     function saveKey() {
       const k = document.getElementById('gemini-key-in').value.trim();
-      if (k) { localStorage.setItem('subrat_gemini_key', k); showToast('Gemini API key stored locally.'); document.getElementById('byok-box').classList.remove('open'); }
+      if (k) {
+        localStorage.setItem('subrat_gemini_key', k);
+        showToast(k.startsWith('gsk_') ? 'Groq API key saved in browser.' : 'Gemini API key saved in browser.');
+        document.getElementById('byok-box').classList.remove('open');
+      }
     }
-    function clearKey() { localStorage.removeItem('subrat_gemini_key'); document.getElementById('gemini-key-in').value = ''; showToast('Cleared Gemini key.'); }
-    function addAiMsg(role, htmlBody) {
+    function clearKey() { localStorage.removeItem('subrat_gemini_key'); document.getElementById('gemini-key-in').value = ''; showToast('Cleared API key.'); }
+    function clearAiChat() {
+      aiHistory.length = 0;
+      document.getElementById('ai-feed').innerHTML = '';
+      addAiMsg('bot', `Conversation memory cleared. <strong>${aiModes[aiMode].name}</strong> ready.`);
+      playSfx(480, 0.05);
+    }
+    function exportAiChat() {
+      const text = aiHistory.map(m => `### ${m.role.toUpperCase()}\n${m.text}\n`).join('\n') || 'No chat history yet.';
+      const blob = new Blob([text], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `subrat-ai-${aiMode}.md`;
+      a.click();
+      showToast('Exported AI transcript (.md)');
+    }
+
+    window.copyCodeBlock = function (btn) {
+      const code = btn.closest('.ai-code-wrap').querySelector('code').textContent;
+      navigator.clipboard.writeText(code);
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+      playSfx(760, 0.04);
+    };
+
+    function formatAiText(raw) {
+      const parts = String(raw || '').split(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g);
+      let out = '';
+      for (let i = 0; i < parts.length; i += 3) {
+        let prose = escapeHtml(parts[i] || '');
+        prose = prose.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                     .replace(/`([^`]+)`/g, '<code>$1</code>')
+                     .replace(/\n/g, '<br>');
+        out += prose;
+        if (i + 2 < parts.length) {
+          const lang = escapeHtml(parts[i + 1] || 'code');
+          const code = escapeHtml((parts[i + 2] || '').trim());
+          out += `<div class="ai-code-wrap"><div class="ai-code-top"><span>${lang}</span><button class="copy-code-btn" onclick="copyCodeBlock(this)">Copy</button></div><pre class="ai-code-pre"><code>${code}</code></pre></div>`;
+        }
+      }
+      return out;
+    }
+
+    function addAiMsg(role, htmlBody, isRawMarkdown = false) {
       const feed = document.getElementById('ai-feed');
       const d = document.createElement('div'); d.className = `ai-msg ${role}`;
       const avatar = role === 'bot' ? '<img src="profile.png" alt="AI" style="width:15px;height:15px;border-radius:50%;object-fit:cover;"/> ' : '';
-      d.innerHTML = `<span class="ai-sender">${avatar}${role === 'user' ? 'VISITOR' : aiModes[aiMode].name}</span>${htmlBody}`;
-      feed.appendChild(d); feed.scrollTop = feed.scrollHeight;
+      const sender = `<span class="ai-sender">${avatar}${role === 'user' ? 'VISITOR' : aiModes[aiMode].name}</span>`;
+      if (isRawMarkdown) {
+        d.innerHTML = sender + '<span class="stream-slot"></span>';
+        feed.appendChild(d);
+        const slot = d.querySelector('.stream-slot');
+        const words = String(htmlBody).split(/(?=\s)/);
+        let idx = 0, buf = '';
+        const timer = setInterval(() => {
+          const chunk = words.slice(idx, idx + 4).join('');
+          buf += chunk; idx += 4;
+          slot.innerHTML = formatAiText(buf);
+          feed.scrollTop = feed.scrollHeight;
+          if (idx >= words.length) { clearInterval(timer); slot.innerHTML = formatAiText(htmlBody); feed.scrollTop = feed.scrollHeight; }
+        }, 22);
+      } else {
+        d.innerHTML = sender + htmlBody;
+        feed.appendChild(d);
+        feed.scrollTop = feed.scrollHeight;
+      }
     }
     function sendQuickAi(q) { document.getElementById('ai-input').value = q; handleAiSend(); }
     document.getElementById('ai-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAiSend(); });
@@ -1596,38 +1828,160 @@
     async function handleAiSend() {
       const el = document.getElementById('ai-input');
       const prompt = el.value.trim(); if (!prompt) return;
-      el.value = ''; playSfx(620, 0.04); addAiMsg('user', escapeHtml(prompt));
+      el.value = ''; playSfx(620, 0.04);
+      addAiMsg('user', escapeHtml(prompt));
+      aiHistory.push({ role: 'user', text: prompt });
+
+      // Detect natural-language Anime Combat / Illusion trigger directly in AI prompt
+      const low = prompt.toLowerCase();
+      let triggeredTech = null;
+      if (low.includes('bankai') || low.includes('getsuga') || low.includes('ichigo')) triggeredTech = 'bankai';
+      else if (low.includes('aizen') || low.includes('kyoka') || low.includes('illusion')) triggeredTech = 'aizen';
+      else if (low.includes('madara') || low.includes('uchiha') || low.includes('meteor') || low.includes('susanoo')) triggeredTech = 'madara';
+      else if (low.includes('itachi') || low.includes('tsukuyomi') || low.includes('amaterasu') || low.includes('crow')) triggeredTech = 'itachi';
+      else if (low.includes('kakashi') || low.includes('chidori') || low.includes('raikiri')) triggeredTech = 'kakashi';
+      else if (low.includes('samurai') || low.includes('katana')) triggeredTech = 'samurai';
+      else if (low.includes('kunai') || low.includes('cut matrix')) triggeredTech = 'kunai';
+      else if (low.includes('naruto') || low.includes('rasen') || low.includes('jutsu') || low.includes('sage')) triggeredTech = 'naruto';
+      if (triggeredTech) castTechnique(triggeredTech);
+
       const k = localStorage.getItem('subrat_gemini_key');
       if (k) {
         try {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(k)}`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ system_instruction: { parts: [{ text: aiModes[aiMode].sys }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }] })
-          });
-          if (resp.ok) {
-            const j = await resp.json(); const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (txt) { addAiMsg('bot', escapeHtml(txt).replace(/\n/g, '<br>')); return; }
+          if (k.startsWith('gsk_')) {
+            const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${k}` },
+              body: JSON.stringify({
+                model: 'llama-3.3-70b-versatile',
+                messages: [{ role: 'system', content: aiModes[aiMode].sys }, ...aiHistory.slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }))]
+              })
+            });
+            if (resp.ok) {
+              const j = await resp.json();
+              const txt = j?.choices?.[0]?.message?.content;
+              if (txt) { aiHistory.push({ role: 'assistant', text: txt }); addAiMsg('bot', txt, true); return; }
+            }
+          } else {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(k)}`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                system_instruction: { parts: [{ text: aiModes[aiMode].sys }] },
+                contents: aiHistory.slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }))
+              })
+            });
+            if (resp.ok) {
+              const j = await resp.json();
+              const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (txt) { aiHistory.push({ role: 'assistant', text: txt }); addAiMsg('bot', txt, true); return; }
+            }
           }
         } catch (err) {}
       }
-      setTimeout(() => addAiMsg('bot', localAiReply(prompt, aiMode)), 150);
+
+      const reply = await smartLocalAiReply(prompt, aiMode, triggeredTech);
+      aiHistory.push({ role: 'assistant', text: reply });
+      addAiMsg('bot', reply, true);
     }
 
-    function localAiReply(q, mode) {
+    async function smartLocalAiReply(q, mode, triggeredTech) {
       const t = q.toLowerCase();
-      if (mode === 'sheroe') return `<strong>3-Second Pattern Interrupt:</strong> "Everyone thinks <em>${escapeHtml(q)}</em> takes huge teams — watch one Python pipeline handle it."<br>• <strong>Retention Beat:</strong> Live terminal execution.<br>• <strong>Loop:</strong> "...which takes us right back to—"`;
-      if (mode === 'agentops') return `<strong>DAG Execution Graph:</strong> <code>${escapeHtml(q)}</code><br>• <strong>Layer 1 (Flash Router):</strong> Context ingestion.<br>• <strong>Layer 2 (Frontier Core):</strong> Parallel synthesis + rollback.<br>• <strong>Layer 3 (HITL Gate):</strong> Human verification.`;
-      if (t.includes('speclab') || t.includes('pypi') || t.includes('spectrum')) return `<strong>SpecLab (<code>speclab-spectrum-analyzer v0.2.0</code>)</strong> on PyPI delivers AsLS baseline correction, Savitzky-Golay smoothing, peak detection, and Streamlit/PySide6 UIs.`;
-      if (t.includes('agentops') || t.includes('dag') || t.includes('hitl')) return `<strong>AgentOps Engine</strong> runs deterministic DAG agent workflows with reverse-topological rollbacks, complexity cost-routing, and strict HITL safety gates.`;
-      if (t.includes('hire') || t.includes('resume') || t.includes('subrat') || t.includes('contact')) return `Subrat Sahu builds Python, TypeScript, C++, FastAPI &amp; AI systems from Odisha, India.<br>• Resume: <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:var(--accent);">Subrat_Sahu_Resume.pdf</a> · Email: <code>subratsahu195@gmail.com</code>`;
-      if (mode === 'villain') return `<em>*Adjusts mask*</em> Contracts mapped for <code>${escapeHtml(q)}</code>: isolate interfaces cleanly, verify invariants deterministically, and automate repeatable execution.`;
-      return `10 billion percent! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, <strong>Sheroe AI</strong>, or test PowerShell cmdlets like <code>Invoke-Bankai</code> on the right.`;
+      if (triggeredTech) {
+        const lines = {
+          bankai: `**【 卍解 · 天鎖斬月 】** Tensa Zangetsu unleashed! Diagonal **Getsuga Tensho** energy wave executed at 60fps. Notice how zero external video assets were needed — pure mathematical Canvas physics + multi-voice WebAudio synth.`,
+          aizen: `**【 鏡花水月 · Shatter 】** *When were you under the impression Kyoka Suigetsu wasn't already active?* Reality glass shattered across all viewport nodes. Explore **Phantasm-Mesh** in Services for defensive deception tech.`,
+          madara: `**【 天碍震星 · Madara Uchiha 】** Dual Rinnegan × Susanoo blades invoked, dropping a flaming meteor across the DOM! Compare that shockwave physics to the **ChaosArena** & **DeltaCRDT** simulations in \`systems/index.html\`.`,
+          itachi: `**【 月読 · Itachi Uchiha 】** Crimson Tsukuyomi eclipse + **28 Karasu Crows** dispersed. Illusion layers isolated safely inside \`#anime-vfx-canvas\`.`,
+          kakashi: `**【 雷切 · Kakashi Raikiri 】** Recursive fractal **Chidori** lightning blade cracked the viewport in <2ms per frame!`,
+          samurai: `**【 一閃 · Cyber Samurai 】** Autonomous katana runner executed triple Iaijutsu cross-slashes across the workspace!`,
+          kunai: `**【 苦無・瞬身 】** 10 Shinobi Kunai with paper-bomb tags cut diagonally across the matrix!`,
+          naruto: `**【 風遁・螺旋手裏剣 】** Sage Mode Rasenshuriken turbine detonated!`,
+        };
+        return lines[triggeredTech] || 'Technique executed!';
+      }
+
+      if (t.includes('live') || t.includes('telemetry') || t.includes('stats') || t.includes('github') || t.includes('pypi')) {
+        let pypiVer = '0.2.0';
+        try {
+          const r = await fetch('https://pypi.org/pypi/speclab-spectrum-analyzer/json');
+          if (r.ok) { const d = await r.json(); pypiVer = d?.info?.version || pypiVer; }
+        } catch (e) {}
+        const repoCount = allRepos.length || 12;
+        const topNames = (allRepos.slice(0, 4).map(r => r.name).join(', ')) || 'SpecLab-Spectrum-Analyzer, agentops-platform, isomorph, FriendlyAIBot';
+        return `**Live Telemetry Synced:**\n• **PyPI (` + '`speclab-spectrum-analyzer`' + `):** Live release \`v${pypiVer}\` (IR/Raman AsLS + Savitzky-Golay engine)\n• **GitHub (` + '`@subratsahu3`' + `):** ${repoCount} public repositories indexed (${topNames})\n• Run \`Get-PyPI\` or \`Get-GitHub\` inside PowerShell on the right to inspect raw metadata.`;
+      }
+
+      if (t.includes('code') || t.includes('python') || t.includes('dag') || t.includes('fastapi') || t.includes('script') || t.includes('powershell')) {
+        if (t.includes('speclab') || t.includes('raman') || t.includes('spectrum')) {
+          return `Here is a live **SpecLab Python** spectroscopy baseline pipeline:\n\`\`\`python\nfrom speclab import asls_baseline, savgol_smooth, detect_peaks\n\nbaseline = asls_baseline(intensity, lam=1e5, p=0.01)\nclean = savgol_smooth(intensity - baseline, window=11, poly=3)\npeaks = detect_peaks(wavenumbers, clean, prominence=0.05)\n\`\`\``;
+        }
+        return `Here is an **AgentOps Deterministic DAG Task Node** in Python:\n\`\`\`python\nfrom dataclasses import dataclass\n\n@dataclass\nclass DagNode:\n    name: str\n    tier: str  # "flash" | "frontier"\n    hitl_gate: bool = False\n\nasync def run_with_rollback(nodes: list[DagNode]):\n    completed = []\n    for node in nodes:\n        completed.append(node.name)\n    return {"status": "VERIFIED", "executed": completed}\n\`\`\``;
+      }
+
+      if (mode === 'sheroe') return `**3-Second Pattern Interrupt:** *"Everyone thinks ${q} takes a 10-engineer cluster — watch one FastAPI + Python pipeline execute it live."*\n• **Retention Beat (0:04):** Trigger live terminal command + neon spark telemetry.\n• **Looping Close:** *"...which connects directly back to step one—"*`;
+      if (mode === 'agentops') return `**DAG Topology Generated for** \`${q}\`:\n• **Stage 1 (Flash Intake):** Schema validation + vector lookup via \`NanoHNSW\`.\n• **Stage 2 (Parallel Workers):** Isolated execution with reverse-topological rollback.\n• **Stage 3 (HITL Gate):** Deterministic policy check before side effects.`;
+      if (t.includes('hire') || t.includes('resume') || t.includes('subrat') || t.includes('contact')) return `**Subrat Sahu (@subratsahu3)** builds production Python, TypeScript, C++, FastAPI & Multi-Agent AI systems from Odisha, India.\n• **PyPI Package:** \`speclab-spectrum-analyzer\`\n• **Resume:** [Subrat_Sahu_Resume.pdf](Subrat_Sahu_Resume.pdf) · **Email:** \`subratsahu195@gmail.com\``;
+      if (t.includes('speclab') || t.includes('spectrum')) return `**SpecLab (` + '`speclab-spectrum-analyzer`' + `)** on PyPI delivers Asymmetric Least Squares (AsLS) baseline subtraction, Savitzky-Golay smoothing, peak detection, and Streamlit/PySide6 interactive analysis.`;
+      if (mode === 'villain') return `*Adjusts mask.* Architectural diagnosis for \`${q}\`:\n1. Separate pure compute from I/O boundaries.\n2. Guard every multi-step state mutation with rollback invariants.\n3. Verify edge cases deterministically — no guesswork.`;
+      return `10 billion percent! I can generate **Python / FastAPI / SpecLab code**, query **live PyPI & GitHub stats**, design **AgentOps DAGs**, or cast anime techniques (\`bankai\`, \`aizen\`, \`madara\`, \`itachi\`, \`kakashi\`, \`samurai\`, \`kunai\`). What should we build next?`;
     }
 
-    // --- 9. LIQUID GLASS POWERSHELL 7 ---
+    // --- 9. FULLY FUNCTIONAL LIQUID GLASS POWERSHELL 7 (VFS + PIPELINES + LIVE API + ANIME VFX) ---
     const psIn = document.getElementById('ps-input'), psLog = document.getElementById('ps-log'), psHist = [];
-    let psIdx = -1;
-    const psCmds = ['Get-Help', 'Get-Profile', 'Get-ChildItem', 'Get-Skills', 'Get-Projects', 'Invoke-Bankai', 'Invoke-Jutsu', 'Invoke-AI', 'Start-Resume', 'Clear-Host'];
+    let psIdx = -1, psCwd = 'D:\\Subrat';
+    const psCmds = [
+      'Get-Help', 'Get-Profile', 'Get-ChildItem', 'Get-Content', 'Get-Location', 'Set-Location',
+      'Get-Skills', 'Get-Projects', 'Get-Process', 'Get-Date', 'Get-History', 'Get-PyPI', 'Get-GitHub',
+      'Test-Connection', 'Invoke-Bankai', 'Invoke-Aizen', 'Invoke-Madara', 'Invoke-Itachi',
+      'Invoke-Kakashi', 'Invoke-Samurai', 'Invoke-Kunai', 'Invoke-Jutsu', 'Invoke-All',
+      'Invoke-AI', 'Start-Resume', 'Clear-Host', 'ls', 'cd', 'cat', 'pwd', 'ps', 'ping', 'calc', 'echo'
+    ];
+
+    const VFS = {
+      'D:\\Subrat': {
+        dirs: ['SpecLab-Spectrum-Analyzer', 'agentops-platform', 'sheroe-ai', 'isomorph', 'FriendlyAIBot', 'systems'],
+        files: {
+          'README.md': '# Subrat Sahu (@subratsahu3)\nRole: AI Systems Architect & Open-Source Python Developer\nPyPI: speclab-spectrum-analyzer\nStack: Python, TypeScript, C++, FastAPI, PowerShell 7',
+          'Subrat_Sahu_Resume.pdf': '[Binary PDF — Use Start-Resume to open Subrat_Sahu_Resume.pdf in a new tab]',
+          'profile.png': '[Binary PNG 58KB — Masked Anime Sovereign Portrait]'
+        }
+      },
+      'D:\\Subrat\\SpecLab-Spectrum-Analyzer': {
+        dirs: [],
+        files: {
+          'speclab_core.py': 'def asls_baseline(y, lam=1e5, p=0.01):\n    # Asymmetric Least Squares spectroscopy engine (PyPI v0.2.0)\n    return clean_spectrum',
+          'README.md': 'Scientific IR & Raman Spectroscopy Analyzer published on PyPI.'
+        }
+      },
+      'D:\\Subrat\\agentops-platform': {
+        dirs: [],
+        files: {
+          'dag_scheduler.py': 'class DagScheduler:\n    # Topological task orchestration with HITL safety gates & rollback\n    pass',
+          'architecture.txt': 'Layer 1: Flash Router -> Layer 2: Frontier DAG -> Layer 3: HITL Approval Gate'
+        }
+      },
+      'D:\\Subrat\\sheroe-ai': {
+        dirs: [],
+        files: { 'pipeline.py': 'def synthesize_hook(topic): return f"Everyone thinks {topic} needs a huge team..."' }
+      },
+      'D:\\Subrat\\isomorph': {
+        dirs: [],
+        files: { 'hypergraph.py': '# Weisfeiler-Lehman cross-domain causal hypergraph kernel matcher' }
+      },
+      'D:\\Subrat\\FriendlyAIBot': {
+        dirs: [],
+        files: { 'bot_router.py': '# Async Gemini + Groq Llama 3.3 + OpenAI multi-provider router' }
+      },
+      'D:\\Subrat\\systems': {
+        dirs: [],
+        files: { 'index.html': '10 Core Algorithms Interactive Lab — type "open systems" to launch.' }
+      }
+    };
+
+    function updatePromptLabel() {
+      const lbl = document.getElementById('ps-prompt-lbl');
+      if (lbl) lbl.textContent = `PS ${psCwd}>`;
+    }
 
     psIn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -1639,31 +1993,197 @@
         psIn.value = psIdx > 0 ? psHist[--psIdx] : (psIdx = -1, ''); e.preventDefault();
       } else if (e.key === 'Tab') {
         e.preventDefault();
-        const m = psCmds.find(c => c.toLowerCase().startsWith(psIn.value.trim().toLowerCase()));
+        const cur = psIn.value.trim().toLowerCase();
+        const dirObj = VFS[psCwd] || { dirs: [], files: {} };
+        const pool = [...psCmds, ...dirObj.dirs, ...Object.keys(dirObj.files)];
+        const m = pool.find(c => c.toLowerCase().startsWith(cur));
         if (m) psIn.value = m;
+      } else if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault(); runPs('Clear-Host');
       }
     });
 
+    function appendPsEntry(cmdText, htmlOut) {
+      const d = document.createElement('div');
+      d.className = 'ps-line-in';
+      d.style.marginBottom = '8px';
+      d.innerHTML = `<div><span style="color:#60a5fa;">PS ${escapeHtml(psCwd)}&gt;</span> <span style="color:#fef08a;">${escapeHtml(cmdText)}</span></div><div>${htmlOut}</div>`;
+      psLog.appendChild(d);
+      psLog.scrollTop = psLog.scrollHeight;
+      return d;
+    }
+
+    function applyPipeline(htmlOut, pipeStr) {
+      if (!pipeStr) return htmlOut;
+      const m = pipeStr.trim().match(/^(?:select-string|grep|findstr|where)\s+(.+)$/i);
+      if (!m) return htmlOut;
+      const term = m[1].replace(/^['"]|['"]$/g, '').toLowerCase();
+      const lines = htmlOut.split(/<br\s*\/?>|\n/).filter(l => l.replace(/<[^>]*>/g, '').toLowerCase().includes(term));
+      return lines.length ? lines.join('<br>') : `<span style="color:#94a3b8;">[Pipeline filter "${escapeHtml(term)}": 0 matches]</span>`;
+    }
+
     function runPs(raw) {
       playSfx(520, 0.04);
-      const parts = raw.trim().split(/\s+/), cmd = (parts[0] || '').toLowerCase(), arg = parts.slice(1).join(' ');
+      const pipeSegments = raw.split('|');
+      const mainRaw = (pipeSegments[0] || '').trim();
+      const pipePart = pipeSegments.slice(1).join('|').trim();
+      const parts = mainRaw.split(/\s+/), cmd = (parts[0] || '').toLowerCase(), arg = parts.slice(1).join(' ').replace(/^['"]|['"]$/g, '');
+      const dirNode = VFS[psCwd] || VFS['D:\\Subrat'];
       let out = '';
+
       switch (cmd) {
-        case 'get-help': case 'help': out = `<span style="color:#fde047;">CMDLETS:</span> Get-Profile, Get-ChildItem (dir/ls), Get-Skills, Get-Projects, Invoke-Bankai, Invoke-Jutsu, Invoke-AI &lt;prompt&gt;, Start-Resume, Clear-Host (cls)`; break;
-        case 'get-profile': case 'whoami': out = `Name: Subrat Sahu (@subratsahu3) | Title: AI Systems Architect<br>Links: <a href="https://github.com/subratsahu3" target="_blank" style="color:#60a5fa;">GitHub</a> · <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:#60a5fa;">LinkedIn</a> · <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:#60a5fa;">Resume PDF</a>`; break;
-        case 'get-childitem': case 'dir': case 'ls': out = `d-----  SpecLab-Spectrum-Analyzer/  [PyPI v0.2.0]<br>d-----  agentops-platform/          [Multi-Agent DAG]<br>d-----  sheroe-ai/                  [Autonomous Media]<br>d-----  FriendlyAIBot/              [Senku AI Bot]<br>d-----  isomorph/                   [Hypergraphs]<br>-a----  Subrat_Sahu_Resume.pdf`; break;
-        case 'get-skills': out = `Languages: Python, TypeScript, JavaScript, C++, PowerShell<br>AI Stack : Gemini API, Groq, OpenAI, DAG Routing, HITL<br>Science  : SciPy, NumPy, Pandas, Streamlit, AsLS`; break;
-        case 'get-projects': out = `SpecLab (PyPI) · AgentOps Engine · Sheroe AI · FriendlyAIBot · ISOMORPH · 10 Systems Lab`; break;
-        case 'invoke-bankai': setAnimeTheme('aizen'); out = `<span style="color:#c084fc; font-weight:700;">【 卍解 】 BANKAI ACTIVE!</span> Switched palette to Aizen Violet × Cyan.`; break;
-        case 'invoke-jutsu': setAnimeTheme('naruto'); out = `<span style="color:#ff8c00; font-weight:700;">【 螺旋丸 】 SAGE JUTSU ACTIVE!</span> Switched palette to Amber × Sky.`; break;
-        case 'invoke-ai': if (!arg) out = 'Usage: Invoke-AI "your prompt"'; else { sendQuickAi(arg); out = 'Sent prompt to Neural AI Core on left.'; } break;
-        case 'start-resume': window.open('Subrat_Sahu_Resume.pdf', '_blank'); out = 'Opened Subrat_Sahu_Resume.pdf.'; break;
-        case 'clear-host': case 'cls': case 'clear': psLog.innerHTML = ''; return;
-        default: out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type Get-Help.</span>`;
+        case 'get-help': case 'help':
+          out = `<span style="color:#fde047;">FILE &amp; SHELL:</span> pwd, cd &lt;dir&gt;, ls/dir, cat &lt;file&gt;, ps, date, history, calc &lt;expr&gt;, clear<br><span style="color:#38bdf8;">LIVE &amp; AI   :</span> Get-PyPI, Get-GitHub, ping &lt;host&gt;, Invoke-AI &lt;prompt&gt;, open systems|shiroe|resume<br><span style="color:#ff4d2a;">ANIME VFX   :</span> Invoke-Bankai, Invoke-Aizen, Invoke-Madara, Invoke-Itachi, Invoke-Kakashi, Invoke-Samurai, Invoke-Kunai, Invoke-Jutsu, Invoke-All`;
+          break;
+        case 'get-location': case 'pwd':
+          out = `Path: <span style="color:#a5f3fc;">${escapeHtml(psCwd)}</span>`;
+          break;
+        case 'set-location': case 'cd':
+          if (!arg || arg === '~' || arg === '\\') psCwd = 'D:\\Subrat';
+          else if (arg === '..') psCwd = 'D:\\Subrat';
+          else {
+            const matchDir = (dirNode.dirs || []).find(x => x.toLowerCase() === arg.toLowerCase());
+            if (matchDir && VFS['D:\\Subrat\\' + matchDir]) psCwd = 'D:\\Subrat\\' + matchDir;
+            else out = `<span style="color:#f87171;">Set-Location: Cannot find path '${escapeHtml(arg)}'. Try: ls</span>`;
+          }
+          if (!out) out = `Moved to <span style="color:#a5f3fc;">${escapeHtml(psCwd)}</span>`;
+          updatePromptLabel();
+          break;
+        case 'get-childitem': case 'dir': case 'ls': case 'gci':
+          out = [
+            ...(dirNode.dirs || []).map(d => `<span style="color:#60a5fa;">d-----</span>  ${escapeHtml(d)}\\`),
+            ...Object.keys(dirNode.files || {}).map(f => `<span style="color:#94a3b8;">-a----</span>  ${escapeHtml(f)}`)
+          ].join('<br>');
+          break;
+        case 'get-content': case 'cat': case 'type':
+          if (!arg) out = 'Usage: cat &lt;filename&gt; (try: cat README.md)';
+          else {
+            const matchFile = Object.keys(dirNode.files || {}).find(f => f.toLowerCase() === arg.toLowerCase());
+            if (matchFile) out = `<pre style="color:#a5f3fc; white-space:pre-wrap; margin:4px 0;">${escapeHtml(dirNode.files[matchFile])}</pre>`;
+            else out = `<span style="color:#f87171;">Get-Content: '${escapeHtml(arg)}' not found in ${escapeHtml(psCwd)}.</span>`;
+          }
+          break;
+        case 'get-profile': case 'whoami':
+          out = `Name: Subrat Sahu (@subratsahu3) | Role: AI Systems Architect<br>Host: GitHub Pages Liquid-Glass Kernel · Email: subratsahu195@gmail.com<br>Links: <a href="https://github.com/subratsahu3" target="_blank" style="color:#60a5fa;">GitHub</a> · <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:#60a5fa;">LinkedIn</a> · <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:#60a5fa;">Resume PDF</a>`;
+          break;
+        case 'get-skills':
+          out = `Languages: Python (3.10-3.14), TypeScript, JavaScript, C++, PowerShell 7<br>AI Stack : Gemini API, Groq Llama 3.3, AgentOps DAG, HITL Safety Gates<br>Science  : SciPy, NumPy, AsLS Baseline, Savitzky-Golay, NanoHNSW, DeltaCRDT`;
+          break;
+        case 'get-projects':
+          out = `SpecLab (PyPI v0.2.0) · AgentOps Engine · Sheroe AI · FriendlyAIBot · ISOMORPH · Phantasm-Mesh · 10 Systems Lab`;
+          break;
+        case 'get-process': case 'ps': case 'gps':
+          out = `NPM(K)   CPU(s)   Id     ProcessName<br>------   ------   --     -----------<br> 42180    12.40   1042   senku-neural-core<br> 64900    28.15   2048   agentops-dag-worker<br> 31200     4.85   3190   speclab-scipy-engine<br> 18400     2.12   4096   pwsh-liquid-glass<br> 29500     9.33   7777   anime-vfx-compositor`;
+          break;
+        case 'get-date': case 'date':
+          out = new Date().toString();
+          break;
+        case 'get-history': case 'history':
+          out = psHist.slice().reverse().map((h, i) => `${i + 1}: ${escapeHtml(h)}`).join('<br>') || 'History empty.';
+          break;
+        case 'write-output': case 'echo':
+          out = escapeHtml(arg);
+          break;
+        case 'get-variable': case 'env':
+          out = `USER=subratsahu3<br>THEME=${document.body.getAttribute('data-theme')}<br>SHELL=pwsh 7.4.6<br>AI_MODE=${aiMode}<br>SFX=${sfxEnabled}`;
+          break;
+        case 'calc':
+          try {
+            const clean = arg.replace(/[^0-9+\-*/().%\s]/g, '');
+            if (!clean) throw new Error();
+            const val = Function('"use strict"; return (' + clean + ')')();
+            out = `<span style="color:#34d399;">= ${escapeHtml(String(val))}</span>`;
+          } catch (e) { out = '<span style="color:#f87171;">Usage: calc 256 * 1024</span>'; }
+          break;
+        case 'invoke-bankai':
+          castTechnique('bankai');
+          out = `<span style="color:#ff2a3c; font-weight:700;">【 卍解 · TENSA ZANGETSU 】</span> Getsuga Tensho Blast detonated!`;
+          break;
+        case 'invoke-aizen':
+          castTechnique('aizen');
+          out = `<span style="color:#c084fc; font-weight:700;">【 鏡花水月 · AIZEN 】</span> Mirror shattered — Kyoka Suigetsu Illusion active!`;
+          break;
+        case 'invoke-madara':
+          castTechnique('madara');
+          out = `<span style="color:#60a5fa; font-weight:700;">【 天碍震星 · MADARA 】</span> Susanoo &amp; Tengai Shinsei Meteor unleashed!`;
+          break;
+        case 'invoke-itachi':
+          castTechnique('itachi');
+          out = `<span style="color:#ef4444; font-weight:700;">【 月読 · ITACHI 】</span> Tsukuyomi Crimson Moon &amp; 28 Karasu Crows summoned!`;
+          break;
+        case 'invoke-kakashi':
+          castTechnique('kakashi');
+          out = `<span style="color:#00f0ff; font-weight:700;">【 雷切 · KAKASHI 】</span> Raikiri / Chidori lightning arcs discharged!`;
+          break;
+        case 'invoke-samurai':
+          castTechnique('samurai');
+          out = `<span style="color:#38bdf8; font-weight:700;">【 一閃 · SAMURAI 】</span> Triple Iaijutsu katana slash strike executed!`;
+          break;
+        case 'invoke-kunai':
+          castTechnique('kunai');
+          out = `<span style="color:#facc15; font-weight:700;">【 苦無 · KUNAI CUT 】</span> Shinobi Kunai + paper bombs sliced across matrix!`;
+          break;
+        case 'invoke-jutsu':
+          castTechnique('naruto');
+          out = `<span style="color:#ff8c00; font-weight:700;">【 螺旋手裏剣 · NARUTO 】</span> Sage Mode Rasenshuriken shockwave unleashed!`;
+          break;
+        case 'invoke-all':
+          out = `<span style="color:#fde047; font-weight:700;">EXECUTING FULL ANIME COMBAT SEQUENCE...</span> Bankai -> Aizen -> Samurai -> Kunai -> Madara -> Itachi -> Kakashi!`;
+          ['bankai', 'kunai', 'samurai', 'aizen', 'itachi', 'kakashi', 'madara'].forEach((fx, i) => {
+            setTimeout(() => castTechnique(fx), i * 1150);
+          });
+          break;
+        case 'invoke-ai':
+          if (!arg) out = 'Usage: Invoke-AI "your question or code prompt"';
+          else { sendQuickAi(arg); out = `Dispatched "${escapeHtml(arg)}" to Neural AI Core on left.`; }
+          break;
+        case 'start-resume': case 'open': {
+          const target = (arg || 'resume').toLowerCase();
+          if (target.includes('system')) { window.open('systems/index.html', '_blank'); out = 'Opened 10 Systems Lab (systems/index.html).'; }
+          else if (target.includes('shiroe')) { window.open('shiroe/index.html', '_blank'); out = 'Opened SHEROE-BBX Suite (shiroe/index.html).'; }
+          else if (target.includes('git')) { window.open('https://github.com/subratsahu3', '_blank'); out = 'Opened github.com/subratsahu3.'; }
+          else if (target.includes('link')) { window.open('https://www.linkedin.com/in/subratsahu3', '_blank'); out = 'Opened LinkedIn profile.'; }
+          else { window.open('Subrat_Sahu_Resume.pdf', '_blank'); out = 'Opened Subrat_Sahu_Resume.pdf.'; }
+          break;
+        }
+        case 'get-pypi': {
+          const entry = appendPsEntry(raw, '<span style="color:#38bdf8;">Fetching https://pypi.org/pypi/speclab-spectrum-analyzer/json...</span>');
+          fetch('https://pypi.org/pypi/speclab-spectrum-analyzer/json')
+            .then(r => r.json())
+            .then(d => {
+              const info = d?.info || {};
+              entry.lastChild.innerHTML = `<span style="color:#34d399;">Package:</span> ${escapeHtml(info.name || 'speclab-spectrum-analyzer')} <span style="color:#fde047;">v${escapeHtml(info.version || '0.2.0')}</span><br>Summary: ${escapeHtml(info.summary || 'Spectroscopy Analyzer')}<br>License: ${escapeHtml(info.license || 'MIT')}`;
+              psLog.scrollTop = psLog.scrollHeight;
+            }).catch(() => {
+              entry.lastChild.innerHTML = `<span style="color:#fb923c;">PyPI cached metadata:</span> speclab-spectrum-analyzer v0.2.0 (MIT)`;
+            });
+          return;
+        }
+        case 'get-github': {
+          const rows = (allRepos.slice(0, 6).map(r => `★${r.stargazers_count}  ${escapeHtml(r.name)} (${escapeHtml(r.language || 'Sys')})`)).join('<br>') || 'No cached repos yet.';
+          out = applyPipeline(`<span style="color:#34d399;">Live GitHub Repos (@subratsahu3):</span><br>${rows}`, pipePart);
+          break;
+        }
+        case 'ping': case 'test-connection': {
+          const host = arg || 'subratsahu3.github.io';
+          const entry = appendPsEntry(raw, `<span style="color:#94a3b8;">Pinging ${escapeHtml(host)} with 32 bytes of neural packets...</span>`);
+          let step = 0;
+          const pingTimer = setInterval(() => {
+            step++;
+            const ms = (10 + Math.random() * 7).toFixed(1);
+            entry.lastChild.innerHTML += `<br><span style="color:#a5f3fc;">Reply from ${escapeHtml(host)}: bytes=32 time=${ms}ms TTL=64</span>`;
+            psLog.scrollTop = psLog.scrollHeight;
+            if (step >= 3) clearInterval(pingTimer);
+          }, 320);
+          return;
+        }
+        case 'clear-host': case 'cls': case 'clear':
+          psLog.innerHTML = ''; return;
+        default:
+          out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type <span style="color:#fde047;">Get-Help</span> or try <span style="color:#38bdf8;">ls, cd, cat README.md, Invoke-Bankai, Get-PyPI</span>.</span>`;
       }
-      const d = document.createElement('div'); d.style.marginBottom = '8px';
-      d.innerHTML = `<div><span style="color:#60a5fa;">PS D:\\Subrat&gt;</span> <span style="color:#fef08a;">${escapeHtml(raw)}</span></div><div>${out}</div>`;
-      psLog.appendChild(d); psLog.scrollTop = psLog.scrollHeight;
+      if (pipePart && out) out = applyPipeline(out, pipePart);
+      appendPsEntry(raw, out);
     }
 
     // --- 10. LIVE GITHUB REPOSITORIES ---

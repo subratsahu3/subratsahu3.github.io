@@ -307,6 +307,26 @@
     }
 
     .repo-link:hover { color: #fff; text-shadow: 0 0 10px var(--cyan); }
+
+    /* Premium Liquid Glass & Animation Enhancements */
+    .system-card {
+      background: linear-gradient(145deg, rgba(16, 22, 36, 0.72), rgba(7, 10, 18, 0.88));
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .system-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 240, 255, 0.08), transparent 60%);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .system-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 240, 255, 0.16); }
+    .system-card:hover::before { opacity: 1; }
+    .btn-action { position: relative; overflow: hidden; }
+    .vfx-lab-strip { margin: 1.5rem auto 0; display: flex; justify-content: center; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -315,10 +335,12 @@
     <!-- Navigation -->
     <nav class="nav-bar">
       <a href="../index.html" class="nav-brand">
+        <img src="../profile.png" alt="Subrat Sahu" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--cyan);" />
         <span>//</span> SUBRAT SAHU <span>//</span> SYSTEMS LAB
       </a>
-      <div class="nav-links">
+      <div class="nav-links" style="flex-wrap:wrap;">
         <a href="../index.html" class="nav-btn">← Main Portfolio</a>
+        <a href="../shiroe/index.html" class="nav-btn">Sheroe BBX ↗</a>
         <a href="https://github.com/subratsahu3" target="_blank" class="nav-btn">GitHub Profile ↗</a>
       </div>
     </nav>
@@ -330,6 +352,7 @@
       <p class="lab-subtitle">
         High-impact distributed primitives, zero-dependency engines, and algorithmic systems engineered from first principles. Test each architecture live below.
       </p>
+      <div id="subpage-vfx-mount" class="vfx-lab-strip"></div>
     </header>
 
     <!-- Systems Suite -->
@@ -846,6 +869,24 @@
         `[CURSORS] Head (Write): ${head} | Tail (Read): ${tail} | Inflight Count: ${head - tail}\n` +
         (poppedItem ? `[CONSUMED] Popped: ${poppedItem}` : `[PRODUCED] Pushed into slot ${(head - 1) & (ringCap - 1)}`);
     }
+  </script>
+  <script src="../anime-fx.js"></script>
+  <script>
+    if (window.bindPremiumPageFX) window.bindPremiumPageFX('#subpage-vfx-mount');
+    window.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.system-card').forEach(c => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    document.querySelectorAll('.output-console').forEach(el => {
+      new MutationObserver(() => {
+        el.classList.remove('fx-pulse');
+        void el.offsetWidth;
+        el.classList.add('fx-pulse');
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
   </script>
 </body>
 </html>
