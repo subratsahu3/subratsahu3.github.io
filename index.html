@@ -16,6 +16,7 @@
   <meta property="og:description" content="Creator of SpecLab (PyPI), AgentOps Engine, Sheroe AI, ISOMORPH, and Phantasm-Mesh. Interactive Portfolio, AI Core, PowerShell &amp; Arcade." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://subratsahu3.github.io/" />
+  <meta property="og:image" content="https://subratsahu3.github.io/profile.png" />
 
   <!-- Google Search Entity Schema -->
   <script type="application/ld+json">
@@ -28,6 +29,7 @@
         "name": "Subrat Sahu",
         "alternateName": ["subratsahu3", "The Villain in Mask"],
         "url": "https://subratsahu3.github.io/",
+        "image": "https://subratsahu3.github.io/profile.png",
         "email": "mailto:subratsahu195@gmail.com",
         "jobTitle": "AI Systems Architect & Open-Source Software Developer",
         "address": {
@@ -70,26 +72,24 @@
   }
   </script>
 
-  <!-- Editorial Display + Italic Serif + Monospace Typography -->
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #030305;
-      --surface: rgba(255, 255, 255, 0.032);
-      --surface-strong: rgba(14, 14, 18, 0.72);
+      --bg: #030306;
       --border: rgba(255, 255, 255, 0.11);
-      --border-hi: rgba(255, 255, 255, 0.24);
+      --border-hi: rgba(255, 255, 255, 0.25);
       --accent: #ff4d2a;
       --accent-soft: rgba(255, 77, 42, 0.22);
-      --accent-glow: rgba(255, 77, 42, 0.48);
+      --accent-glow: rgba(255, 77, 42, 0.5);
       --accent-alt: #00f0ff;
       --text: #f5f5f7;
       --muted: #8e929b;
       --chrome: linear-gradient(180deg, #ffffff 0%, #d4d8e1 52%, #6b7280 100%);
-      --glass-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --glass-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
       --display: 'Syne', 'Inter', sans-serif;
       --serif: 'Instrument Serif', Georgia, serif;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -97,22 +97,21 @@
       --jp: 'Noto Sans JP', sans-serif;
     }
 
-    /* Anime Accent Presets (Preserves Editorial Noir Architecture) */
     body[data-theme="aizen"] {
       --accent: #a855f7;
       --accent-soft: rgba(168, 85, 247, 0.2);
-      --accent-glow: rgba(168, 85, 247, 0.45);
+      --accent-glow: rgba(168, 85, 247, 0.48);
       --accent-alt: #00f0ff;
     }
     body[data-theme="naruto"] {
       --accent: #ff8c00;
-      --accent-soft: rgba(255, 140, 0, 0.2);
-      --accent-glow: rgba(255, 140, 0, 0.45);
+      --accent-soft: rgba(255, 140, 0, 0.22);
+      --accent-glow: rgba(255, 140, 0, 0.48);
       --accent-alt: #38bdf8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); }
+    html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; max-width: 100%; }
 
     body {
       background: var(--bg);
@@ -120,49 +119,63 @@
       font-family: var(--sans);
       line-height: 1.6;
       overflow-x: hidden;
+      max-width: 100%;
       position: relative;
     }
 
-    /* Pre-loader Cinematic Curtain */
+    /* Scroll Progress Laser Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 10002;
+      box-shadow: 0 0 10px var(--accent);
+      pointer-events: none;
+    }
+
+    /* Snappy Cinematic Preloader */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: radial-gradient(circle at 50% 50%, #141418 0%, #020203 70%);
+      background: radial-gradient(circle at 50% 50%, #141418 0%, #020203 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      animation: preloaderExit 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: preloaderExit 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes preloaderExit {
-      0%, 55% { opacity: 1; visibility: visible; }
+      0%, 50% { opacity: 1; visibility: visible; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
     .loader-mark {
       font-family: var(--display);
-      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-size: clamp(1.8rem, 4.5vw, 3.4rem);
       font-weight: 800;
       letter-spacing: 0.12em;
       background: var(--chrome);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: glitchPulse 0.9s ease-in-out infinite alternate;
+      animation: glitchPulse 0.7s ease-in-out infinite alternate;
     }
     .loader-sub {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       letter-spacing: 0.28em;
       color: var(--accent);
       text-transform: uppercase;
     }
     @keyframes glitchPulse {
-      0% { transform: scale(0.98); letter-spacing: 0.14em; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+      0% { transform: scale(0.98); letter-spacing: 0.14em; }
       100% { transform: scale(1.01); letter-spacing: 0.08em; filter: drop-shadow(0 0 22px var(--accent-glow)); }
     }
 
-    /* Subtle Atmospheric Aurora Behind Liquid Glass */
+    /* Ambient Drifting Aurora Orbs + Cosmic Canvas */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -172,19 +185,31 @@
     }
     .ambient-spot {
       position: absolute;
-      width: 680px;
-      height: 680px;
+      width: 660px; height: 660px;
       border-radius: 50%;
-      filter: blur(130px);
-      opacity: 0.14;
+      filter: blur(135px);
+      opacity: 0.16;
       background: radial-gradient(circle, var(--accent), transparent 70%);
       transition: background 0.5s ease;
+      animation: auroraDrift 16s ease-in-out infinite alternate;
     }
-    .spot-top { top: -240px; left: 50%; transform: translateX(-50%); }
-    .spot-mid { top: 45%; right: -240px; opacity: 0.1; }
-    .spot-bot { bottom: -260px; left: -180px; opacity: 0.12; }
+    .spot-top { top: -230px; left: 50%; transform: translateX(-50%); }
+    .spot-mid { top: 42%; right: -220px; opacity: 0.12; animation-delay: -6s; }
+    .spot-bot { bottom: -250px; left: -160px; opacity: 0.14; animation-delay: -11s; }
+    @keyframes auroraDrift {
+      0% { transform: translate(-2%, 0) scale(1); }
+      100% { transform: translate(3%, -3%) scale(1.08); }
+    }
 
-    /* Custom Precision Cursor */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Smooth Precision Cursor */
     .cursor-dot {
       width: 6px; height: 6px;
       border-radius: 50%;
@@ -196,7 +221,7 @@
       box-shadow: 0 0 12px var(--accent);
     }
     .cursor-ring {
-      width: 32px; height: 32px;
+      width: 34px; height: 34px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.28);
       position: fixed;
@@ -206,20 +231,20 @@
       transition: width 0.2s, height 0.2s, border-color 0.2s;
     }
 
-    /* Sticky Editorial Navigation Bar with Liquid Glass Blur */
+    /* Sticky Liquid Glass Top Nav */
     .top-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(3, 3, 5, 0.68);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: rgba(3, 3, 6, 0.72);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 15px 24px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -227,31 +252,34 @@
     }
     .wordmark {
       font-family: var(--display);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: #fff;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .wordmark-dot {
-      width: 8px; height: 8px;
+    .nav-avatar {
+      width: 30px; height: 30px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 12px var(--accent-soft);
     }
 
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
     }
     .nav-link {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
@@ -271,11 +299,7 @@
     }
     .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .mode-pill {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.04);
@@ -296,9 +320,9 @@
       transition: all 0.2s;
     }
     .mode-btn.active {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
       color: #fff;
-      box-shadow: 0 0 10px var(--accent-soft);
+      box-shadow: 0 0 12px var(--accent-soft);
     }
     .sfx-btn {
       background: rgba(255, 255, 255, 0.04);
@@ -312,7 +336,6 @@
     }
     .sfx-btn:hover { color: #fff; border-color: var(--border-hi); }
 
-    /* Shared Container & Liquid Glass Spotlight Surface */
     .container {
       max-width: 1260px;
       margin: 0 auto;
@@ -321,28 +344,38 @@
       z-index: 2;
     }
 
+    /* Liquid Glass Container + Magnetic Pointer Spotlight */
     .liquid-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 16, 0.74) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 12, 18, 0.72) 100%);
       border: 1px solid var(--border);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), var(--glass-bevel);
       position: relative;
       overflow: hidden;
     }
-    /* Pointer-tracking spotlight overlay on cards */
     .liquid-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.075), transparent 60%);
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 60%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
     .liquid-card:hover::before { opacity: 1; }
 
-    /* Eyebrow Label */
+    /* Smooth Scroll-Reveal Physics */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     .eyebrow {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -360,7 +393,6 @@
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
     }
-
     .chrome-title {
       font-family: var(--display);
       font-weight: 800;
@@ -371,83 +403,169 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* ==================== 1. HERO (PARTICLE ANIME PORTRAIT + GIANT PORTFOLIO) ==================== */
+    /* ==================== 1. HERO: LIVING PROFILE SPOTLIGHT + ORBITAL PARTICLE BURST ==================== */
     .hero-section {
-      min-height: min(calc(100vh - 64px), 840px);
+      min-height: min(calc(100vh - 60px), 840px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 2rem 0 3.5rem;
+      padding: 1.5rem 0 3.5rem;
       overflow: hidden;
     }
-
     .hero-top-meta {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       font-family: var(--mono);
       font-size: 0.72rem;
       letter-spacing: 0.16em;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
       text-transform: uppercase;
     }
 
-    .particle-stage {
+    /* Living Holographic Portrait Stage */
+    .portrait-stage {
       position: relative;
-      width: min(760px, 100%);
-      height: 410px;
+      width: 440px;
+      max-width: 92vw;
+      height: 365px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.065) 0%, rgba(255, 77, 42, 0.04) 38%, transparent 68%);
-      border-radius: 50%;
+      perspective: 1000px;
     }
-    #portrait-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
+    #portrait-aura-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 3;
     }
 
-    /* Giant Editorial Portfolio Overlay */
+    /* Orbital Rotating Holographic Rings around Profile */
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ring-1 {
+      width: 318px; height: 318px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      animation: spinCW 26s linear infinite;
+    }
+    .ring-2 {
+      width: 344px; height: 344px;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-soft);
+      animation: spinCCW 14s linear infinite;
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+    }
+    .ring-3 {
+      width: 372px; height: 372px;
+      border: 1px dashed rgba(0, 240, 255, 0.24);
+      animation: spinCW 38s linear infinite;
+    }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    /* Zero-G Floating Masked Liquid Glass Portrait */
+    .profile-orb {
+      width: 286px;
+      height: 286px;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 0 55px var(--accent-glow),
+        0 25px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 28px rgba(0, 0, 0, 0.65);
+      animation: zeroGFloat 6.5s ease-in-out infinite;
+      transition: transform 0.22s ease-out, filter 0.25s ease;
+    }
+    @keyframes zeroGFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.8deg); }
+    }
+    .profile-orb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+      filter: contrast(1.06) saturate(1.12);
+      transition: transform 0.35s ease;
+    }
+    .profile-orb:hover img {
+      transform: scale(1.06);
+    }
+    /* Specular Glass Sweep & Scanner Line across Profile Image */
+    .profile-orb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.28) 0%, transparent 38%, transparent 65%, rgba(255,77,42,0.18) 100%);
+      pointer-events: none;
+    }
+    .bio-scan-line {
+      position: absolute;
+      left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-alt), var(--accent), transparent);
+      box-shadow: 0 0 14px var(--accent-alt);
+      opacity: 0.72;
+      animation: scanVertical 3.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 4;
+    }
+    @keyframes scanVertical {
+      0%, 100% { top: 8%; opacity: 0.25; }
+      50% { top: 88%; opacity: 0.85; }
+    }
+
+    /* Giant Metallic PORTFOLIO Typography */
     .hero-headline-wrap {
       text-align: center;
-      margin-top: -72px;
+      margin-top: -42px;
       position: relative;
-      z-index: 4;
+      z-index: 5;
       pointer-events: none;
       max-width: 100%;
     }
     .hero-portfolio-title {
       font-family: var(--display);
-      font-size: clamp(2.6rem, 8.2vw, 6.6rem);
+      font-size: clamp(1.75rem, 8.2vw, 6.5rem);
+      max-width: 100%;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 0.92;
-      background: linear-gradient(180deg, #ffffff 25%, #b8bec9 68%, #4b5563 100%);
+      background: linear-gradient(180deg, #ffffff 22%, #c9ced8 66%, #4b5563 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 16px 38px rgba(0, 0, 0, 0.92));
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.95));
     }
     .hero-subtitle-line {
-      margin-top: 12px;
+      margin-top: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
-      font-size: 1.05rem;
       pointer-events: auto;
     }
     .hero-italic-role {
       font-family: var(--serif);
       font-style: italic;
       font-size: 1.65rem;
-      color: #e2e8f0;
-      letter-spacing: 0.02em;
+      color: #e5e7eb;
     }
     .hero-jp-badge {
       font-family: var(--jp);
@@ -460,13 +578,13 @@
       border-radius: 999px;
       backdrop-filter: blur(12px);
     }
-
     .hero-cta-bar {
-      margin-top: 26px;
+      margin-top: 22px;
       display: flex;
-      gap: 12px;
+      gap: 11px;
       flex-wrap: wrap;
       justify-content: center;
+      pointer-events: auto;
     }
     .btn-pill {
       display: inline-flex;
@@ -479,26 +597,26 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       border: 1px solid var(--border-hi);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.055);
       color: #fff;
       backdrop-filter: blur(14px);
     }
     .btn-pill:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 8px 24px var(--accent-soft);
+      box-shadow: 0 8px 26px var(--accent-soft);
     }
     .btn-pill.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 8px 28px var(--accent-glow);
+      box-shadow: 0 8px 30px var(--accent-glow);
     }
     .btn-pill.primary:hover {
       filter: brightness(1.1);
-      box-shadow: 0 12px 34px var(--accent-glow);
+      box-shadow: 0 12px 36px var(--accent-glow);
     }
 
     /* ==================== 2. ABOUT & INFINITE MARQUEE STACK ==================== */
@@ -510,23 +628,32 @@
       border-top: 1px solid var(--border);
       align-items: start;
     }
-    .intro-display {
-      font-size: clamp(3rem, 6vw, 4.8rem);
+    .intro-display { font-size: clamp(3rem, 6vw, 4.8rem); }
+    .about-card { border-radius: 22px; padding: 2rem 2.2rem; }
+    .about-header-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .about-card {
-      border-radius: 22px;
-      padding: 2rem 2.2rem;
+    .about-avatar {
+      width: 58px; height: 58px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 18px var(--accent-soft);
     }
     .about-card p {
       color: #d1d5db;
-      font-size: 1.02rem;
+      font-size: 1rem;
       line-height: 1.75;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
     .about-card p:last-child { margin-bottom: 0; }
     .about-card strong { color: #fff; }
 
-    /* Infinite Horizontal Tech Marquee */
     .stack-marquee-wrap {
       padding: 1.5rem 0 5rem;
       border-bottom: 1px solid var(--border);
@@ -536,609 +663,271 @@
       display: flex;
       gap: 12px;
       width: max-content;
-      animation: marqueeLeft 32s linear infinite;
+      animation: marqueeLeft 30s linear infinite;
       margin-bottom: 12px;
     }
     .marquee-track.reverse {
-      animation: marqueeRight 36s linear infinite;
+      animation: marqueeRight 34s linear infinite;
       margin-bottom: 0;
     }
-    .stack-marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
-    }
-    @keyframes marqueeLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes marqueeRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
+    .stack-marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes marqueeRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
     .tech-pill {
       padding: 9px 18px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.038);
       border: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 0.8rem;
       color: #e2e8f0;
       white-space: nowrap;
       backdrop-filter: blur(12px);
-      transition: border-color 0.2s, color 0.2s;
+      transition: all 0.2s;
     }
-    .tech-pill:hover {
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .tech-pill:hover { border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 
-    /* ==================== 3. NUMBERED SERVICES (01 - 05 WHAT I BUILD) ==================== */
-    .services-section {
-      padding: 5.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
+    /* ==================== 3. NUMBERED SERVICES (01 - 05) ==================== */
+    .services-section { padding: 5.5rem 0; border-bottom: 1px solid var(--border); }
     .services-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem;
     }
-    .services-title {
-      font-size: clamp(2.3rem, 5.5vw, 4.2rem);
-      text-align: right;
-    }
+    .services-title { font-size: clamp(2.3rem, 5.5vw, 4.2rem); text-align: right; }
     .service-row {
       border-top: 1px solid var(--border);
-      padding: 1.65rem 1rem;
+      padding: 1.6rem 1rem;
       cursor: pointer;
       transition: background 0.25s ease, padding-left 0.25s ease;
     }
     .service-row:last-child { border-bottom: 1px solid var(--border); }
-    .service-row:hover {
-      background: rgba(255, 255, 255, 0.03);
-      padding-left: 1.75rem;
-    }
-    .service-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .service-left {
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
-    }
-    .service-num {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .service-name {
-      font-family: var(--display);
-      font-size: clamp(1.15rem, 2.5vw, 1.7rem);
-      font-weight: 700;
-      color: #f8fafc;
-    }
-    .service-arrow {
-      font-size: 1.35rem;
-      color: var(--accent);
-      transition: transform 0.25s ease;
-    }
+    .service-row:hover { background: rgba(255, 255, 255, 0.035); padding-left: 1.75rem; }
+    .service-main { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .service-left { display: flex; align-items: baseline; gap: 24px; }
+    .service-num { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+    .service-name { font-family: var(--display); font-size: clamp(1.15rem, 2.5vw, 1.7rem); font-weight: 700; color: #f8fafc; }
+    .service-arrow { font-size: 1.35rem; color: var(--accent); transition: transform 0.25s ease; }
     .service-row:hover .service-arrow { transform: translate(4px, -4px); }
     .service-detail {
-      max-height: 0;
-      overflow: hidden;
+      max-height: 0; overflow: hidden;
       transition: max-height 0.35s ease, margin-top 0.3s ease;
-      color: var(--muted);
-      font-size: 0.94rem;
-      padding-left: 44px;
+      color: var(--muted); font-size: 0.94rem; padding-left: 44px;
     }
-    .service-row.open .service-detail {
-      max-height: 160px;
-      margin-top: 10px;
-    }
+    .service-row.open .service-detail { max-height: 160px; margin-top: 10px; }
 
-    /* ==================== 4. INTEGRATED AI NEXUS + LIQUID GLASS POWERSHELL 7 ==================== */
-    .workstation-section {
-      padding: 5.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .workstation-grid {
-      display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
-      gap: 1.5rem;
-      margin-top: 1.75rem;
-    }
-    .ws-panel {
-      border-radius: 22px;
-      display: flex;
-      flex-direction: column;
-      min-height: 455px;
-    }
+    /* ==================== 4. AI CORE × LIQUID GLASS POWERSHELL 7 ==================== */
+    .workstation-section { padding: 5.5rem 0; border-bottom: 1px solid var(--border); }
+    .workstation-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 1.5rem; margin-top: 1.75rem; }
+    .ws-panel { border-radius: 22px; display: flex; flex-direction: column; min-height: 455px; }
     .win-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.74rem;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; background: rgba(255, 255, 255, 0.045);
+      border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 0.74rem;
     }
     .win-dots { display: flex; align-items: center; gap: 7px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
     .dr { background: #ff5f56; } .dy { background: #ffbd2e; } .dg { background: #27c93f; }
 
     .ai-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 16px;
-      background: rgba(0, 0, 0, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px;
+      background: rgba(0, 0, 0, 0.35); border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .ai-tab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--muted); font-family: var(--mono); font-size: 0.72rem;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
     }
-    .ai-tab.active, .ai-tab:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .ai-feed {
-      flex: 1;
-      padding: 14px 16px;
-      overflow-y: auto;
-      max-height: 265px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-    .ai-msg {
-      padding: 10px 14px;
-      border-radius: 14px;
-      max-width: 92%;
-      line-height: 1.5;
-    }
-    .ai-msg.bot {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-    }
-    .ai-msg.user {
-      align-self: flex-end;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: #fff;
-    }
-    .ai-sender {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 3px;
-    }
-    .quick-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 6px 16px;
-    }
-    .q-chip {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .ai-tab.active, .ai-tab:hover { background: rgba(255, 255, 255, 0.13); border-color: var(--accent); color: #fff; }
+    .ai-feed { flex: 1; padding: 14px 16px; overflow-y: auto; max-height: 265px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; }
+    .ai-msg { padding: 10px 14px; border-radius: 14px; max-width: 92%; line-height: 1.5; }
+    .ai-msg.bot { align-self: flex-start; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #e2e8f0; }
+    .ai-msg.user { align-self: flex-end; background: var(--accent-soft); border: 1px solid var(--accent); color: #fff; }
+    .ai-sender { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.68rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 16px; }
+    .q-chip { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 0.68rem; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
     .q-chip:hover { color: #fff; border-color: var(--accent); }
-    .ai-input-row {
-      display: flex;
-      gap: 8px;
-      padding: 10px 16px 14px;
-      border-top: 1px solid var(--border);
-    }
-    .glass-field {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 13px;
-      color: #fff;
-      font-family: var(--sans);
-      font-size: 0.86rem;
-      outline: none;
-    }
+    .ai-input-row { display: flex; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--border); }
+    .glass-field { flex: 1; min-width: 0; background: rgba(255, 255, 255, 0.055); border: 1px solid var(--border); border-radius: 12px; padding: 9px 13px; color: #fff; font-family: var(--sans); font-size: 0.86rem; outline: none; }
     .glass-field:focus { border-color: var(--accent); }
-    .accent-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 0 16px;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .byok-box {
-      display: none;
-      padding: 10px 16px;
-      background: rgba(0, 0, 0, 0.65);
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-    }
+    .accent-btn { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 0 16px; font-family: var(--mono); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .byok-box { display: none; padding: 10px 16px; background: rgba(0, 0, 0, 0.65); border-bottom: 1px solid var(--border); gap: 8px; align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: 0.72rem; }
     .byok-box.open { display: flex; }
 
-    /* PowerShell 7 Frosted Glass Blue Surface */
     .ps-panel {
-      background: linear-gradient(155deg, rgba(16, 36, 86, 0.56) 0%, rgba(7, 13, 30, 0.82) 100%);
-      border: 1px solid rgba(96, 165, 250, 0.34);
-      backdrop-filter: blur(26px) saturate(175%);
-      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      background: linear-gradient(155deg, rgba(16, 36, 86, 0.58) 0%, rgba(7, 13, 30, 0.84) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      border-radius: 22px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 455px;
+      border-radius: 22px; display: flex; flex-direction: column; overflow: hidden; min-height: 455px;
     }
-    .ps-chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 8px 14px;
-      background: rgba(2, 10, 32, 0.45);
-      border-bottom: 1px solid rgba(96, 165, 250, 0.2);
-    }
-    .ps-chip {
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      color: #93c5fd;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+    .ps-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 14px; background: rgba(2, 10, 32, 0.45); border-bottom: 1px solid rgba(96, 165, 250, 0.2); }
+    .ps-chip { background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.32); color: #93c5fd; font-family: var(--mono); font-size: 0.68rem; padding: 3px 9px; border-radius: 6px; cursor: pointer; }
     .ps-chip:hover { background: rgba(96, 165, 250, 0.3); color: #fff; }
-    .ps-body {
-      flex: 1;
-      padding: 14px 16px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .ps-log {
-      flex: 1;
-      overflow-y: auto;
-      max-height: 290px;
-      color: #e2e8f0;
-      line-height: 1.55;
-      margin-bottom: 10px;
-    }
-    .ps-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(96, 165, 250, 0.22);
-    }
+    .ps-body { flex: 1; padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .ps-log { flex: 1; overflow-y: auto; max-height: 290px; color: #e2e8f0; line-height: 1.55; margin-bottom: 10px; }
+    .ps-row { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(96, 165, 250, 0.22); }
     .ps-prompt { color: #60a5fa; font-weight: 700; white-space: nowrap; }
-    .ps-in {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fde047;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-    }
+    .ps-in { flex: 1; min-width: 0; width: 100%; background: transparent; border: none; outline: none; color: #fde047; font-family: var(--mono); font-size: 0.8rem; }
 
-    /* ==================== 5. FEATURED ENGINEERING (ALTERNATING LAPTOP SHOWCASE) ==================== */
-    .projects-section {
-      padding: 5.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .feature-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-      margin-top: 3.5rem;
-    }
+    /* ==================== 5. FEATURED ENGINEERING + LIVE ANIMATED LAPTOP SCREENS ==================== */
+    .projects-section { padding: 5.5rem 0; border-bottom: 1px solid var(--border); }
+    .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3.5rem; }
     .feature-row.reverse .feature-mockup { order: -1; }
-    .proj-title {
-      font-family: var(--display);
-      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
-      font-weight: 800;
-      line-height: 1.05;
-      margin-bottom: 0.65rem;
-    }
-    .proj-title em {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 400;
-      color: #d4d8e1;
-      font-size: 1.15em;
-    }
-    .proj-lead {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.25rem;
-      color: #e5e7eb;
-      margin-bottom: 0.85rem;
-    }
-    .proj-desc {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.25rem;
-    }
-    .proj-tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-    .proj-tag {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-    }
+    .proj-title { font-family: var(--display); font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 800; line-height: 1.05; margin-bottom: 0.65rem; }
+    .proj-title em { font-family: var(--serif); font-style: italic; font-weight: 400; color: #d4d8e1; font-size: 1.15em; }
+    .proj-lead { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: #e5e7eb; margin-bottom: 0.85rem; }
+    .proj-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.25rem; }
+    .proj-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .proj-tag { font-family: var(--mono); font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: #cbd5e1; }
 
-    /* Dark Studio Hardware Laptop Mockup Frame */
     .feature-mockup {
-      border-radius: 22px;
-      padding: 1.25rem;
-      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), rgba(6, 6, 9, 0.96));
+      border-radius: 22px; padding: 1.25rem;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), rgba(6, 6, 10, 0.96));
       border: 1px solid var(--border);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), var(--glass-bevel);
       transform: perspective(900px) rotateY(-4deg);
-      transition: transform 0.35s ease, border-color 0.3s;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
     }
-    .feature-row.reverse .feature-mockup {
-      transform: perspective(900px) rotateY(4deg);
-    }
-    .feature-mockup:hover {
-      transform: perspective(900px) rotateY(0deg) translateY(-4px);
-      border-color: var(--border-hi);
-    }
-    .laptop-screen {
-      background: #060913;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 14px;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-    }
-    .laptop-base {
-      height: 10px;
-      margin: 6px 14% 0;
-      border-radius: 0 0 12px 12px;
-      background: linear-gradient(180deg, #374151, #111827);
-    }
+    .feature-row.reverse .feature-mockup { transform: perspective(900px) rotateY(4deg); }
+    .feature-mockup:hover { transform: perspective(900px) rotateY(0deg) translateY(-5px); border-color: var(--border-hi); }
+    .laptop-screen { background: #060914; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 14px; font-family: var(--mono); font-size: 0.74rem; position: relative; overflow: hidden; }
+    .laptop-base { height: 10px; margin: 6px 14% 0; border-radius: 0 0 12px 12px; background: linear-gradient(180deg, #374151, #111827); }
 
-    /* Live GitHub Filterable Grid Below Featured */
-    .repo-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 4rem 0 1.4rem;
+    /* Live Animation Effects Inside Studio Screens */
+    @keyframes sweepX { 0% { transform: translateX(0px); } 100% { transform: translateX(320px); } }
+    .spec-cursor { animation: sweepX 4.5s ease-in-out infinite alternate; }
+    @keyframes dagStepPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(255,77,42,0); border-color: rgba(255,255,255,0.16); }
+      50% { box-shadow: 0 0 18px var(--accent-soft); border-color: var(--accent); }
     }
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.1rem;
-    }
-    .repo-item {
-      border-radius: 16px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.24s ease, border-color 0.24s ease;
-    }
-    .repo-item:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-    .repo-item a.rtitle {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      text-decoration: none;
-    }
+    .dag-node-1 { animation: dagStepPulse 3s infinite 0s; }
+    .dag-node-2 { animation: dagStepPulse 3s infinite 1s; }
+    .dag-node-3 { animation: dagStepPulse 3s infinite 2s; }
+    @keyframes dashFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    .edge-flow { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
+
+    .repo-controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 4rem 0 1.4rem; }
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 1.1rem; }
+    .repo-item { border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.24s ease, border-color 0.24s ease; }
+    .repo-item:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .repo-item a.rtitle { font-family: var(--mono); font-size: 1rem; font-weight: 700; color: #fff; text-decoration: none; }
     .repo-item a.rtitle:hover { color: var(--accent); }
 
-    /* ==================== 6. PLAY SECTION: BREAK IT IF YOU CAN (BRICK BREAKER) ==================== */
-    .play-section {
-      padding: 5.5rem 0;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-    .arcade-wrap {
-      margin-top: 2rem;
-      border-radius: 24px;
-      padding: 1.25rem;
-    }
+    /* ==================== 6. PLAY SECTION: BREAK IT IF YOU CAN ==================== */
+    .play-section { padding: 5.5rem 0; border-bottom: 1px solid var(--border); text-align: center; }
+    .arcade-wrap { margin-top: 2rem; border-radius: 24px; padding: 1.25rem; }
     .arcade-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      padding: 0 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; font-family: var(--mono); font-size: 0.72rem;
+      color: var(--muted); margin-bottom: 10px; padding: 0 6px;
     }
     #arcade-canvas {
-      width: 100%;
-      max-width: 1040px;
-      height: 300px;
-      background: #050508;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      display: block;
-      margin: 0 auto;
-      cursor: ew-resize;
+      width: 100%; max-width: 1040px; height: 300px;
+      background: #050509; border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 14px; display: block; margin: 0 auto; cursor: ew-resize;
     }
 
     /* ==================== 7. CONTACT & FOOTER ==================== */
-    .contact-section {
-      padding: 5.5rem 0 4rem;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
-      align-items: center;
-    }
-    .contact-headline {
-      font-family: var(--display);
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.2rem;
-    }
+    .contact-section { padding: 5.5rem 0 4rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .contact-headline { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-bottom: 1.2rem; }
     .contact-headline .hl { color: var(--accent); }
-    .bento-contact {
-      border-radius: 22px;
-      padding: 1.8rem 2rem;
-    }
-    .bento-row {
-      padding: 11px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .bento-contact { border-radius: 22px; padding: 1.8rem 2rem; }
+    .bento-row { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .bento-row:last-child { border-bottom: none; }
-    .bento-k {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
+    .bento-k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
     .bento-v { font-size: 0.96rem; font-weight: 600; color: #fff; }
-    .social-circles {
-      display: flex;
-      gap: 10px;
-      margin-top: 6px;
-    }
+    .social-circles { display: flex; gap: 10px; margin-top: 6px; }
     .soc-circle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      text-decoration: none;
-      transition: all 0.2s;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      color: #fff; font-family: var(--mono); font-size: 0.74rem; text-decoration: none; transition: all 0.2s;
     }
-    .soc-circle:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .soc-circle:hover { border-color: var(--accent); background: var(--accent-soft); }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 1.75rem 0 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 0.76rem; color: var(--muted);
     }
     footer a { color: #fff; text-decoration: none; }
     footer a:hover { color: var(--accent); }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      padding: 11px 18px;
-      border-radius: 14px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      z-index: 10001;
-      display: none;
-    }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 11px 18px; border-radius: 14px; font-family: var(--mono); font-size: 0.78rem; z-index: 10001; display: none; }
     .toast.show { display: block; }
 
     @media (max-width: 960px) {
-      .about-grid, .workstation-grid, .feature-row, .contact-section {
-        grid-template-columns: 1fr;
-      }
+      .about-grid, .workstation-grid, .feature-row, .contact-section { grid-template-columns: 1fr; }
+      .about-grid > *, .workstation-grid > *, .feature-row > *, .contact-section > * { min-width: 0; }
       .feature-row.reverse .feature-mockup { order: 0; }
       .services-title { text-align: left; }
     }
     @media (max-width: 720px) {
+      .container { padding: 0 14px; max-width: 100%; overflow-x: hidden; }
+      .nav-inner { padding: 10px 12px; gap: 6px; max-width: 100%; }
+      .wordmark { font-size: 0.68rem; letter-spacing: 0.04em; gap: 6px; }
+      .nav-avatar { width: 22px; height: 22px; }
+      .mode-btn { padding: 3px 5px; font-size: 0.58rem; }
+      .sfx-btn { padding: 3px 6px; font-size: 0.58rem; }
       .cursor-dot, .cursor-ring { display: none !important; }
       .nav-menu { display: none; }
-      .particle-stage { height: 320px; }
-      .hero-headline-wrap { margin-top: -54px; }
+      .hero-section { max-width: 100%; padding: 1rem 0 2.5rem; }
+      .hero-top-meta { justify-content: center; text-align: center; font-size: 0.6rem; letter-spacing: 0.08em; }
+      .hero-headline-wrap { margin-top: -24px; width: 100%; max-width: 100%; padding: 0 4px; }
+      .hero-portfolio-title { font-size: clamp(1.35rem, 6.2vw, 2.8rem); letter-spacing: -0.02em; }
+      .hero-italic-role { font-size: 1.08rem; }
+      .hero-jp-badge { font-size: 0.68rem; padding: 3px 10px; }
+      .hero-cta-bar { gap: 8px; margin-top: 1.25rem; }
+      .hero-cta-bar .btn-pill { padding: 8px 14px; font-size: 0.78rem; }
+      .portrait-stage { width: 100%; max-width: 100%; height: 270px; }
+      .profile-orb { width: 196px; height: 196px; }
+      .ring-1 { width: 220px; height: 220px; }
+      .ring-2 { width: 242px; height: 242px; }
+      .ring-3 { width: 264px; height: 264px; }
+      .chrome-title { font-size: clamp(1.25rem, 5.4vw, 2.2rem) !important; }
+      .services-title { font-size: clamp(1.4rem, 6.2vw, 2.2rem); }
+      .contact-headline { font-size: clamp(1.3rem, 5.4vw, 2.2rem); }
+      .proj-title { font-size: clamp(1.3rem, 5.6vw, 2rem); }
+      .feature-mockup { transform: none !important; padding: 0.9rem; }
+      .win-bar { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+      #arcade-canvas { height: 200px; }
+      .workstation-grid, .feature-row, .about-grid, .contact-section, .ws-panel, .ps-panel, .arcade-wrap, .bento-contact, .about-card { max-width: 100%; min-width: 0; }
+      .repo-controls .glass-field { min-width: 0; width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .sfx-btn { display: none; }
     }
   </style>
 </head>
 <body data-theme="noir">
 
-  <!-- Cinematic Spotlight Pre-loader -->
+  <div id="scroll-progress"></div>
+
+  <!-- Spotlight Preloader -->
   <div id="preloader" aria-hidden="true">
     <div class="loader-mark">SUBRAT SAHU</div>
     <div class="loader-sub">INITIALIZING LIQUID GLASS MATRIX · 仮面の策士</div>
   </div>
 
-  <!-- Atmospheric Glow -->
+  <!-- Ambient Glow & Particle Field -->
   <div class="ambient-glow">
     <div class="ambient-spot spot-top"></div>
     <div class="ambient-spot spot-mid"></div>
     <div class="ambient-spot spot-bot"></div>
   </div>
+  <canvas id="ambient-canvas"></canvas>
 
   <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursor-dot"></div>
   <div class="cursor-ring" id="cursor-ring"></div>
-
   <div class="toast liquid-card" id="toast">Copied to clipboard.</div>
 
-  <!-- Sticky Nav -->
+  <!-- Sticky Nav with Real Profile Avatar -->
   <header class="top-nav">
     <div class="nav-inner">
       <a href="#home" class="wordmark">
-        <span class="wordmark-dot"></span>
+        <img src="profile.png" alt="Subrat Sahu Avatar" class="nav-avatar" />
         <span>SUBRAT SAHU</span>
       </a>
 
@@ -1153,7 +942,7 @@
       </nav>
 
       <div class="nav-controls">
-        <div class="mode-pill" title="Switch Accent & Anime Resonance">
+        <div class="mode-pill" title="Switch Anime Accent">
           <button class="mode-btn active" onclick="setAnimeTheme('noir', this)">🔥 Noir</button>
           <button class="mode-btn" onclick="setAnimeTheme('aizen', this)">卍 Aizen</button>
           <button class="mode-btn" onclick="setAnimeTheme('naruto', this)">🌀 Sage</button>
@@ -1165,16 +954,22 @@
 
   <main class="container">
 
-    <!-- 1. HERO SECTION: INTERACTIVE PARTICLE ANIME PORTRAIT + GIANT PORTFOLIO -->
+    <!-- 1. HERO SECTION: LIVING PROFILE ORB + ORBITAL RINGS + SCROLL PARTICLE BURST -->
     <section id="home" class="hero-section">
       <div class="hero-top-meta">
         <span>@subratsahu3 // Odisha, India</span>
         <span id="typewriter-meta" style="color:var(--accent);">AI Systems Architect</span>
       </div>
 
-      <!-- Particle-Assembled Masked Anime Mastermind Portrait (Scrolls -> Disperses) -->
-      <div class="particle-stage" id="particle-stage">
-        <canvas id="portrait-canvas"></canvas>
+      <div class="portrait-stage" id="portrait-stage">
+        <canvas id="portrait-aura-canvas"></canvas>
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+        <div class="orbit-ring ring-3"></div>
+        <div class="profile-orb" id="profile-orb">
+          <img src="profile.png" alt="Subrat Sahu — The Villain in Mask" />
+          <div class="bio-scan-line"></div>
+        </div>
       </div>
 
       <div class="hero-headline-wrap">
@@ -1193,24 +988,31 @@
       </div>
     </section>
 
-    <!-- 2. ABOUT & INFINITE STACK MARQUEE -->
-    <section id="about" class="about-grid">
+    <!-- 2. ABOUT & INFINITE MARQUEE -->
+    <section id="about" class="about-grid reveal">
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span> ABOUT ME</div>
         <h2 class="chrome-title intro-display">Intro</h2>
       </div>
 
       <div class="liquid-card about-card">
+        <div class="about-header-badge">
+          <img src="profile.png" alt="Subrat Sahu" class="about-avatar" />
+          <div>
+            <div style="font-weight:700; font-size:1.05rem; color:#fff;">Subrat Sahu <span style="color:var(--accent); font-family:var(--mono); font-size:0.78rem;">@subratsahu3</span></div>
+            <div style="font-family:var(--mono); font-size:0.74rem; color:var(--muted);">AI Systems Architect · PyPI Maintainer · The Villain in Mask</div>
+          </div>
+        </div>
         <p>
-          I am <strong>Subrat Sahu</strong>, an AI systems architect and open-source developer building distributed multi-agent pipelines, scientific spectroscopy software on <strong>PyPI</strong>, and autonomous engineering systems in <strong>Python, TypeScript, and C++</strong>.
+          I build distributed multi-agent pipelines, scientific spectroscopy software published on <strong>PyPI</strong>, and full-stack software infrastructure in <strong>Python, TypeScript, and C++</strong>.
         </p>
         <p>
-          Whether designing DAG orchestration with deterministic Human-in-the-Loop rollback (<strong>AgentOps</strong>), cross-domain scientific discovery hypergraphs (<strong>ISOMORPH</strong>), or 7-agent viral automation (<strong>Sheroe AI</strong>), I ship clean software that works from zero to one.
+          From DAG workflow orchestration with deterministic Human-in-the-Loop rollback (<strong>AgentOps</strong>) to neuro-symbolic discovery hypergraphs (<strong>ISOMORPH</strong>) and autonomous content pipelines (<strong>Sheroe AI</strong>), every system is engineered to run cleanly in production.
         </p>
       </div>
     </section>
 
-    <div class="stack-marquee-wrap" aria-label="Technical Stack Marquee">
+    <div class="stack-marquee-wrap reveal" aria-label="Technical Stack Marquee">
       <div class="eyebrow"><span class="eyebrow-dot"></span> THE STACK</div>
       <div class="marquee-track">
         <span class="tech-pill">Python 3.10–3.14</span>
@@ -1256,12 +1058,12 @@
       </div>
     </div>
 
-    <!-- 3. SERVICES / CAPABILITIES (01 - 05) -->
-    <section id="services" class="services-section">
+    <!-- 3. SERVICES / CAPABILITIES -->
+    <section id="services" class="services-section reveal">
       <div class="services-head">
         <div>
           <div class="eyebrow"><span class="eyebrow-dot"></span> SERVICES &amp; ARCHITECTURE</div>
-          <p style="color:var(--muted); max-width:440px; font-size:0.95rem;">Click any capability row to inspect exact architecture stack and shipped repositories.</p>
+          <p style="color:var(--muted); max-width:440px; font-size:0.95rem;">Click any row to inspect the architecture stack and shipped repositories.</p>
         </div>
         <h2 class="chrome-title services-title">WHAT I<br>CAN DO</h2>
       </div>
@@ -1271,7 +1073,7 @@
           <div class="service-left"><span class="service-num">01</span><span class="service-name">Agentic AI &amp; Autonomous Workflows</span></div>
           <span class="service-arrow">↗</span>
         </div>
-        <div class="service-detail">DAG topological task schedulers, dynamic complexity-based LLM routing, reverse-topological rollback recovery, and deterministic HITL approval gates (shipped in AgentOps Engine &amp; Sheroe AI).</div>
+        <div class="service-detail">DAG topological task schedulers, dynamic complexity-based LLM routing, reverse-topological rollback recovery, and deterministic HITL approval gates (AgentOps Engine &amp; Sheroe AI).</div>
       </div>
 
       <div class="service-row" onclick="toggleService(this)">
@@ -1279,7 +1081,7 @@
           <div class="service-left"><span class="service-num">02</span><span class="service-name">Scientific Computing &amp; PyPI Toolkits</span></div>
           <span class="service-arrow">↗</span>
         </div>
-        <div class="service-detail">Precision IR &amp; Raman spectroscopy signal processing: AsLS baseline subtraction, Savitzky-Golay smoothing, peak detection, pytest suites, and Streamlit/PySide6 apps (SpecLab v0.2.0 on PyPI).</div>
+        <div class="service-detail">IR &amp; Raman spectroscopy signal processing: AsLS baseline subtraction, Savitzky-Golay smoothing, peak detection, pytest suites, and Streamlit/PySide6 UIs (SpecLab v0.2.0 on PyPI).</div>
       </div>
 
       <div class="service-row" onclick="toggleService(this)">
@@ -1287,7 +1089,7 @@
           <div class="service-left"><span class="service-num">03</span><span class="service-name">Conversational Multi-Provider Bots</span></div>
           <span class="service-arrow">↗</span>
         </div>
-        <div class="service-detail">Asynchronous bots uniting Google Gemini, Groq Llama 3.3, and OpenAI APIs with contextual memory, live personality switching, and Docker deployment (FriendlyAIBot / Senku AI).</div>
+        <div class="service-detail">Asynchronous bots uniting Google Gemini, Groq Llama 3.3, and OpenAI APIs with contextual memory, personality switching, and Docker deployment (FriendlyAIBot / Senku AI).</div>
       </div>
 
       <div class="service-row" onclick="toggleService(this)">
@@ -1295,7 +1097,7 @@
           <div class="service-left"><span class="service-num">04</span><span class="service-name">Distributed Systems &amp; Deception Tech</span></div>
           <span class="service-arrow">↗</span>
         </div>
-        <div class="service-detail">Low-level systems primitives covering NanoHNSW vector search, DeltaCRDT sync, AdaptivePID controllers, adaptive cyber tarpits (Phantasm-Mesh), and Causal Hypergraphs (ISOMORPH).</div>
+        <div class="service-detail">Low-level primitives covering NanoHNSW vector search, DeltaCRDT state sync, AdaptivePID control, cyber tarpits (Phantasm-Mesh), and Causal Hypergraphs (ISOMORPH).</div>
       </div>
 
       <div class="service-row" onclick="toggleService(this)">
@@ -1303,15 +1105,15 @@
           <div class="service-left"><span class="service-num">05</span><span class="service-name">Creative Liquid-Glass Web &amp; SEO</span></div>
           <span class="service-arrow">↗</span>
         </div>
-        <div class="service-detail">Canvas particle simulations, Web Audio synthesizers, interactive PowerShell consoles, Lighthouse-fast static sites, and Google Search Schema.org Knowledge Graph optimization.</div>
+        <div class="service-detail">Canvas particle simulations, Web Audio synths, interactive PowerShell consoles, Lighthouse-fast static sites, and Google Search Schema.org optimization.</div>
       </div>
     </section>
 
     <!-- 4. INTEGRATED AI NEXUS + LIQUID GLASS POWERSHELL 7 -->
-    <section id="workstation" class="workstation-section">
+    <section id="workstation" class="workstation-section reveal">
       <div class="eyebrow"><span class="eyebrow-dot"></span> LIVE INTERACTIVE WORKSTATION</div>
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
-        <h2 class="chrome-title" style="font-size:clamp(2rem, 4.5vw, 3.2rem);">AI CORE × POWERSHELL</h2>
+        <h2 class="chrome-title" style="font-size:clamp(1.45rem, 4.5vw, 3.2rem);">AI CORE × POWERSHELL</h2>
         <span style="font-family:var(--mono); font-size:0.78rem; color:var(--muted);">Senku AI · Sheroe AI · AgentOps DAG · Windows PowerShell 7.4</span>
       </div>
 
@@ -1342,7 +1144,7 @@
 
           <div class="ai-feed" id="ai-feed">
             <div class="ai-msg bot">
-              <span class="ai-sender">SENKU AI // INTEGRATED CORE</span>
+              <span class="ai-sender"><img src="profile.png" alt="AI" style="width:16px;height:16px;border-radius:50%;object-fit:cover;"/> SENKU AI // INTEGRATED CORE</span>
               10 billion percent online! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, or switch to <strong>Sheroe Hook</strong> / <strong>AgentOps DAG</strong> for instant workflow generation.
             </div>
           </div>
@@ -1395,12 +1197,11 @@
       </div>
     </section>
 
-    <!-- 5. FEATURED ENGINEERING (ALTERNATING EDITORIAL GRID + DARK STUDIO LAPTOP MOCKUPS) -->
-    <section id="projects" class="projects-section">
+    <!-- 5. FEATURED ENGINEERING -->
+    <section id="projects" class="projects-section reveal">
       <div class="eyebrow"><span class="eyebrow-dot"></span> PRODUCTION SYSTEMS</div>
-      <h2 class="chrome-title" style="font-size:clamp(2.2rem, 5vw, 3.8rem);">FEATURED<br>ENGINEERING</h2>
+      <h2 class="chrome-title" style="font-size:clamp(1.55rem, 5vw, 3.8rem);">FEATURED<br>ENGINEERING</h2>
 
-      <!-- Project 1: SpecLab -->
       <div class="feature-row">
         <div>
           <h3 class="proj-title">SPECLAB <em>Analyzer</em></h3>
@@ -1420,11 +1221,12 @@
           <div class="laptop-screen">
             <div style="display:flex; justify-content:space-between; color:var(--accent); margin-bottom:10px;">
               <span>● speclab-spectrum-analyzer v0.2.0</span>
-              <span>AsLS + Peak Fit</span>
+              <span>LIVE SWEEP</span>
             </div>
             <svg viewBox="0 0 360 130" width="100%" style="display:block;">
               <path d="M10,115 Q90,110 170,104 T350,95" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4"/>
               <path d="M10,110 C45,108 55,35 72,35 C89,35 96,104 125,102 C148,100 162,18 178,18 C194,18 206,96 238,94 C258,92 270,48 286,48 C302,48 318,90 350,88" fill="none" stroke="var(--accent-alt)" stroke-width="2.4"/>
+              <line x1="20" y1="8" x2="20" y2="122" stroke="var(--accent)" stroke-width="1.2" opacity="0.65" class="spec-cursor"/>
               <circle cx="72" cy="35" r="4" fill="var(--accent)"/>
               <circle cx="178" cy="18" r="4.5" fill="var(--accent)"/>
               <circle cx="286" cy="48" r="4" fill="var(--accent)"/>
@@ -1435,7 +1237,6 @@
         </div>
       </div>
 
-      <!-- Project 2: AgentOps Engine -->
       <div class="feature-row reverse">
         <div>
           <h3 class="proj-title">AGENTOPS <em>Engine</em></h3>
@@ -1455,9 +1256,9 @@
               <span>94% Coverage</span>
             </div>
             <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; padding:12px 0;">
-              <div style="padding:10px; border:1px solid rgba(255,255,255,0.14); border-radius:8px; background:rgba(255,255,255,0.03);">1. Ingest<br><span style="color:#38bdf8;">Flash Tier</span></div>
-              <div style="padding:10px; border:1px solid var(--accent); border-radius:8px; background:var(--accent-soft);">2. Synthesize<br><span style="color:#fde047;">DAG Parallel</span></div>
-              <div style="padding:10px; border:1px solid #10b981; border-radius:8px; background:rgba(16,185,129,0.12);">3. Gate<br><span style="color:#34d399;">HITL Verified</span></div>
+              <div class="dag-node-1" style="padding:10px; border:1px solid rgba(255,255,255,0.14); border-radius:8px; background:rgba(255,255,255,0.03);">1. Ingest<br><span style="color:#38bdf8;">Flash Tier</span></div>
+              <div class="dag-node-2" style="padding:10px; border:1px solid rgba(255,255,255,0.14); border-radius:8px; background:rgba(255,255,255,0.03);">2. Synthesize<br><span style="color:#fde047;">DAG Parallel</span></div>
+              <div class="dag-node-3" style="padding:10px; border:1px solid rgba(255,255,255,0.14); border-radius:8px; background:rgba(255,255,255,0.03);">3. Gate<br><span style="color:#34d399;">HITL Verified</span></div>
             </div>
             <div style="color:#94a3b8; margin-top:6px;">Rollback Manager: READY · Trace Telemetry: STREAMING</div>
           </div>
@@ -1465,7 +1266,6 @@
         </div>
       </div>
 
-      <!-- Project 3: ISOMORPH & Systems Lab -->
       <div class="feature-row">
         <div>
           <h3 class="proj-title">ISOMORPH <em>Hypergraphs</em></h3>
@@ -1485,13 +1285,13 @@
           <div class="laptop-screen">
             <div style="display:flex; justify-content:space-between; color:var(--accent-alt); margin-bottom:10px;">
               <span>● isomorph + systems-lab</span>
-              <span>Live Interactive</span>
+              <span>Topology Sync</span>
             </div>
             <svg viewBox="0 0 360 120" width="100%" style="display:block;">
-              <line x1="60" y1="60" x2="155" y2="28" stroke="#64748b" stroke-width="1.4"/>
-              <line x1="60" y1="60" x2="155" y2="92" stroke="#64748b" stroke-width="1.4"/>
-              <line x1="155" y1="28" x2="295" y2="55" stroke="var(--accent)" stroke-width="1.8"/>
-              <line x1="155" y1="92" x2="295" y2="55" stroke="var(--accent-alt)" stroke-width="1.8"/>
+              <line x1="60" y1="60" x2="155" y2="28" stroke="#64748b" stroke-width="1.4" class="edge-flow"/>
+              <line x1="60" y1="60" x2="155" y2="92" stroke="#64748b" stroke-width="1.4" class="edge-flow"/>
+              <line x1="155" y1="28" x2="295" y2="55" stroke="var(--accent)" stroke-width="1.8" class="edge-flow"/>
+              <line x1="155" y1="92" x2="295" y2="55" stroke="var(--accent-alt)" stroke-width="1.8" class="edge-flow"/>
               <circle cx="60" cy="60" r="10" fill="var(--accent)"/>
               <circle cx="155" cy="28" r="8" fill="#e2e8f0"/>
               <circle cx="155" cy="92" r="8" fill="var(--accent-alt)"/>
@@ -1503,7 +1303,6 @@
         </div>
       </div>
 
-      <!-- Filterable Live Repositories Grid -->
       <div class="repo-controls">
         <input type="text" id="repo-search" class="glass-field" placeholder="Search all GitHub repositories by keyword or language..." oninput="filterRepos()" />
         <button class="q-chip active" style="padding:8px 14px; font-size:0.76rem;" onclick="setFilter('all', this)">ALL</button>
@@ -1516,15 +1315,15 @@
       </div>
     </section>
 
-    <!-- 6. PLAY SECTION: BREAK IT IF YOU CAN (INTERACTIVE BRICK-BREAKER) -->
-    <section id="play" class="play-section">
+    <!-- 6. PLAY SECTION: BREAK IT IF YOU CAN (AUTO-DEMO + PLAYER CONTROL + NEON TRAIL) -->
+    <section id="play" class="play-section reveal">
       <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE ARCADE SHOWCASE</div>
-      <h2 class="chrome-title" style="font-size:clamp(2.2rem, 5vw, 3.8rem);">BREAK IT IF YOU CAN</h2>
-      <p style="color:var(--muted); margin-top:8px; font-size:0.95rem;">Move your mouse or use ← / → arrow keys to shatter the destructible ASCII matrix bricks.</p>
+      <h2 class="chrome-title" style="font-size:clamp(1.55rem, 5vw, 3.8rem);">BREAK IT IF YOU CAN</h2>
+      <p style="color:var(--muted); margin-top:8px; font-size:0.95rem;">Move your mouse or press ← / → to take control of the paddle and shatter the matrix.</p>
 
       <div class="arcade-wrap liquid-card">
         <div class="arcade-hud">
-          <span>DESTRUCTIBLE TEXT MATRIX // PIXEL BITMAP</span>
+          <span>DESTRUCTIBLE TEXT MATRIX // <strong id="arcade-mode" style="color:var(--accent-alt);">AUTO-PILOT ACTIVE</strong></span>
           <span>SCORE: <strong id="arcade-score" style="color:#fff;">0</strong> &nbsp;|&nbsp; BRICKS LEFT: <strong id="arcade-left" style="color:var(--accent);">--</strong></span>
           <button class="q-chip" onclick="resetArcade()">↻ Reset Matrix</button>
         </div>
@@ -1533,7 +1332,7 @@
     </section>
 
     <!-- 7. CONTACT & FOOTER -->
-    <section id="contact" class="contact-section">
+    <section id="contact" class="contact-section reveal">
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span> AVAILABLE FOR ARCHITECTURE, ENGINEERING &amp; ROLES</div>
         <h2 class="contact-headline">LET'S BUILD <span class="hl">INTELLIGENT</span> SYSTEMS.</h2>
@@ -1577,13 +1376,42 @@
   </main>
 
   <script>
-    // --- 0. CINEMATIC PRE-LOADER ---
-    setTimeout(() => {
-      const pre = document.getElementById('preloader');
-      if (pre) pre.remove();
-    }, 1350);
+    // --- 0. PRELOADER CLEANUP ---
+    setTimeout(() => { const p = document.getElementById('preloader'); if (p) p.remove(); }, 1250);
 
-    // --- 1. WEB AUDIO SYNTH SFX ---
+    // --- 1. SCROLL PROGRESS + SCROLL REVEAL OBSERVER + PORTRAIT PARALLAX ---
+    const scrollBar = document.getElementById('scroll-progress');
+    const profileOrb = document.getElementById('profile-orb');
+    const portraitStage = document.getElementById('portrait-stage');
+
+    const revEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('visible');
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revEls.forEach(el => obs.observe(el));
+    }
+    setTimeout(() => revEls.forEach(el => el.classList.add('visible')), 900);
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docH > 0 ? window.scrollY / docH : 0;
+      scrollBar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+
+      // Smooth scroll-linked dispersion & parallax on Portrait Orb
+      const s = Math.min(1, window.scrollY / 420);
+      if (profileOrb && portraitStage) {
+        portraitStage.style.opacity = String(Math.max(0.15, 1 - s * 0.9));
+        portraitStage.style.transform = `translateY(${-s * 28}px) scale(${1 + s * 0.06})`;
+      }
+    }, { passive: true });
+
+    // --- 2. WEB AUDIO SYNTH SFX ---
     let audioCtx = null, sfxEnabled = true;
     function toggleAudio() {
       sfxEnabled = !sfxEnabled;
@@ -1595,16 +1423,15 @@
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        g.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.025, audioCtx.currentTime);
         g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
         o.connect(g); g.connect(audioCtx.destination);
         o.start(); o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
 
-    // --- 2. THEME SWITCHER (NOIR / AIZEN / NARUTO) ---
+    // --- 3. THEME SWITCHER ---
     let currentAccentHex = '#ff4d2a';
     const seals = {
       noir: { seal: '仮面の策士 · 10 BILLION %', hex: '#ff4d2a' },
@@ -1625,7 +1452,7 @@
       playSfx(theme === 'naruto' ? 680 : theme === 'aizen' ? 520 : 420, 0.1, 'triangle');
     }
 
-    // --- 3. CURSOR + LIQUID GLASS SPOTLIGHT TRACKING ---
+    // --- 4. CURSOR + 3D PORTRAIT TILT + LIQUID CARD SPOTLIGHT ---
     const cDot = document.getElementById('cursor-dot');
     const cRing = document.getElementById('cursor-ring');
     let mx = -200, my = -200, rx = -200, ry = -200;
@@ -1638,6 +1465,14 @@
         card.style.setProperty('--mx', (mx - r.left) + 'px');
         card.style.setProperty('--my', (my - r.top) + 'px');
       });
+      if (portraitStage && profileOrb) {
+        const pr = portraitStage.getBoundingClientRect();
+        if (my >= pr.top - 100 && my <= pr.bottom + 100) {
+          const dx = (mx - (pr.left + pr.width / 2)) / pr.width;
+          const dy = (my - (pr.top + pr.height / 2)) / pr.height;
+          profileOrb.style.transform = `rotateY(${dx * 14}deg) rotateX(${-dy * 14}deg)`;
+        }
+      }
     });
     function animCursor() {
       rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
@@ -1646,140 +1481,83 @@
     }
     animCursor();
 
-    // --- 4. HALFTONE / PARTICLE-ASSEMBLED MASKED ANIME PORTRAIT WITH SCROLL DISPERSION ---
-    const pCanvas = document.getElementById('portrait-canvas');
+    // --- 5. AMBIENT COSMIC / SAKURA EMBER FIELD + ORBITAL PORTRAIT PARTICLES ---
+    const aB = document.getElementById('ambient-canvas');
+    const aBCtx = aB.getContext('2d');
+    let cw = aB.width = window.innerWidth, ch = aB.height = window.innerHeight;
+    window.addEventListener('resize', () => { cw = aB.width = window.innerWidth; ch = aB.height = window.innerHeight; });
+
+    const bgDots = [];
+    for (let i = 0; i < (window.innerWidth > 768 ? 50 : 20); i++) {
+      bgDots.push({
+        x: Math.random() * cw, y: Math.random() * ch,
+        vx: (Math.random() - 0.5) * 0.35, vy: -0.2 - Math.random() * 0.45,
+        r: Math.random() * 1.9 + 0.7, petal: i % 4 === 0, angle: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.025
+      });
+    }
+
+    const pCanvas = document.getElementById('portrait-aura-canvas');
     const pCtx = pCanvas.getContext('2d');
-    const portraitDots = [];
-    let pW = 760, pH = 430;
-    let pointerLocalX = -999, pointerLocalY = -999;
+    pCanvas.width = 440; pCanvas.height = 365;
+    const auraSparks = Array.from({ length: 46 }, (_, idx) => ({
+      angle: (idx / 46) * Math.PI * 2,
+      radius: 148 + Math.random() * 44,
+      speed: (idx % 2 === 0 ? 1 : -1) * (0.004 + Math.random() * 0.006),
+      size: Math.random() * 2.2 + 1,
+      driftY: (Math.random() - 0.5) * 28,
+      accent: idx % 3 === 0
+    }));
 
-    function buildPortraitParticles() {
-      pCanvas.width = pW; pCanvas.height = pH;
-      const off = document.createElement('canvas');
-      off.width = pW; off.height = pH;
-      const octx = off.getContext('2d');
-      octx.clearRect(0, 0, pW, pH);
-
-      // Draw crisp stylized masked anime architect bust on offscreen canvas, then sample dots!
-      const cx = pW / 2, cy = pH / 2 - 15;
-      // Halo glow ring
-      octx.strokeStyle = '#666';
-      octx.lineWidth = 3;
-      octx.beginPath(); octx.arc(cx, cy - 15, 138, 0, Math.PI * 2); octx.stroke();
-
-      // Shoulders & tactical cloak collar
-      octx.fillStyle = '#cfcfcf';
-      octx.beginPath();
-      octx.moveTo(cx - 145, cy + 165);
-      octx.lineTo(cx - 96, cy + 58);
-      octx.lineTo(cx - 38, cy + 44);
-      octx.lineTo(cx, cy + 78);
-      octx.lineTo(cx + 38, cy + 44);
-      octx.lineTo(cx + 96, cy + 58);
-      octx.lineTo(cx + 145, cy + 165);
-      octx.closePath();
-      octx.fill();
-
-      // Spiky Anime Silhouette Hair
-      octx.fillStyle = '#e5e5e5';
-      octx.beginPath();
-      octx.moveTo(cx - 64, cy - 10);
-      octx.lineTo(cx - 88, cy - 58);
-      octx.lineTo(cx - 48, cy - 68);
-      octx.lineTo(cx - 34, cy - 118);
-      octx.lineTo(cx - 4, cy - 84);
-      octx.lineTo(cx + 26, cy - 122);
-      octx.lineTo(cx + 52, cy - 68);
-      octx.lineTo(cx + 90, cy - 54);
-      octx.lineTo(cx + 64, cy - 10);
-      octx.closePath();
-      octx.fill();
-
-      // Face contour
-      octx.fillStyle = '#9ca3af';
-      octx.beginPath();
-      octx.moveTo(cx - 48, cy - 28);
-      octx.lineTo(cx + 48, cy - 28);
-      octx.lineTo(cx + 40, cy + 28);
-      octx.lineTo(cx, cy + 54);
-      octx.lineTo(cx - 40, cy + 28);
-      octx.closePath();
-      octx.fill();
-
-      // Half Cyber Mask / Visor highlight (accent dots!)
-      octx.fillStyle = '#ff4d2a';
-      octx.fillRect(cx - 34, cy - 16, 26, 9);
-      octx.fillRect(cx + 8, cy - 16, 26, 9);
-      octx.fillRect(cx - 32, cy + 14, 64, 18);
-
-      const img = octx.getImageData(0, 0, pW, pH).data;
-      portraitDots.length = 0;
-      const step = 5;
-      for (let y = 12; y < pH - 12; y += step) {
-        for (let x = 80; x < pW - 80; x += step) {
-          const i = (y * pW + x) * 4;
-          const a = img[i + 3];
-          if (a > 40) {
-            const isAccent = img[i] > 235 && img[i + 1] < 120;
-            portraitDots.push({
-              bx: x, by: y,
-              vx: (Math.random() - 0.5) * 180,
-              vy: -Math.random() * 240 - 40,
-              r: isAccent ? 2.1 : (img[i] > 200 ? 1.7 : 1.15),
-              isAccent,
-              phase: Math.random() * Math.PI * 2
-            });
-          }
+    function drawAmbientAndAura(ts) {
+      aBCtx.clearRect(0, 0, cw, ch);
+      for (const p of bgDots) {
+        p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+        if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
+        if (p.petal) {
+          aBCtx.save();
+          aBCtx.translate(p.x, p.y); aBCtx.rotate(p.angle);
+          aBCtx.beginPath(); aBCtx.ellipse(0, 0, p.r * 2.1, p.r * 0.9, 0, 0, Math.PI * 2);
+          aBCtx.fillStyle = currentAccentHex; aBCtx.globalAlpha = 0.32; aBCtx.fill();
+          aBCtx.restore();
+        } else {
+          aBCtx.beginPath(); aBCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          aBCtx.fillStyle = '#e5e7eb'; aBCtx.globalAlpha = 0.28; aBCtx.fill();
         }
       }
-    }
-    buildPortraitParticles();
+      aBCtx.globalAlpha = 1;
 
-    pCanvas.addEventListener('mousemove', (e) => {
-      const r = pCanvas.getBoundingClientRect();
-      pointerLocalX = ((e.clientX - r.left) / r.width) * pW;
-      pointerLocalY = ((e.clientY - r.top) / r.height) * pH;
-    });
-    pCanvas.addEventListener('mouseleave', () => { pointerLocalX = -999; pointerLocalY = -999; });
-
-    function drawPortraitParticles(ts) {
-      pCtx.clearRect(0, 0, pW, pH);
-      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / 420));
-      const t = ts * 0.0018;
-
-      for (let i = 0; i < portraitDots.length; i++) {
-        const d = portraitDots[i];
-        let x = d.bx + Math.sin(t + d.phase) * 1.4 + d.vx * scrollRatio * scrollRatio;
-        let y = d.by + Math.cos(t + d.phase) * 1.4 + d.vy * scrollRatio * scrollRatio;
-
-        // Magnetic cursor deflection
-        const dx = x - pointerLocalX, dy = y - pointerLocalY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 75 && dist > 0.1) {
-          const push = ((75 - dist) / 75) * 18;
-          x += (dx / dist) * push;
-          y += (dy / dist) * push;
-        }
-
-        const alpha = Math.max(0, 1 - scrollRatio * 1.15);
-        pCtx.globalAlpha = alpha;
-        pCtx.fillStyle = d.isAccent ? currentAccentHex : '#e5e7eb';
-        pCtx.beginPath();
-        pCtx.arc(x, y, d.r, 0, Math.PI * 2);
-        pCtx.fill();
+      // Orbital energy sparks + scroll scatter burst around Portrait Orb
+      pCtx.clearRect(0, 0, 440, 365);
+      const s = Math.min(1, window.scrollY / 380);
+      for (const sp of auraSparks) {
+        sp.angle += sp.speed;
+        const rad = sp.radius + s * 110;
+        const x = 220 + Math.cos(sp.angle) * rad;
+        const y = 182 + Math.sin(sp.angle) * rad - s * 75;
+        pCtx.globalAlpha = Math.max(0.15, (1 - s) * 0.85);
+        pCtx.fillStyle = sp.accent ? currentAccentHex : '#00f0ff';
+        pCtx.shadowColor = sp.accent ? currentAccentHex : '#00f0ff';
+        pCtx.shadowBlur = 8;
+        pCtx.beginPath(); pCtx.arc(x, y, sp.size, 0, Math.PI * 2); pCtx.fill();
       }
-      pCtx.globalAlpha = 1;
-      requestAnimationFrame(drawPortraitParticles);
+      pCtx.shadowBlur = 0; pCtx.globalAlpha = 1;
+      requestAnimationFrame(drawAmbientAndAura);
     }
-    requestAnimationFrame(drawPortraitParticles);
+    requestAnimationFrame(drawAmbientAndAura);
 
-    // --- 5. SERVICES EXPANDER ---
-    function toggleService(row) {
-      row.classList.toggle('open');
-      playSfx(540, 0.04);
-    }
+    // --- 6. TYPEWRITER SUBTITLE ---
+    const titles = ['AI Systems Architect', 'PyPI Maintainer (SpecLab)', 'AgentOps & Sheroe AI', 'The Villain in Mask'];
+    let tIdx = 0;
+    setInterval(() => {
+      tIdx = (tIdx + 1) % titles.length;
+      const el = document.getElementById('typewriter-meta');
+      if (el) el.textContent = titles[tIdx];
+    }, 2600);
 
-    // --- 6. INTEGRATED AI WORKSPACE ---
+    // --- 7. SERVICES EXPANDER ---
+    function toggleService(row) { row.classList.toggle('open'); playSfx(540, 0.04); }
+
+    // --- 8. INTEGRATED AI CORE ---
     let aiMode = 'senku';
     const aiModes = {
       senku: { name: "SENKU AI // KNOWLEDGE CORE", sys: "You are Senku AI, Subrat Sahu's sharp, factual engineering assistant." },
@@ -1796,37 +1574,29 @@
       addAiMsg('bot', `Switched mode to <strong>${aiModes[mode].name}</strong>. Ready.`);
     }
     function toggleByok() {
-      const box = document.getElementById('byok-box');
-      box.classList.toggle('open');
+      const box = document.getElementById('byok-box'); box.classList.toggle('open');
       const k = localStorage.getItem('subrat_gemini_key') || '';
       if (k) document.getElementById('gemini-key-in').value = k;
     }
     function saveKey() {
       const k = document.getElementById('gemini-key-in').value.trim();
-      if (k) { localStorage.setItem('subrat_gemini_key', k); showToast('Gemini API key stored in local browser.'); document.getElementById('byok-box').classList.remove('open'); }
+      if (k) { localStorage.setItem('subrat_gemini_key', k); showToast('Gemini API key stored locally.'); document.getElementById('byok-box').classList.remove('open'); }
     }
-    function clearKey() {
-      localStorage.removeItem('subrat_gemini_key'); document.getElementById('gemini-key-in').value = ''; showToast('Cleared Gemini key.');
-    }
+    function clearKey() { localStorage.removeItem('subrat_gemini_key'); document.getElementById('gemini-key-in').value = ''; showToast('Cleared Gemini key.'); }
     function addAiMsg(role, htmlBody) {
       const feed = document.getElementById('ai-feed');
-      const d = document.createElement('div');
-      d.className = `ai-msg ${role}`;
-      d.innerHTML = `<span class="ai-sender">${role === 'user' ? 'VISITOR' : aiModes[aiMode].name}</span>${htmlBody}`;
-      feed.appendChild(d);
-      feed.scrollTop = feed.scrollHeight;
+      const d = document.createElement('div'); d.className = `ai-msg ${role}`;
+      const avatar = role === 'bot' ? '<img src="profile.png" alt="AI" style="width:15px;height:15px;border-radius:50%;object-fit:cover;"/> ' : '';
+      d.innerHTML = `<span class="ai-sender">${avatar}${role === 'user' ? 'VISITOR' : aiModes[aiMode].name}</span>${htmlBody}`;
+      feed.appendChild(d); feed.scrollTop = feed.scrollHeight;
     }
     function sendQuickAi(q) { document.getElementById('ai-input').value = q; handleAiSend(); }
     document.getElementById('ai-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAiSend(); });
 
     async function handleAiSend() {
       const el = document.getElementById('ai-input');
-      const prompt = el.value.trim();
-      if (!prompt) return;
-      el.value = '';
-      playSfx(620, 0.04);
-      addAiMsg('user', escapeHtml(prompt));
-
+      const prompt = el.value.trim(); if (!prompt) return;
+      el.value = ''; playSfx(620, 0.04); addAiMsg('user', escapeHtml(prompt));
       const k = localStorage.getItem('subrat_gemini_key');
       if (k) {
         try {
@@ -1835,49 +1605,33 @@
             body: JSON.stringify({ system_instruction: { parts: [{ text: aiModes[aiMode].sys }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }] })
           });
           if (resp.ok) {
-            const j = await resp.json();
-            const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+            const j = await resp.json(); const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (txt) { addAiMsg('bot', escapeHtml(txt).replace(/\n/g, '<br>')); return; }
           }
         } catch (err) {}
       }
-      setTimeout(() => addAiMsg('bot', localAiReply(prompt, aiMode)), 160);
+      setTimeout(() => addAiMsg('bot', localAiReply(prompt, aiMode)), 150);
     }
 
     function localAiReply(q, mode) {
       const t = q.toLowerCase();
-      if (mode === 'sheroe') {
-        return `<strong>3-Second Pattern Interrupt:</strong> "Everyone assumes <em>${escapeHtml(q)}</em> requires a full engineering squad — watch what happens in one Python script."<br>• <strong>Retention Beat:</strong> Live terminal execution + metric overlay.<br>• <strong>Loop Closing:</strong> "...which brings us back to why—"`;
-      }
-      if (mode === 'agentops') {
-        return `<strong>DAG Execution Graph:</strong> <code>${escapeHtml(q)}</code><br>• <strong>Layer 1 (Flash Router):</strong> Context ingestion.<br>• <strong>Layer 2 (Frontier Core):</strong> Parallel synthesis + rollback checkpoint.<br>• <strong>Layer 3 (HITL Gate):</strong> Mandatory human verification.`;
-      }
-      if (t.includes('speclab') || t.includes('pypi') || t.includes('spectrum')) {
-        return `<strong>SpecLab (<code>speclab-spectrum-analyzer v0.2.0</code>)</strong> on PyPI delivers AsLS baseline correction, Savitzky-Golay filtering, peak detection, and Streamlit/PySide6 UIs.`;
-      }
-      if (t.includes('agentops') || t.includes('dag') || t.includes('hitl')) {
-        return `<strong>AgentOps Engine</strong> runs deterministic DAG agent workflows with reverse-topological rollbacks, complexity cost-routing, and strict HITL safety gates.`;
-      }
-      if (t.includes('hire') || t.includes('resume') || t.includes('subrat') || t.includes('contact')) {
-        return `Subrat Sahu builds Python, TypeScript, C++, FastAPI &amp; AI systems from Odisha, India.<br>• Resume: <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:var(--accent);">Subrat_Sahu_Resume.pdf</a> · Email: <code>subratsahu195@gmail.com</code>`;
-      }
-      if (mode === 'villain') {
-        return `<em>*Adjusts mask*</em> Contracts mapped for <code>${escapeHtml(q)}</code>: isolate interfaces cleanly, verify invariants deterministically, and automate every repeatable step.`;
-      }
+      if (mode === 'sheroe') return `<strong>3-Second Pattern Interrupt:</strong> "Everyone thinks <em>${escapeHtml(q)}</em> takes huge teams — watch one Python pipeline handle it."<br>• <strong>Retention Beat:</strong> Live terminal execution.<br>• <strong>Loop:</strong> "...which takes us right back to—"`;
+      if (mode === 'agentops') return `<strong>DAG Execution Graph:</strong> <code>${escapeHtml(q)}</code><br>• <strong>Layer 1 (Flash Router):</strong> Context ingestion.<br>• <strong>Layer 2 (Frontier Core):</strong> Parallel synthesis + rollback.<br>• <strong>Layer 3 (HITL Gate):</strong> Human verification.`;
+      if (t.includes('speclab') || t.includes('pypi') || t.includes('spectrum')) return `<strong>SpecLab (<code>speclab-spectrum-analyzer v0.2.0</code>)</strong> on PyPI delivers AsLS baseline correction, Savitzky-Golay smoothing, peak detection, and Streamlit/PySide6 UIs.`;
+      if (t.includes('agentops') || t.includes('dag') || t.includes('hitl')) return `<strong>AgentOps Engine</strong> runs deterministic DAG agent workflows with reverse-topological rollbacks, complexity cost-routing, and strict HITL safety gates.`;
+      if (t.includes('hire') || t.includes('resume') || t.includes('subrat') || t.includes('contact')) return `Subrat Sahu builds Python, TypeScript, C++, FastAPI &amp; AI systems from Odisha, India.<br>• Resume: <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:var(--accent);">Subrat_Sahu_Resume.pdf</a> · Email: <code>subratsahu195@gmail.com</code>`;
+      if (mode === 'villain') return `<em>*Adjusts mask*</em> Contracts mapped for <code>${escapeHtml(q)}</code>: isolate interfaces cleanly, verify invariants deterministically, and automate repeatable execution.`;
       return `10 billion percent! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, <strong>Sheroe AI</strong>, or test PowerShell cmdlets like <code>Invoke-Bankai</code> on the right.`;
     }
 
-    // --- 7. LIQUID GLASS POWERSHELL 7 ---
-    const psIn = document.getElementById('ps-input');
-    const psLog = document.getElementById('ps-log');
-    const psHist = [];
+    // --- 9. LIQUID GLASS POWERSHELL 7 ---
+    const psIn = document.getElementById('ps-input'), psLog = document.getElementById('ps-log'), psHist = [];
     let psIdx = -1;
     const psCmds = ['Get-Help', 'Get-Profile', 'Get-ChildItem', 'Get-Skills', 'Get-Projects', 'Invoke-Bankai', 'Invoke-Jutsu', 'Invoke-AI', 'Start-Resume', 'Clear-Host'];
 
     psIn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        const raw = psIn.value.trim();
-        psIn.value = '';
+        const raw = psIn.value.trim(); psIn.value = '';
         if (raw) { psHist.unshift(raw); psIdx = -1; runPs(raw); }
       } else if (e.key === 'ArrowUp' && psIdx + 1 < psHist.length) {
         psIn.value = psHist[++psIdx]; e.preventDefault();
@@ -1892,57 +1646,27 @@
 
     function runPs(raw) {
       playSfx(520, 0.04);
-      const parts = raw.trim().split(/\s+/);
-      const cmd = (parts[0] || '').toLowerCase();
-      const arg = parts.slice(1).join(' ');
+      const parts = raw.trim().split(/\s+/), cmd = (parts[0] || '').toLowerCase(), arg = parts.slice(1).join(' ');
       let out = '';
-
       switch (cmd) {
-        case 'get-help': case 'help':
-          out = `<span style="color:#fde047;">CMDLETS:</span> Get-Profile, Get-ChildItem (dir/ls), Get-Skills, Get-Projects, Invoke-Bankai, Invoke-Jutsu, Invoke-AI &lt;prompt&gt;, Start-Resume, Clear-Host (cls)`;
-          break;
-        case 'get-profile': case 'whoami':
-          out = `Name: Subrat Sahu (@subratsahu3) | Title: AI Systems Architect<br>Links: <a href="https://github.com/subratsahu3" target="_blank" style="color:#60a5fa;">GitHub</a> · <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:#60a5fa;">LinkedIn</a> · <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:#60a5fa;">Resume PDF</a>`;
-          break;
-        case 'get-childitem': case 'dir': case 'ls':
-          out = `d-----  SpecLab-Spectrum-Analyzer/  [PyPI v0.2.0]<br>d-----  agentops-platform/          [Multi-Agent DAG]<br>d-----  sheroe-ai/                  [Autonomous Media]<br>d-----  FriendlyAIBot/              [Senku AI Bot]<br>d-----  isomorph/                   [Hypergraphs]<br>-a----  Subrat_Sahu_Resume.pdf`;
-          break;
-        case 'get-skills':
-          out = `Languages: Python, TypeScript, JavaScript, C++, PowerShell<br>AI Stack : Gemini API, Groq, OpenAI, DAG Routing, HITL<br>Science  : SciPy, NumPy, Pandas, Streamlit, AsLS`;
-          break;
-        case 'get-projects':
-          out = `SpecLab (PyPI) · AgentOps Engine · Sheroe AI · FriendlyAIBot · ISOMORPH · 10 Systems Lab`;
-          break;
-        case 'invoke-bankai':
-          setAnimeTheme('aizen');
-          out = `<span style="color:#c084fc; font-weight:700;">【 卍解 】 BANKAI ACTIVE!</span> Switched palette to Aizen Violet × Cyan.`;
-          break;
-        case 'invoke-jutsu':
-          setAnimeTheme('naruto');
-          out = `<span style="color:#ff8c00; font-weight:700;">【 螺旋丸 】 SAGE JUTSU ACTIVE!</span> Switched palette to Amber × Sky.`;
-          break;
-        case 'invoke-ai':
-          if (!arg) out = 'Usage: Invoke-AI "your prompt"';
-          else { sendQuickAi(arg); out = 'Sent prompt to Neural AI Core on left.'; }
-          break;
-        case 'start-resume':
-          window.open('Subrat_Sahu_Resume.pdf', '_blank');
-          out = 'Opened Subrat_Sahu_Resume.pdf.';
-          break;
-        case 'clear-host': case 'cls': case 'clear':
-          psLog.innerHTML = ''; return;
-        default:
-          out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type Get-Help.</span>`;
+        case 'get-help': case 'help': out = `<span style="color:#fde047;">CMDLETS:</span> Get-Profile, Get-ChildItem (dir/ls), Get-Skills, Get-Projects, Invoke-Bankai, Invoke-Jutsu, Invoke-AI &lt;prompt&gt;, Start-Resume, Clear-Host (cls)`; break;
+        case 'get-profile': case 'whoami': out = `Name: Subrat Sahu (@subratsahu3) | Title: AI Systems Architect<br>Links: <a href="https://github.com/subratsahu3" target="_blank" style="color:#60a5fa;">GitHub</a> · <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:#60a5fa;">LinkedIn</a> · <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:#60a5fa;">Resume PDF</a>`; break;
+        case 'get-childitem': case 'dir': case 'ls': out = `d-----  SpecLab-Spectrum-Analyzer/  [PyPI v0.2.0]<br>d-----  agentops-platform/          [Multi-Agent DAG]<br>d-----  sheroe-ai/                  [Autonomous Media]<br>d-----  FriendlyAIBot/              [Senku AI Bot]<br>d-----  isomorph/                   [Hypergraphs]<br>-a----  Subrat_Sahu_Resume.pdf`; break;
+        case 'get-skills': out = `Languages: Python, TypeScript, JavaScript, C++, PowerShell<br>AI Stack : Gemini API, Groq, OpenAI, DAG Routing, HITL<br>Science  : SciPy, NumPy, Pandas, Streamlit, AsLS`; break;
+        case 'get-projects': out = `SpecLab (PyPI) · AgentOps Engine · Sheroe AI · FriendlyAIBot · ISOMORPH · 10 Systems Lab`; break;
+        case 'invoke-bankai': setAnimeTheme('aizen'); out = `<span style="color:#c084fc; font-weight:700;">【 卍解 】 BANKAI ACTIVE!</span> Switched palette to Aizen Violet × Cyan.`; break;
+        case 'invoke-jutsu': setAnimeTheme('naruto'); out = `<span style="color:#ff8c00; font-weight:700;">【 螺旋丸 】 SAGE JUTSU ACTIVE!</span> Switched palette to Amber × Sky.`; break;
+        case 'invoke-ai': if (!arg) out = 'Usage: Invoke-AI "your prompt"'; else { sendQuickAi(arg); out = 'Sent prompt to Neural AI Core on left.'; } break;
+        case 'start-resume': window.open('Subrat_Sahu_Resume.pdf', '_blank'); out = 'Opened Subrat_Sahu_Resume.pdf.'; break;
+        case 'clear-host': case 'cls': case 'clear': psLog.innerHTML = ''; return;
+        default: out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type Get-Help.</span>`;
       }
-
-      const d = document.createElement('div');
-      d.style.marginBottom = '8px';
+      const d = document.createElement('div'); d.style.marginBottom = '8px';
       d.innerHTML = `<div><span style="color:#60a5fa;">PS D:\\Subrat&gt;</span> <span style="color:#fef08a;">${escapeHtml(raw)}</span></div><div>${out}</div>`;
-      psLog.appendChild(d);
-      psLog.scrollTop = psLog.scrollHeight;
+      psLog.appendChild(d); psLog.scrollTop = psLog.scrollHeight;
     }
 
-    // --- 8. GITHUB API LIVE REPO LOADER ---
+    // --- 10. LIVE GITHUB REPOSITORIES ---
     const langColors = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', HTML: '#e34c26', CSS: '#563d7c', 'C++': '#f34b7d' };
     let allRepos = [], currentFilter = 'all';
 
@@ -1955,10 +1679,10 @@
         renderRepos(allRepos);
       } catch (e) {
         allRepos = [
-          { name: 'SpecLab-Spectrum-Analyzer', html_url: 'https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer', description: 'IR & Raman spectroscopy analyzer on PyPI.', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() },
-          { name: 'agentops-platform', html_url: 'https://github.com/subratsahu3/agentops-platform', description: 'Distributed multi-agent DAG orchestration with HITL safety.', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() },
-          { name: 'isomorph', html_url: 'https://github.com/subratsahu3/isomorph', description: 'Causal hypergraph isomorphism discovery engine.', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() },
-          { name: 'FriendlyAIBot', html_url: 'https://github.com/subratsahu3/FriendlyAIBot', description: 'Multi-provider AI assistant bot (Gemini, Groq, OpenAI).', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() }
+          { name: 'SpecLab-Spectrum-Analyzer', html_url: 'https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer', description: 'IR & Raman spectroscopy analyzer on PyPI.', language: 'Python', stargazers_count: 1, forks_count: 0 },
+          { name: 'agentops-platform', html_url: 'https://github.com/subratsahu3/agentops-platform', description: 'Distributed multi-agent DAG orchestration with HITL safety.', language: 'Python', stargazers_count: 1, forks_count: 0 },
+          { name: 'isomorph', html_url: 'https://github.com/subratsahu3/isomorph', description: 'Causal hypergraph isomorphism discovery engine.', language: 'Python', stargazers_count: 1, forks_count: 0 },
+          { name: 'FriendlyAIBot', html_url: 'https://github.com/subratsahu3/FriendlyAIBot', description: 'Multi-provider AI assistant bot (Gemini, Groq, OpenAI).', language: 'Python', stargazers_count: 1, forks_count: 0 }
         ];
         renderRepos(allRepos);
       }
@@ -2004,9 +1728,8 @@
     }
     loadRepos();
 
-    // --- 9. PLAY SECTION: INTERACTIVE ASCII MATRIX BRICK BREAKER ("AI THAT SHIPS") ---
-    const aCanvas = document.getElementById('arcade-canvas');
-    const aCtx = aCanvas.getContext('2d');
+    // --- 11. PLAY SECTION: BRICK BREAKER WITH NEON TRAIL + AUTO-PILOT DEMO ---
+    const aCanvas = document.getElementById('arcade-canvas'), aCtx = aCanvas.getContext('2d');
     const BITMAP_FONT = {
       A: ['01110','10001','10001','11111','10001','10001'],
       H: ['10001','10001','11111','10001','10001','10001'],
@@ -2016,12 +1739,13 @@
       T: ['11111','00100','00100','00100','00100','00100'],
       ' ': ['00','00','00','00','00','00']
     };
-    let bricks = [], sparks = [], paddleX = 460, ball = { x: 520, y: 230, vx: 4.1, vy: -3.8 }, score = 0;
-    const paddleW = 128, paddleH = 11;
+    let bricks = [], sparks = [], trail = [], paddleX = 460, ball = { x: 520, y: 225, vx: 4.3, vy: -4.1 }, score = 0;
+    let lastManualInput = 0;
+    const paddleW = 132, paddleH = 11;
 
     function resetArcade() {
-      bricks = []; sparks = []; score = 0;
-      ball = { x: 520, y: 235, vx: 4.1, vy: -3.8 };
+      bricks = []; sparks = []; trail = []; score = 0;
+      ball = { x: 520, y: 225, vx: 4.3, vy: -4.1 };
       const phrase = 'AI THAT SHIPS';
       let cursorX = 88;
       const bs = 14, gap = 3, startY = 34;
@@ -2029,9 +1753,7 @@
         const glyph = BITMAP_FONT[ch] || BITMAP_FONT[' '];
         for (let r = 0; r < glyph.length; r++) {
           for (let c = 0; c < glyph[r].length; c++) {
-            if (glyph[r][c] === '1') {
-              bricks.push({ x: cursorX + c * (bs + gap), y: startY + r * (bs + gap), w: bs, h: bs, alive: true, row: r });
-            }
+            if (glyph[r][c] === '1') bricks.push({ x: cursorX + c * (bs + gap), y: startY + r * (bs + gap), w: bs, h: bs, alive: true, row: r });
           }
         }
         cursorX += (glyph[0].length + 1.3) * (bs + gap);
@@ -2045,48 +1767,56 @@
     resetArcade();
 
     aCanvas.addEventListener('mousemove', (e) => {
+      lastManualInput = Date.now();
+      document.getElementById('arcade-mode').textContent = 'PLAYER CONTROL';
       const r = aCanvas.getBoundingClientRect();
-      const scaleX = aCanvas.width / r.width;
-      paddleX = Math.max(0, Math.min(aCanvas.width - paddleW, (e.clientX - r.left) * scaleX - paddleW / 2));
+      paddleX = Math.max(0, Math.min(aCanvas.width - paddleW, (e.clientX - r.left) * (aCanvas.width / r.width) - paddleW / 2));
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') paddleX = Math.max(0, paddleX - 36);
-      if (e.key === 'ArrowRight') paddleX = Math.min(aCanvas.width - paddleW, paddleX + 36);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        lastManualInput = Date.now();
+        document.getElementById('arcade-mode').textContent = 'PLAYER CONTROL';
+        paddleX = e.key === 'ArrowLeft' ? Math.max(0, paddleX - 38) : Math.min(aCanvas.width - paddleW, paddleX + 38);
+      }
     });
 
     function tickArcade() {
       aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
 
-      // Update ball
+      // Seamless Auto-Pilot Demo when visitor hasn't moved paddle for > 2.5s
+      if (Date.now() - lastManualInput > 2500) {
+        document.getElementById('arcade-mode').textContent = 'AUTO-PILOT ACTIVE';
+        const targetX = ball.x - paddleW / 2;
+        paddleX += (targetX - paddleX) * 0.14;
+        paddleX = Math.max(0, Math.min(aCanvas.width - paddleW, paddleX));
+      }
+
       ball.x += ball.vx; ball.y += ball.vy;
       if (ball.x < 7 || ball.x > aCanvas.width - 7) ball.vx *= -1;
       if (ball.y < 7) ball.vy *= -1;
 
-      // Paddle bounce
       const py = aCanvas.height - 26;
       if (ball.vy > 0 && ball.y >= py - 7 && ball.y <= py + paddleH && ball.x >= paddleX - 4 && ball.x <= paddleX + paddleW + 4) {
         const hitPos = (ball.x - (paddleX + paddleW / 2)) / (paddleW / 2);
-        ball.vx = hitPos * 5.6;
+        ball.vx = hitPos * 5.8 + (Math.random() - 0.5) * 0.4;
         ball.vy = -Math.abs(ball.vy);
         playSfx(480, 0.03);
       }
       if (ball.y > aCanvas.height + 20) {
-        ball.x = paddleX + paddleW / 2; ball.y = py - 14; ball.vy = -4;
+        ball.x = paddleX + paddleW / 2; ball.y = py - 14; ball.vy = -4.1;
       }
 
-      // Brick collisions + shatter sparks
+      trail.push({ x: ball.x, y: ball.y });
+      if (trail.length > 10) trail.shift();
+
       let remaining = 0;
       for (const b of bricks) {
         if (!b.alive) continue;
         remaining++;
         if (ball.x > b.x - 5 && ball.x < b.x + b.w + 5 && ball.y > b.y - 5 && ball.y < b.y + b.h + 5) {
-          b.alive = false;
-          ball.vy *= -1;
-          score += 10;
+          b.alive = false; ball.vy *= -1; score += 10;
           playSfx(680 + b.row * 40, 0.03);
-          for (let k = 0; k < 5; k++) {
-            sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 22 });
-          }
+          for (let k = 0; k < 6; k++) sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 4.5, vy: (Math.random() - 0.5) * 4.5, life: 24 });
           updateArcadeHud();
         } else {
           aCtx.fillStyle = b.row < 2 ? '#ffffff' : b.row < 4 ? '#cbd5e1' : currentAccentHex;
@@ -2095,49 +1825,40 @@
       }
       if (remaining === 0 && bricks.length > 0) resetArcade();
 
-      // Draw shatter sparks
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx; s.y += s.vy; s.life--;
+      // Ball neon motion trail
+      for (let i = 0; i < trail.length; i++) {
+        aCtx.globalAlpha = (i + 1) / (trail.length * 2.2);
         aCtx.fillStyle = currentAccentHex;
-        aCtx.globalAlpha = Math.max(0, s.life / 22);
+        aCtx.beginPath();
+        aCtx.arc(trail[i].x, trail[i].y, 2.5 + (i / trail.length) * 3.5, 0, Math.PI * 2);
+        aCtx.fill();
+      }
+      aCtx.globalAlpha = 1;
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.life--;
+        aCtx.fillStyle = currentAccentHex; aCtx.globalAlpha = Math.max(0, s.life / 24);
         aCtx.fillRect(s.x, s.y, 3, 3);
         if (s.life <= 0) sparks.splice(i, 1);
       }
       aCtx.globalAlpha = 1;
 
-      // Draw Paddle & Ball
       aCtx.fillStyle = currentAccentHex;
-      aCtx.beginPath();
-      aCtx.roundRect(paddleX, py, paddleW, paddleH, 6);
-      aCtx.fill();
+      if (aCtx.roundRect) { aCtx.beginPath(); aCtx.roundRect(paddleX, py, paddleW, paddleH, 6); aCtx.fill(); }
+      else { aCtx.fillRect(paddleX, py, paddleW, paddleH); }
 
-      aCtx.fillStyle = '#ffffff';
-      aCtx.shadowColor = currentAccentHex;
-      aCtx.shadowBlur = 14;
-      aCtx.beginPath();
-      aCtx.arc(ball.x, ball.y, 6.5, 0, Math.PI * 2);
-      aCtx.fill();
+      aCtx.fillStyle = '#ffffff'; aCtx.shadowColor = currentAccentHex; aCtx.shadowBlur = 16;
+      aCtx.beginPath(); aCtx.arc(ball.x, ball.y, 6.5, 0, Math.PI * 2); aCtx.fill();
       aCtx.shadowBlur = 0;
 
       requestAnimationFrame(tickArcade);
     }
     requestAnimationFrame(tickArcade);
 
-    // --- 10. UTILS ---
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
-    }
-    function copyEmail() {
-      navigator.clipboard.writeText('subratsahu195@gmail.com');
-      playSfx(840, 0.06);
-      showToast('Copied subratsahu195@gmail.com');
-    }
-    function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    // --- 12. UTILS ---
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+    function copyEmail() { navigator.clipboard.writeText('subratsahu195@gmail.com'); playSfx(840, 0.06); showToast('Copied subratsahu195@gmail.com'); }
+    function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   </script>
 </body>
 </html>
