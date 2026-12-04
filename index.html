@@ -12,8 +12,8 @@
   <meta name="google-site-verification" content="mFoO114vO7GsFqmc2RVn1Y21M6rjHbf9S5KUzObAJxE" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Subrat Sahu (subratsahu3) — Liquid Glass AI &amp; Anime Cyber Deck" />
-  <meta property="og:description" content="Creator of SpecLab (PyPI), AgentOps Engine, Sheroe AI, ISOMORPH, and Phantasm-Mesh. Interactive AI Nexus &amp; PowerShell Terminal." />
+  <meta property="og:title" content="Subrat Sahu (subratsahu3) — AI Systems Architect" />
+  <meta property="og:description" content="Creator of SpecLab (PyPI), AgentOps Engine, Sheroe AI, ISOMORPH, and Phantasm-Mesh. Interactive Portfolio, AI Core, PowerShell &amp; Arcade." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://subratsahu3.github.io/" />
 
@@ -70,551 +70,695 @@
   }
   </script>
 
-  <!-- Fonts -->
+  <!-- Editorial Display + Italic Serif + Monospace Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #040712;
-      --accent-1: #00f0ff;
-      --accent-2: #a855f7;
-      --accent-3: #facc15;
-      --accent-glow: rgba(0, 240, 255, 0.35);
-      --accent-glow-2: rgba(168, 85, 247, 0.32);
-      --glass-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, rgba(16, 24, 48, 0.52) 55%, rgba(255, 255, 255, 0.03) 100%);
-      --glass-card: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(12, 18, 38, 0.62) 100%);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(0, 240, 255, 0.14);
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --green: #10b981;
-      --ps-blue: rgba(10, 22, 54, 0.72);
+      --bg: #030305;
+      --surface: rgba(255, 255, 255, 0.032);
+      --surface-strong: rgba(14, 14, 18, 0.72);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(255, 255, 255, 0.24);
+      --accent: #ff4d2a;
+      --accent-soft: rgba(255, 77, 42, 0.22);
+      --accent-glow: rgba(255, 77, 42, 0.48);
+      --accent-alt: #00f0ff;
+      --text: #f5f5f7;
+      --muted: #8e929b;
+      --chrome: linear-gradient(180deg, #ffffff 0%, #d4d8e1 52%, #6b7280 100%);
+      --glass-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --display: 'Syne', 'Inter', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'Fira Code', Consolas, monospace;
-      --display: 'Orbitron', sans-serif;
-      --tech: 'Chakra Petch', sans-serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
       --jp: 'Noto Sans JP', sans-serif;
     }
 
-    /* Theme Presets Controlled by Anime Mode Switcher & PowerShell Invoke-Bankai */
-    body[data-theme="naruto"] {
-      --accent-1: #ff9f1c;
-      --accent-2: #00f0ff;
-      --accent-3: #fde047;
-      --accent-glow: rgba(255, 159, 28, 0.42);
-      --accent-glow-2: rgba(0, 240, 255, 0.3);
+    /* Anime Accent Presets (Preserves Editorial Noir Architecture) */
+    body[data-theme="aizen"] {
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.2);
+      --accent-glow: rgba(168, 85, 247, 0.45);
+      --accent-alt: #00f0ff;
     }
-
-    body[data-theme="ichigo"] {
-      --accent-1: #ff2a5f;
-      --accent-2: #c084fc;
-      --accent-3: #f8fafc;
-      --accent-glow: rgba(255, 42, 95, 0.42);
-      --accent-glow-2: rgba(192, 132, 252, 0.28);
+    body[data-theme="naruto"] {
+      --accent: #ff8c00;
+      --accent-soft: rgba(255, 140, 0, 0.2);
+      --accent-glow: rgba(255, 140, 0, 0.45);
+      --accent-alt: #38bdf8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--bg); }
 
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.6;
-      min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Liquid Aurora Background Orbs (Refracted Through Frosted Glass) */
-    .aurora-layer {
+    /* Pre-loader Cinematic Curtain */
+    #preloader {
       position: fixed;
       inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at 50% 50%, #141418 0%, #020203 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      animation: preloaderExit 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes preloaderExit {
+      0%, 55% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .loader-mark {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: var(--chrome);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glitchPulse 0.9s ease-in-out infinite alternate;
+    }
+    .loader-sub {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    @keyframes glitchPulse {
+      0% { transform: scale(0.98); letter-spacing: 0.14em; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+      100% { transform: scale(1.01); letter-spacing: 0.08em; filter: drop-shadow(0 0 22px var(--accent-glow)); }
+    }
+
+    /* Subtle Atmospheric Aurora Behind Liquid Glass */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      pointer-events: none;
     }
-    .aurora-orb {
+    .ambient-spot {
       position: absolute;
+      width: 680px;
+      height: 680px;
       border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.42;
-      animation: orbFloat 18s ease-in-out infinite alternate;
-      transition: background 0.6s ease;
+      filter: blur(130px);
+      opacity: 0.14;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      transition: background 0.5s ease;
     }
-    .orb-1 {
-      width: 540px; height: 540px;
-      top: -120px; left: -100px;
-      background: radial-gradient(circle, var(--accent-1), transparent 70%);
-    }
-    .orb-2 {
-      width: 600px; height: 600px;
-      top: 25%; right: -150px;
-      background: radial-gradient(circle, var(--accent-2), transparent 70%);
-      animation-delay: -6s;
-    }
-    .orb-3 {
-      width: 480px; height: 480px;
-      bottom: -140px; left: 25%;
-      background: radial-gradient(circle, var(--accent-3), transparent 75%);
-      opacity: 0.22;
-      animation-delay: -11s;
-    }
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(45px, -35px) scale(1.08); }
-      100% { transform: translate(-35px, 40px) scale(0.95); }
-    }
+    .spot-top { top: -240px; left: 50%; transform: translateX(-50%); }
+    .spot-mid { top: 45%; right: -240px; opacity: 0.1; }
+    .spot-bot { bottom: -260px; left: -180px; opacity: 0.12; }
 
-    /* Anime Petal & Energy Canvas */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Custom Cursor */
+    /* Custom Precision Cursor */
     .cursor-dot {
-      width: 7px; height: 7px;
-      background: var(--accent-1);
+      width: 6px; height: 6px;
       border-radius: 50%;
+      background: var(--accent);
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       position: fixed;
       pointer-events: none;
       z-index: 9999;
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 12px var(--accent-1);
-    }
-    .cursor-outline {
-      width: 34px; height: 34px;
-      border: 1px solid var(--accent-glow);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: border-color 0.25s ease;
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
     }
 
-    .wrapper {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
+    /* Sticky Editorial Navigation Bar with Liquid Glass Blur */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 3, 5, 0.68);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 5rem;
-    }
-
-    /* Shared Liquid Glass Card Class */
-    .liquid-glass {
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), var(--glass-specular);
-    }
-
-    /* Top Liquid Glass Navigation Pill Bar */
-    .glass-nav {
+      padding: 15px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      margin-bottom: 1.75rem;
-      position: sticky;
-      top: 14px;
-      z-index: 50;
+      gap: 16px;
     }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #34d399;
-      font-weight: 600;
-    }
-
-    .pulse-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulse 1.6s infinite ease-in-out;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .nav-pill {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-family: var(--tech);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    .nav-pill:hover {
+    .wordmark {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    .nav-right {
-      display: flex;
+      text-decoration: none;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
     }
-
-    .anime-theme-bar {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 4px;
+    .wordmark-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
-    .theme-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
       font-family: var(--mono);
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.2s;
     }
-    .theme-btn.active {
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--accent-1);
-      box-shadow: 0 0 12px var(--accent-glow);
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
-    .sfx-toggle {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--accent-1);
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.74rem;
-      padding: 5px 12px;
+      font-size: 0.68rem;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .sfx-toggle:hover {
-      background: rgba(255, 255, 255, 0.14);
+    .mode-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      box-shadow: 0 0 10px var(--accent-soft);
+    }
+    .sfx-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sfx-btn:hover { color: #fff; border-color: var(--border-hi); }
+
+    /* Shared Container & Liquid Glass Spotlight Surface */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Hero Liquid Glass Showcase with Anime Sigil */
-    .hero-wrap {
-      perspective: 1100px;
-      margin-bottom: 2.5rem;
-    }
-    .hero-glass {
-      border-radius: 28px;
-      padding: 2.75rem 2.5rem;
+    .liquid-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 16, 0.74) 100%);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), var(--glass-bevel);
       position: relative;
       overflow: hidden;
-      transition: transform 0.18s ease-out;
     }
-
-    /* Rotating Anime Mandala Emblem inside Hero Background */
-    .anime-sigil-bg {
+    /* Pointer-tracking spotlight overlay on cards */
+    .liquid-card::before {
+      content: '';
       position: absolute;
-      right: -65px;
-      top: -65px;
-      width: 360px;
-      height: 360px;
-      opacity: 0.16;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.075), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
       pointer-events: none;
-      animation: sigilSpin 38s linear infinite;
     }
-    @keyframes sigilSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .liquid-card:hover::before { opacity: 1; }
 
-    .hero-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .glass-chip {
-      font-family: var(--tech);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--accent-1);
-      backdrop-filter: blur(12px);
-    }
-    .glass-chip.purple { color: #d8b4fe; border-color: rgba(168, 85, 247, 0.4); }
-    .glass-chip.gold { color: #fde047; border-color: rgba(250, 204, 21, 0.4); }
-
-    .jp-seal-tag {
-      font-family: var(--jp);
-      font-size: 0.85rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--accent-3);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    h1.hero-name {
-      font-family: var(--display);
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.45rem;
-    }
-    h1.hero-name span {
-      background: linear-gradient(135deg, var(--accent-1) 0%, #7dd3fc 50%, var(--accent-2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px var(--accent-glow));
-    }
-
-    .hero-callsign {
+    /* Eyebrow Label */
+    .eyebrow {
       font-family: var(--mono);
-      font-size: 1.02rem;
-      color: var(--accent-1);
-      margin-bottom: 1.15rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .cursor-blink { animation: blink 0.85s infinite; color: var(--accent-3); }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-    .hero-bio {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      max-width: 780px;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-glass {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 13px;
-      font-family: var(--tech);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .chrome-title {
+      font-family: var(--display);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 0.98;
+      background: var(--chrome);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ==================== 1. HERO (PARTICLE ANIME PORTRAIT + GIANT PORTFOLIO) ==================== */
+    .hero-section {
+      min-height: min(calc(100vh - 64px), 840px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem 0 3.5rem;
+      overflow: hidden;
+    }
+
+    .hero-top-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .particle-stage {
+      position: relative;
+      width: min(760px, 100%);
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.065) 0%, rgba(255, 77, 42, 0.04) 38%, transparent 68%);
+      border-radius: 50%;
+    }
+    #portrait-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Giant Editorial Portfolio Overlay */
+    .hero-headline-wrap {
+      text-align: center;
+      margin-top: -72px;
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      max-width: 100%;
+    }
+    .hero-portfolio-title {
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 8.2vw, 6.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+      background: linear-gradient(180deg, #ffffff 25%, #b8bec9 68%, #4b5563 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 16px 38px rgba(0, 0, 0, 0.92));
+    }
+    .hero-subtitle-line {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+      pointer-events: auto;
+    }
+    .hero-italic-role {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.65rem;
+      color: #e2e8f0;
+      letter-spacing: 0.02em;
+    }
+    .hero-jp-badge {
+      font-family: var(--jp);
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-cta-bar {
+      margin-top: 26px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.05);
       color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(16px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(14px);
     }
-    .btn-glass:hover {
+    .btn-pill:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.16);
-      border-color: var(--accent-1);
-      box-shadow: 0 10px 26px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px var(--accent-soft);
     }
-    .btn-primary-glass {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #030712;
-      border-color: rgba(255, 255, 255, 0.45);
+    .btn-pill.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
       box-shadow: 0 8px 28px var(--accent-glow);
     }
-    .btn-primary-glass:hover {
-      color: #030712;
+    .btn-pill.primary:hover {
+      filter: brightness(1.1);
       box-shadow: 0 12px 34px var(--accent-glow);
     }
 
-    /* DUAL WORKSTATION: INTEGRATED AI NEXUS + LIQUID GLASS POWERSHELL */
-    .workstation-grid {
+    /* ==================== 2. ABOUT & INFINITE MARQUEE STACK ==================== */
+    .about-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2.5rem;
+      padding: 5.5rem 0 3.5rem;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .intro-display {
+      font-size: clamp(3rem, 6vw, 4.8rem);
+    }
+    .about-card {
+      border-radius: 22px;
+      padding: 2rem 2.2rem;
+    }
+    .about-card p {
+      color: #d1d5db;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: #fff; }
+
+    /* Infinite Horizontal Tech Marquee */
+    .stack-marquee-wrap {
+      padding: 1.5rem 0 5rem;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeLeft 32s linear infinite;
+      margin-bottom: 12px;
+    }
+    .marquee-track.reverse {
+      animation: marqueeRight 36s linear infinite;
+      margin-bottom: 0;
+    }
+    .stack-marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .tech-pill {
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tech-pill:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ==================== 3. NUMBERED SERVICES (01 - 05 WHAT I BUILD) ==================== */
+    .services-section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .services-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
       gap: 1.5rem;
       margin-bottom: 3rem;
     }
-
-    .panel-glass {
-      border-radius: 22px;
+    .services-title {
+      font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+      text-align: right;
+    }
+    .service-row {
+      border-top: 1px solid var(--border);
+      padding: 1.65rem 1rem;
+      cursor: pointer;
+      transition: background 0.25s ease, padding-left 0.25s ease;
+    }
+    .service-row:last-child { border-bottom: 1px solid var(--border); }
+    .service-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+      padding-left: 1.75rem;
+    }
+    .service-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .service-left {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .service-num {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .service-name {
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .service-arrow {
+      font-size: 1.35rem;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+    }
+    .service-row:hover .service-arrow { transform: translate(4px, -4px); }
+    .service-detail {
+      max-height: 0;
       overflow: hidden;
+      transition: max-height 0.35s ease, margin-top 0.3s ease;
+      color: var(--muted);
+      font-size: 0.94rem;
+      padding-left: 44px;
+    }
+    .service-row.open .service-detail {
+      max-height: 160px;
+      margin-top: 10px;
+    }
+
+    /* ==================== 4. INTEGRATED AI NEXUS + LIQUID GLASS POWERSHELL 7 ==================== */
+    .workstation-section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .workstation-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    .ws-panel {
+      border-radius: 22px;
       display: flex;
       flex-direction: column;
       min-height: 455px;
     }
-
-    /* Window Titlebar */
     .win-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
       padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
-    .win-dots { display: flex; gap: 7px; align-items: center; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dot-r { background: #ff5f56; }
-    .dot-y { background: #ffbd2e; }
-    .dot-g { background: #27c93f; }
+    .win-dots { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dr { background: #ff5f56; } .dy { background: #ffbd2e; } .dg { background: #27c93f; }
 
-    /* AI Nexus Specific Styling */
-    .ai-mode-tabs {
+    .ai-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       padding: 10px 16px;
-      background: rgba(0, 0, 0, 0.22);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .ai-tab {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-muted);
-      font-family: var(--tech);
-      font-size: 0.78rem;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
       padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
     }
     .ai-tab.active, .ai-tab:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 0 12px var(--accent-glow);
     }
-
-    .ai-chat-feed {
+    .ai-feed {
       flex: 1;
       padding: 14px 16px;
       overflow-y: auto;
-      max-height: 270px;
+      max-height: 265px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
     }
     .ai-msg {
       padding: 10px 14px;
       border-radius: 14px;
-      line-height: 1.5;
       max-width: 92%;
-      word-wrap: break-word;
+      line-height: 1.5;
     }
     .ai-msg.bot {
       align-self: flex-start;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
       color: #e2e8f0;
     }
     .ai-msg.user {
       align-self: flex-end;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(168, 85, 247, 0.22));
-      border: 1px solid var(--accent-1);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
       color: #fff;
     }
     .ai-sender {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent-1);
-      margin-bottom: 3px;
       display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
     }
-
-    .ai-quick-prompts {
+    .quick-row {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      padding: 8px 16px 4px;
+      padding: 6px 16px;
     }
-    .quick-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
+    .q-chip {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .quick-pill:hover {
-      border-color: var(--accent-1);
-      color: var(--accent-1);
-    }
-
-    .ai-input-bar {
+    .q-chip:hover { color: #fff; border-color: var(--accent); }
+    .ai-input-row {
       display: flex;
       gap: 8px;
       padding: 10px 16px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid var(--border);
     }
-    .glass-input {
+    .glass-field {
       flex: 1;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 9px 13px;
       color: #fff;
@@ -622,1139 +766,1185 @@
       font-size: 0.86rem;
       outline: none;
     }
-    .glass-input:focus {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 14px var(--accent-glow);
-    }
-    .send-btn {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #030712;
+    .glass-field:focus { border-color: var(--accent); }
+    .accent-btn {
+      background: var(--accent);
+      color: #fff;
       border: none;
       border-radius: 12px;
       padding: 0 16px;
-      font-family: var(--tech);
-      font-weight: 800;
-      font-size: 0.82rem;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: transform 0.15s;
     }
-    .send-btn:hover { transform: scale(1.03); }
-
-    .byok-drawer {
+    .byok-box {
       display: none;
       padding: 10px 16px;
-      background: rgba(2, 6, 18, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      font-family: var(--mono);
-      font-size: 0.74rem;
+      background: rgba(0, 0, 0, 0.65);
+      border-bottom: 1px solid var(--border);
       gap: 8px;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.72rem;
     }
-    .byok-drawer.open { display: flex; }
+    .byok-box.open { display: flex; }
 
-    /* PowerShell 7 Liquid Glass Console */
-    .ps-shell {
-      background: linear-gradient(155deg, rgba(16, 36, 84, 0.62) 0%, rgba(7, 16, 42, 0.78) 100%);
+    /* PowerShell 7 Frosted Glass Blue Surface */
+    .ps-panel {
+      background: linear-gradient(155deg, rgba(16, 36, 86, 0.56) 0%, rgba(7, 13, 30, 0.82) 100%);
       border: 1px solid rgba(96, 165, 250, 0.34);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 455px;
     }
-    .ps-quickbar {
+    .ps-chips {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
       padding: 8px 14px;
-      background: rgba(0, 12, 36, 0.45);
+      background: rgba(2, 10, 32, 0.45);
       border-bottom: 1px solid rgba(96, 165, 250, 0.2);
     }
-    .ps-cmd-chip {
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+    .ps-chip {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.32);
       color: #93c5fd;
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 3px 9px;
       border-radius: 6px;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .ps-cmd-chip:hover {
-      background: rgba(96, 165, 250, 0.3);
-      color: #fff;
-    }
+    .ps-chip:hover { background: rgba(96, 165, 250, 0.3); color: #fff; }
     .ps-body {
       flex: 1;
       padding: 14px 16px;
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden;
     }
-    .ps-output {
+    .ps-log {
       flex: 1;
       overflow-y: auto;
-      max-height: 295px;
+      max-height: 290px;
       color: #e2e8f0;
       line-height: 1.55;
       margin-bottom: 10px;
     }
-    .ps-prompt-row {
+    .ps-row {
       display: flex;
       align-items: center;
       gap: 8px;
       padding-top: 8px;
-      border-top: 1px solid rgba(96, 165, 250, 0.2);
+      border-top: 1px solid rgba(96, 165, 250, 0.22);
     }
-    .ps-prompt-label {
-      color: #60a5fa;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .ps-input {
+    .ps-prompt { color: #60a5fa; font-weight: 700; white-space: nowrap; }
+    .ps-in {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #fef08a;
+      color: #fde047;
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
-    /* Section Headings */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 3rem 0 1.4rem;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    /* ==================== 5. FEATURED ENGINEERING (ALTERNATING LAPTOP SHOWCASE) ==================== */
+    .projects-section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
     }
-    .section-title {
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+    .feature-row.reverse .feature-mockup { order: -1; }
+    .proj-title {
       font-family: var(--display);
-      font-size: 1.35rem;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title span { color: var(--accent-1); }
-
-    /* Flagship AI & Systems Showcase Cards */
-    .flagship-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
-    }
-    .flagship-card {
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(22px) saturate(170%);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), var(--glass-specular);
-      border-radius: 20px;
-      padding: 1.45rem;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .flagship-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-1);
-      box-shadow: 0 18px 44px var(--accent-glow), var(--glass-specular);
-    }
-    .flagship-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--accent-1);
-      margin-bottom: 10px;
-    }
-    .flagship-card h3 {
-      font-size: 1.15rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
       font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .flagship-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-    .flagship-links {
-      display: flex;
-      gap: 12px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-    }
-    .flagship-links a {
-      color: var(--accent-1);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .flagship-links a:hover { text-decoration: underline; }
-
-    /* Live GitHub Controls & Repo Cards */
-    .controls-bar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .search-box {
-      flex: 1;
-      min-width: 250px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px);
-      border-radius: 14px;
-      padding: 11px 16px;
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 0.86rem;
-      outline: none;
-    }
-    .search-box:focus {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 18px var(--accent-glow);
-    }
-    .filter-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted);
-      font-family: var(--tech);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: var(--accent-1);
-      color: var(--accent-1);
-    }
-
-    .repos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.25rem;
-    }
-    .repo-card {
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(20px) saturate(165%);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), var(--glass-specular);
-      border-radius: 18px;
-      padding: 1.45rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .repo-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-1);
-      box-shadow: 0 16px 38px var(--accent-glow), var(--glass-specular);
-    }
-    .repo-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      line-height: 1.05;
       margin-bottom: 0.65rem;
     }
-    .repo-title {
+    .proj-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #d4d8e1;
+      font-size: 1.15em;
+    }
+    .proj-lead {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #e5e7eb;
+      margin-bottom: 0.85rem;
+    }
+    .proj-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+    .proj-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .proj-tag {
       font-family: var(--mono);
-      font-size: 1.08rem;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* Dark Studio Hardware Laptop Mockup Frame */
+    .feature-mockup {
+      border-radius: 22px;
+      padding: 1.25rem;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.08), rgba(6, 6, 9, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), var(--glass-bevel);
+      transform: perspective(900px) rotateY(-4deg);
+      transition: transform 0.35s ease, border-color 0.3s;
+    }
+    .feature-row.reverse .feature-mockup {
+      transform: perspective(900px) rotateY(4deg);
+    }
+    .feature-mockup:hover {
+      transform: perspective(900px) rotateY(0deg) translateY(-4px);
+      border-color: var(--border-hi);
+    }
+    .laptop-screen {
+      background: #060913;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+    .laptop-base {
+      height: 10px;
+      margin: 6px 14% 0;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(180deg, #374151, #111827);
+    }
+
+    /* Live GitHub Filterable Grid Below Featured */
+    .repo-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 4rem 0 1.4rem;
+    }
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.1rem;
+    }
+    .repo-item {
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+    .repo-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .repo-item a.rtitle {
+      font-family: var(--mono);
+      font-size: 1rem;
       font-weight: 700;
       color: #fff;
       text-decoration: none;
-      word-break: break-word;
     }
-    .repo-title:hover { color: var(--accent-1); }
-    .repo-desc {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.25rem;
-      flex-grow: 1;
+    .repo-item a.rtitle:hover { color: var(--accent); }
+
+    /* ==================== 6. PLAY SECTION: BREAK IT IF YOU CAN (BRICK BREAKER) ==================== */
+    .play-section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
     }
-    .repo-bottom {
+    .arcade-wrap {
+      margin-top: 2rem;
+      border-radius: 24px;
+      padding: 1.25rem;
+    }
+    .arcade-hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+      gap: 10px;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 6px;
     }
-    .repo-lang-box { display: flex; align-items: center; gap: 6px; }
-    .color-dot { width: 9px; height: 9px; border-radius: 50%; }
-    .repo-meta { display: flex; gap: 10px; color: var(--text-muted); }
+    #arcade-canvas {
+      width: 100%;
+      max-width: 1040px;
+      height: 300px;
+      background: #050508;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+      cursor: ew-resize;
+    }
 
-    /* Skills Matrix */
-    .skills-grid {
+    /* ==================== 7. CONTACT & FOOTER ==================== */
+    .contact-section {
+      padding: 5.5rem 0 4rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
     }
-    .skill-module {
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(20px);
-      box-shadow: var(--glass-specular);
-      border-radius: 18px;
-      padding: 1.35rem;
+    .contact-headline {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
     }
-    .skill-module h4 {
-      font-family: var(--tech);
-      font-size: 0.92rem;
-      color: var(--accent-3);
+    .contact-headline .hl { color: var(--accent); }
+    .bento-contact {
+      border-radius: 22px;
+      padding: 1.8rem 2rem;
+    }
+    .bento-row {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .bento-row:last-child { border-bottom: none; }
+    .bento-k {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 4px;
     }
-    .chip-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
+    .bento-v { font-size: 0.96rem; font-weight: 600; color: #fff; }
+    .social-circles {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .soc-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
       border-radius: 999px;
+      border: 1px solid var(--border);
+      color: #fff;
       font-family: var(--mono);
       font-size: 0.74rem;
-      color: #e2e8f0;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .soc-circle:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    /* Toast */
-    .cyber-toast {
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    footer a { color: #fff; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      padding: 12px 20px;
-      border-radius: 16px;
+      padding: 11px 18px;
+      border-radius: 14px;
       font-family: var(--mono);
-      font-size: 0.82rem;
-      color: #fff;
-      z-index: 10000;
+      font-size: 0.78rem;
+      z-index: 10001;
       display: none;
     }
-    .cyber-toast.show { display: block; }
-
-    footer {
-      margin-top: 4.5rem;
-      text-align: center;
-      padding: 1.75rem 1rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    footer a { color: var(--accent-1); text-decoration: none; }
+    .toast.show { display: block; }
 
     @media (max-width: 960px) {
-      .workstation-grid { grid-template-columns: 1fr; }
+      .about-grid, .workstation-grid, .feature-row, .contact-section {
+        grid-template-columns: 1fr;
+      }
+      .feature-row.reverse .feature-mockup { order: 0; }
+      .services-title { text-align: left; }
     }
-    @media (max-width: 768px) {
-      .cursor-dot, .cursor-outline { display: none !important; }
-      .hero-glass { padding: 2rem 1.35rem; }
-      .glass-nav { border-radius: 20px; position: static; }
+    @media (max-width: 720px) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+      .nav-menu { display: none; }
+      .particle-stage { height: 320px; }
+      .hero-headline-wrap { margin-top: -54px; }
     }
   </style>
 </head>
-<body data-theme="aizen">
+<body data-theme="noir">
 
-  <!-- Liquid Glass Refracted Aurora Layers -->
-  <div class="aurora-layer">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
+  <!-- Cinematic Spotlight Pre-loader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-mark">SUBRAT SAHU</div>
+    <div class="loader-sub">INITIALIZING LIQUID GLASS MATRIX · 仮面の策士</div>
   </div>
 
-  <!-- Anime Sakura & Energy Canvas -->
-  <canvas id="bg-canvas"></canvas>
+  <!-- Atmospheric Glow -->
+  <div class="ambient-glow">
+    <div class="ambient-spot spot-top"></div>
+    <div class="ambient-spot spot-mid"></div>
+    <div class="ambient-spot spot-bot"></div>
+  </div>
 
   <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-outline" id="cursor-outline"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
 
-  <div class="cyber-toast liquid-glass" id="cyber-toast">
-    [SIGNAL RECEIVED] Dispatched to clipboard.
-  </div>
+  <div class="toast liquid-card" id="toast">Copied to clipboard.</div>
 
-  <div class="wrapper">
+  <!-- Sticky Nav -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#home" class="wordmark">
+        <span class="wordmark-dot"></span>
+        <span>SUBRAT SAHU</span>
+      </a>
 
-    <!-- Liquid Glass Sticky Nav -->
-    <header class="glass-nav liquid-glass">
-      <div class="nav-left">
-        <div class="live-badge">
-          <div class="pulse-dot"></div>
-          <span>ONLINE // @subratsahu3</span>
+      <nav class="nav-menu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#workstation" class="nav-link">AI &amp; Shell</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#play" class="nav-link">Play</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="mode-pill" title="Switch Accent & Anime Resonance">
+          <button class="mode-btn active" onclick="setAnimeTheme('noir', this)">🔥 Noir</button>
+          <button class="mode-btn" onclick="setAnimeTheme('aizen', this)">卍 Aizen</button>
+          <button class="mode-btn" onclick="setAnimeTheme('naruto', this)">🌀 Sage</button>
         </div>
-        <nav class="nav-links">
-          <a href="#ai-workstation" class="nav-pill">🤖 AI &amp; PowerShell</a>
-          <a href="#flagship-ai" class="nav-pill">⚡ Flagship Systems</a>
-          <a href="#live-repos" class="nav-pill">📦 Repositories</a>
-          <a href="systems/index.html" class="nav-pill">🔬 10 Systems Lab</a>
-        </nav>
+        <button class="sfx-btn" id="sfx-btn" onclick="toggleAudio()">🔊 SFX</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HERO SECTION: INTERACTIVE PARTICLE ANIME PORTRAIT + GIANT PORTFOLIO -->
+    <section id="home" class="hero-section">
+      <div class="hero-top-meta">
+        <span>@subratsahu3 // Odisha, India</span>
+        <span id="typewriter-meta" style="color:var(--accent);">AI Systems Architect</span>
       </div>
 
-      <div class="nav-right">
-        <div class="anime-theme-bar" title="Switch Anime Resonance Mode">
-          <button class="theme-btn active" onclick="setAnimeTheme('aizen', this)">卍解 Aizen</button>
-          <button class="theme-btn" onclick="setAnimeTheme('naruto', this)">螺旋 Naruto</button>
-          <button class="theme-btn" onclick="setAnimeTheme('ichigo', this)">斬月 Ichigo</button>
-        </div>
-        <button class="sfx-toggle" id="sfx-toggle" onclick="toggleAudio()">🔊 SFX: ON</button>
+      <!-- Particle-Assembled Masked Anime Mastermind Portrait (Scrolls -> Disperses) -->
+      <div class="particle-stage" id="particle-stage">
+        <canvas id="portrait-canvas"></canvas>
       </div>
-    </header>
 
-    <!-- 3D Tilt Liquid Glass Hero Card -->
-    <div class="hero-wrap">
-      <section class="hero-glass liquid-glass" id="hero-card">
-        <!-- Rotating Anime Geometric Sigil -->
-        <svg class="anime-sigil-bg" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 6" style="color:var(--accent-1)"/>
-          <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="14 8" style="color:var(--accent-2)"/>
-          <polygon points="100,12 176,56 176,144 100,188 24,144 24,56" fill="none" stroke="currentColor" stroke-width="1" style="color:var(--accent-3)"/>
-          <polygon points="100,18 124,80 186,100 124,120 100,182 76,120 14,100 76,80" fill="none" stroke="currentColor" stroke-width="0.9" style="color:var(--accent-1)"/>
-          <text x="100" y="108" text-anchor="middle" font-size="28" font-weight="900" fill="currentColor" style="color:var(--accent-3); font-family: var(--jp);">卍解</text>
-        </svg>
-
-        <div class="hero-top-row">
-          <div class="hero-badges">
-            <span class="glass-chip">⚡ LIQUID GLASS ENGINE</span>
-            <span class="glass-chip purple">🎭 THE VILLAIN IN MASK · 仮面の策士</span>
-            <span class="glass-chip gold">🧪 10 BILLION % SCIENCE</span>
-          </div>
-          <div class="jp-seal-tag" id="anime-seal-label">鏡花水月 · SOVEREIGN</div>
+      <div class="hero-headline-wrap">
+        <h1 class="hero-portfolio-title">PORTFOLIO</h1>
+        <div class="hero-subtitle-line">
+          <span class="hero-italic-role">AI Systems Architect &amp; Developer</span>
+          <span class="hero-jp-badge" id="jp-seal">仮面の策士 · 10 BILLION %</span>
         </div>
 
-        <h1 class="hero-name">Subrat <span>Sahu</span></h1>
-        <div class="hero-callsign">
-          <span>OPERATOR_PROTOCOL ➔</span>
-          <span id="typewriter-text" style="color:var(--accent-3)"></span>
-          <span class="cursor-blink">_</span>
+        <div class="hero-cta-bar">
+          <a href="#workstation" class="btn-pill primary" onmouseenter="playSfx(620, 0.04)">Launch AI &amp; PowerShell ↗</a>
+          <a href="Subrat_Sahu_Resume.pdf" target="_blank" class="btn-pill" onmouseenter="playSfx(540, 0.04)">Resume (PDF)</a>
+          <a href="https://github.com/subratsahu3" target="_blank" rel="me noopener" class="btn-pill" onmouseenter="playSfx(500, 0.04)">GitHub</a>
+          <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" rel="me noopener" class="btn-pill" onmouseenter="playSfx(520, 0.04)">LinkedIn</a>
         </div>
+      </div>
+    </section>
 
-        <p class="hero-bio">
-          AI Systems Architect &amp; Open-Source Developer building distributed multi-agent pipelines (<strong>AgentOps Engine</strong>), autonomous content engines (<strong>Sheroe AI</strong>), multi-provider conversational bots (<strong>Senku / FriendlyAIBot</strong>), scientific spectroscopy tools on PyPI (<strong>SpecLab</strong>), and cross-domain discovery hypergraphs (<strong>ISOMORPH</strong>).
+    <!-- 2. ABOUT & INFINITE STACK MARQUEE -->
+    <section id="about" class="about-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ABOUT ME</div>
+        <h2 class="chrome-title intro-display">Intro</h2>
+      </div>
+
+      <div class="liquid-card about-card">
+        <p>
+          I am <strong>Subrat Sahu</strong>, an AI systems architect and open-source developer building distributed multi-agent pipelines, scientific spectroscopy software on <strong>PyPI</strong>, and autonomous engineering systems in <strong>Python, TypeScript, and C++</strong>.
         </p>
+        <p>
+          Whether designing DAG orchestration with deterministic Human-in-the-Loop rollback (<strong>AgentOps</strong>), cross-domain scientific discovery hypergraphs (<strong>ISOMORPH</strong>), or 7-agent viral automation (<strong>Sheroe AI</strong>), I ship clean software that works from zero to one.
+        </p>
+      </div>
+    </section>
 
-        <div class="hero-btn-row">
-          <a href="#ai-workstation" class="btn-glass btn-primary-glass" onmouseenter="playSfx(620, 0.05)">
-            🤖 Launch AI &amp; PowerShell
-          </a>
-          <a href="systems/index.html" class="btn-glass" onmouseenter="playSfx(560, 0.05)">
-            ⚡ 10 Systems Lab
-          </a>
-          <a href="https://github.com/subratsahu3" target="_blank" rel="me noopener" class="btn-glass" onmouseenter="playSfx(480, 0.05)">
-            GitHub (@subratsahu3)
-          </a>
-          <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" rel="me noopener" class="btn-glass" onmouseenter="playSfx(500, 0.05)">
-            LinkedIn
-          </a>
-          <a href="Subrat_Sahu_Resume.pdf" target="_blank" class="btn-glass" onmouseenter="playSfx(520, 0.05)">
-            📄 Resume (PDF)
-          </a>
-          <button class="btn-glass" onclick="copyEmail()" onmouseenter="playSfx(540, 0.05)">
-            ✉️ Copy Email
-          </button>
+    <div class="stack-marquee-wrap" aria-label="Technical Stack Marquee">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> THE STACK</div>
+      <div class="marquee-track">
+        <span class="tech-pill">Python 3.10–3.14</span>
+        <span class="tech-pill">TypeScript</span>
+        <span class="tech-pill">FastAPI</span>
+        <span class="tech-pill">Multi-Agent DAGs</span>
+        <span class="tech-pill">Google Gemini API</span>
+        <span class="tech-pill">Groq Llama 3.3</span>
+        <span class="tech-pill">SciPy &amp; NumPy</span>
+        <span class="tech-pill">Streamlit &amp; PySide6</span>
+        <span class="tech-pill">C++</span>
+        <span class="tech-pill">Docker</span>
+        <span class="tech-pill">PowerShell 7</span>
+        <span class="tech-pill">Python 3.10–3.14</span>
+        <span class="tech-pill">TypeScript</span>
+        <span class="tech-pill">FastAPI</span>
+        <span class="tech-pill">Multi-Agent DAGs</span>
+        <span class="tech-pill">Google Gemini API</span>
+        <span class="tech-pill">Groq Llama 3.3</span>
+        <span class="tech-pill">SciPy &amp; NumPy</span>
+        <span class="tech-pill">Streamlit &amp; PySide6</span>
+        <span class="tech-pill">C++</span>
+        <span class="tech-pill">Docker</span>
+        <span class="tech-pill">PowerShell 7</span>
+      </div>
+      <div class="marquee-track reverse">
+        <span class="tech-pill">PyPI Maintainer (SpecLab)</span>
+        <span class="tech-pill">NanoHNSW Vector Index</span>
+        <span class="tech-pill">DeltaCRDT</span>
+        <span class="tech-pill">AsLS Baseline Engine</span>
+        <span class="tech-pill">Savitzky–Golay Filtering</span>
+        <span class="tech-pill">HITL Safety Gates</span>
+        <span class="tech-pill">GitHub Actions CI/CD</span>
+        <span class="tech-pill">Technical SEO &amp; Schema.org</span>
+        <span class="tech-pill">PyPI Maintainer (SpecLab)</span>
+        <span class="tech-pill">NanoHNSW Vector Index</span>
+        <span class="tech-pill">DeltaCRDT</span>
+        <span class="tech-pill">AsLS Baseline Engine</span>
+        <span class="tech-pill">Savitzky–Golay Filtering</span>
+        <span class="tech-pill">HITL Safety Gates</span>
+        <span class="tech-pill">GitHub Actions CI/CD</span>
+        <span class="tech-pill">Technical SEO &amp; Schema.org</span>
+      </div>
+    </div>
+
+    <!-- 3. SERVICES / CAPABILITIES (01 - 05) -->
+    <section id="services" class="services-section">
+      <div class="services-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SERVICES &amp; ARCHITECTURE</div>
+          <p style="color:var(--muted); max-width:440px; font-size:0.95rem;">Click any capability row to inspect exact architecture stack and shipped repositories.</p>
         </div>
-      </section>
-    </div>
+        <h2 class="chrome-title services-title">WHAT I<br>CAN DO</h2>
+      </div>
 
-    <!-- DUAL WORKSTATION: INTEGRATED AI NEXUS + LIQUID GLASS POWERSHELL -->
-    <div id="ai-workstation" class="section-head">
-      <h2 class="section-title"><span>//</span> INTEGRATED AI NEXUS &amp; POWERSHELL 7</h2>
-      <span style="font-family:var(--mono); font-size:0.78rem; color:var(--accent-1);">Senku AI · Sheroe AI · AgentOps · PowerShell Core</span>
-    </div>
+      <div class="service-row" onclick="toggleService(this)">
+        <div class="service-main">
+          <div class="service-left"><span class="service-num">01</span><span class="service-name">Agentic AI &amp; Autonomous Workflows</span></div>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-detail">DAG topological task schedulers, dynamic complexity-based LLM routing, reverse-topological rollback recovery, and deterministic HITL approval gates (shipped in AgentOps Engine &amp; Sheroe AI).</div>
+      </div>
 
-    <div class="workstation-grid">
-      <!-- LEFT: INTEGRATED AI WORKSPACE -->
-      <section class="panel-glass liquid-glass" aria-label="Integrated Subrat AI Assistant">
-        <div class="win-bar">
-          <div class="win-dots">
-            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-            <span style="margin-left:8px; color:var(--accent-1); font-weight:700;">NEURAL AI CORE // SENKU × SHEROE</span>
+      <div class="service-row" onclick="toggleService(this)">
+        <div class="service-main">
+          <div class="service-left"><span class="service-num">02</span><span class="service-name">Scientific Computing &amp; PyPI Toolkits</span></div>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-detail">Precision IR &amp; Raman spectroscopy signal processing: AsLS baseline subtraction, Savitzky-Golay smoothing, peak detection, pytest suites, and Streamlit/PySide6 apps (SpecLab v0.2.0 on PyPI).</div>
+      </div>
+
+      <div class="service-row" onclick="toggleService(this)">
+        <div class="service-main">
+          <div class="service-left"><span class="service-num">03</span><span class="service-name">Conversational Multi-Provider Bots</span></div>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-detail">Asynchronous bots uniting Google Gemini, Groq Llama 3.3, and OpenAI APIs with contextual memory, live personality switching, and Docker deployment (FriendlyAIBot / Senku AI).</div>
+      </div>
+
+      <div class="service-row" onclick="toggleService(this)">
+        <div class="service-main">
+          <div class="service-left"><span class="service-num">04</span><span class="service-name">Distributed Systems &amp; Deception Tech</span></div>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-detail">Low-level systems primitives covering NanoHNSW vector search, DeltaCRDT sync, AdaptivePID controllers, adaptive cyber tarpits (Phantasm-Mesh), and Causal Hypergraphs (ISOMORPH).</div>
+      </div>
+
+      <div class="service-row" onclick="toggleService(this)">
+        <div class="service-main">
+          <div class="service-left"><span class="service-num">05</span><span class="service-name">Creative Liquid-Glass Web &amp; SEO</span></div>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-detail">Canvas particle simulations, Web Audio synthesizers, interactive PowerShell consoles, Lighthouse-fast static sites, and Google Search Schema.org Knowledge Graph optimization.</div>
+      </div>
+    </section>
+
+    <!-- 4. INTEGRATED AI NEXUS + LIQUID GLASS POWERSHELL 7 -->
+    <section id="workstation" class="workstation-section">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> LIVE INTERACTIVE WORKSTATION</div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+        <h2 class="chrome-title" style="font-size:clamp(2rem, 4.5vw, 3.2rem);">AI CORE × POWERSHELL</h2>
+        <span style="font-family:var(--mono); font-size:0.78rem; color:var(--muted);">Senku AI · Sheroe AI · AgentOps DAG · Windows PowerShell 7.4</span>
+      </div>
+
+      <div class="workstation-grid">
+        <!-- Integrated AI Panel -->
+        <div class="ws-panel liquid-card">
+          <div class="win-bar">
+            <div class="win-dots">
+              <span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span>
+              <span style="margin-left:8px; color:#fff; font-weight:700;">NEURAL AI // SENKU × SHEROE</span>
+            </div>
+            <button class="mode-btn" style="border:1px solid var(--border); color:#fff;" onclick="toggleByok()">🔑 Live Gemini Key</button>
           </div>
-          <button class="theme-btn" style="border:1px solid rgba(255,255,255,0.18); color:#fff;" onclick="toggleByokDrawer()">🔑 Live Gemini Key</button>
-        </div>
 
-        <!-- Optional Browser-Local API Key Drawer (Zero Hardcoded Secrets) -->
-        <div class="byok-drawer" id="byok-drawer">
-          <span>Optional Gemini Key (stored locally in your browser):</span>
-          <input type="password" id="gemini-key-input" class="glass-input" style="padding:5px 10px; font-size:0.76rem; min-width:190px;" placeholder="AIzaSy... (leave blank for built-in AI)" />
-          <button class="send-btn" style="padding:5px 10px; font-size:0.74rem;" onclick="saveGeminiKey()">Save</button>
-          <button class="quick-pill" onclick="clearGeminiKey()">Clear</button>
-        </div>
+          <div class="byok-box" id="byok-box">
+            <span>Optional Gemini Key (browser-only):</span>
+            <input type="password" id="gemini-key-in" class="glass-field" style="padding:5px 10px; font-size:0.75rem;" placeholder="AIzaSy... (blank = built-in)" />
+            <button class="accent-btn" style="padding:5px 10px;" onclick="saveKey()">Save</button>
+            <button class="q-chip" onclick="clearKey()">Clear</button>
+          </div>
 
-        <!-- AI Mode Selector -->
-        <div class="ai-mode-tabs">
-          <button class="ai-tab active" onclick="setAiMode('senku', this)">🧪 Senku AI</button>
-          <button class="ai-tab" onclick="setAiMode('sheroe', this)">👑 Sheroe Script</button>
-          <button class="ai-tab" onclick="setAiMode('agentops', this)">🤖 AgentOps DAG</button>
-          <button class="ai-tab" onclick="setAiMode('villain', this)">🎭 Villain in Mask</button>
-        </div>
+          <div class="ai-tabs">
+            <button class="ai-tab active" onclick="setAiMode('senku', this)">🧪 Senku AI</button>
+            <button class="ai-tab" onclick="setAiMode('sheroe', this)">👑 Sheroe Hook</button>
+            <button class="ai-tab" onclick="setAiMode('agentops', this)">🤖 AgentOps DAG</button>
+            <button class="ai-tab" onclick="setAiMode('villain', this)">🎭 Villain in Mask</button>
+          </div>
 
-        <div class="ai-chat-feed" id="ai-chat-feed">
-          <div class="ai-msg bot">
-            <span class="ai-sender">SENKU AI // INTEGRATED CORE</span>
-            10 billion percent online! Ask me about Subrat's architecture (<strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, <strong>Sheroe AI</strong>), switch to <strong>Sheroe Script</strong> to generate viral hooks, or use <strong>AgentOps DAG</strong> to plan any software goal.
+          <div class="ai-feed" id="ai-feed">
+            <div class="ai-msg bot">
+              <span class="ai-sender">SENKU AI // INTEGRATED CORE</span>
+              10 billion percent online! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, or switch to <strong>Sheroe Hook</strong> / <strong>AgentOps DAG</strong> for instant workflow generation.
+            </div>
+          </div>
+
+          <div class="quick-row">
+            <button class="q-chip" onclick="sendQuickAi('Tell me about SpecLab on PyPI')">SpecLab PyPI</button>
+            <button class="q-chip" onclick="sendQuickAi('Explain AgentOps DAG and HITL')">AgentOps DAG</button>
+            <button class="q-chip" onclick="sendQuickAi('Generate a viral hook for Python AI')">Viral Hook</button>
+            <button class="q-chip" onclick="sendQuickAi('Why hire Subrat Sahu?')">Hire Subrat</button>
+          </div>
+
+          <div class="ai-input-row">
+            <input type="text" id="ai-input" class="glass-field" placeholder="Ask Senku / Sheroe / AgentOps AI..." autocomplete="off" />
+            <button class="accent-btn" onclick="handleAiSend()">SEND ↗</button>
           </div>
         </div>
 
-        <div class="ai-quick-prompts">
-          <button class="quick-pill" onclick="sendQuickAi('Tell me about SpecLab on PyPI')">SpecLab PyPI</button>
-          <button class="quick-pill" onclick="sendQuickAi('Explain AgentOps DAG and HITL')">AgentOps DAG</button>
-          <button class="quick-pill" onclick="sendQuickAi('Create a viral hook about Python AI agents')">Viral Hook</button>
-          <button class="quick-pill" onclick="sendQuickAi('Why hire Subrat Sahu?')">Hire Subrat</button>
-        </div>
-
-        <div class="ai-input-bar">
-          <input type="text" id="ai-input" class="glass-input" placeholder="Ask Senku / Sheroe / AgentOps AI anything..." autocomplete="off" />
-          <button class="send-btn" onclick="handleAiSend()">SEND ➔</button>
-        </div>
-      </section>
-
-      <!-- RIGHT: LIQUID GLASS POWERSHELL 7 CONSOLE -->
-      <section class="panel-glass ps-shell" aria-label="Interactive Liquid Glass PowerShell Terminal">
-        <div class="win-bar" style="background: rgba(30, 58, 138, 0.35); border-bottom-color: rgba(96, 165, 250, 0.25);">
-          <div class="win-dots">
-            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-            <span style="margin-left:8px; color:#93c5fd; font-weight:700;">Windows PowerShell 7.4 // Liquid Glass</span>
-          </div>
-          <span style="color:#fde047;">pwsh.exe</span>
-        </div>
-
-        <div class="ps-quickbar">
-          <button class="ps-cmd-chip" onclick="runPsCommand('Get-Help')">Get-Help</button>
-          <button class="ps-cmd-chip" onclick="runPsCommand('Get-Profile')">Get-Profile</button>
-          <button class="ps-cmd-chip" onclick="runPsCommand('Get-ChildItem')">Get-ChildItem</button>
-          <button class="ps-cmd-chip" onclick="runPsCommand('Get-Skills')">Get-Skills</button>
-          <button class="ps-cmd-chip" onclick="runPsCommand('Invoke-Bankai')">Invoke-Bankai</button>
-          <button class="ps-cmd-chip" onclick="runPsCommand('Invoke-Jutsu')">Invoke-Jutsu</button>
-          <button class="ps-cmd-chip" onclick="runPsCommand('Clear-Host')">Clear-Host</button>
-        </div>
-
-        <div class="ps-body">
-          <div class="ps-output" id="ps-output">
-            <div style="color:#93c5fd;">PowerShell 7.4.6 — Subrat Sahu Neural Shell</div>
-            <div style="color:#cbd5e1; margin-bottom:8px;">Type <span style="color:#fde047;">Get-Help</span> or click any cmdlet pill above. Supports <span style="color:#60a5fa;">↑/↓ history</span> &amp; <span style="color:#60a5fa;">Tab</span> completion.</div>
+        <!-- Liquid Glass PowerShell 7 Terminal -->
+        <div class="ps-panel">
+          <div class="win-bar" style="background:rgba(30, 58, 138, 0.35); border-bottom-color:rgba(96, 165, 250, 0.25);">
+            <div class="win-dots">
+              <span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span>
+              <span style="margin-left:8px; color:#93c5fd; font-weight:700;">Windows PowerShell 7.4 // Liquid Glass</span>
+            </div>
+            <span style="color:#fde047;">pwsh.exe</span>
           </div>
 
-          <div class="ps-prompt-row">
-            <span class="ps-prompt-label">PS D:\Subrat&gt;</span>
-            <input type="text" id="ps-input" class="ps-input" placeholder="Get-Profile, Invoke-Bankai, Invoke-AI 'hi'..." autocomplete="off" />
+          <div class="ps-chips">
+            <button class="ps-chip" onclick="runPs('Get-Help')">Get-Help</button>
+            <button class="ps-chip" onclick="runPs('Get-Profile')">Get-Profile</button>
+            <button class="ps-chip" onclick="runPs('Get-ChildItem')">Get-ChildItem</button>
+            <button class="ps-chip" onclick="runPs('Get-Skills')">Get-Skills</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Bankai')">Invoke-Bankai</button>
+            <button class="ps-chip" onclick="runPs('Invoke-Jutsu')">Invoke-Jutsu</button>
+            <button class="ps-chip" onclick="runPs('Clear-Host')">Clear-Host</button>
+          </div>
+
+          <div class="ps-body">
+            <div class="ps-log" id="ps-log">
+              <div style="color:#93c5fd;">PowerShell 7.4.6 — Subrat Sahu Neural Shell</div>
+              <div style="color:#cbd5e1; margin-bottom:8px;">Type <span style="color:#fde047;">Get-Help</span> or click any cmdlet pill above. Supports <span style="color:#60a5fa;">↑/↓</span> &amp; <span style="color:#60a5fa;">Tab</span> completion.</div>
+            </div>
+
+            <div class="ps-row">
+              <span class="ps-prompt">PS D:\Subrat&gt;</span>
+              <input type="text" id="ps-input" class="ps-in" placeholder="Get-Profile, Invoke-Bankai, Invoke-AI 'hi'..." autocomplete="off" />
+            </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- Flagship AI & Scientific Architectures -->
-    <div id="flagship-ai" class="section-head">
-      <h2 class="section-title"><span>//</span> FLAGSHIP AI &amp; SCIENTIFIC SYSTEMS</h2>
-      <span style="font-family:var(--mono); font-size:0.78rem; color:var(--text-muted);">Production Tooling · Open-Source Artifacts</span>
-    </div>
+    <!-- 5. FEATURED ENGINEERING (ALTERNATING EDITORIAL GRID + DARK STUDIO LAPTOP MOCKUPS) -->
+    <section id="projects" class="projects-section">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> PRODUCTION SYSTEMS</div>
+      <h2 class="chrome-title" style="font-size:clamp(2.2rem, 5vw, 3.8rem);">FEATURED<br>ENGINEERING</h2>
 
-    <div class="flagship-grid">
-      <article class="flagship-card">
+      <!-- Project 1: SpecLab -->
+      <div class="feature-row">
         <div>
-          <span class="flagship-tag">PyPI v0.2.0 · SCIENTIFIC COMPUTING</span>
-          <h3>🧪 SpecLab Spectrum Analyzer</h3>
-          <p>MIT-licensed Python package &amp; Streamlit/PySide6 toolkit for IR &amp; Raman spectroscopy, AsLS baseline correction, Savitzky–Golay smoothing, and peak detection.</p>
+          <h3 class="proj-title">SPECLAB <em>Analyzer</em></h3>
+          <div class="proj-lead">Scientific IR &amp; Raman Spectroscopy Toolkit on PyPI.</div>
+          <p class="proj-desc">Open-source MIT Python engine implementing Asymmetric Least Squares (AsLS) baseline subtraction, Savitzky–Golay smoothing, peak detection, and interactive Streamlit &amp; PySide6 workflows.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">PyPI v0.2.0</span>
+            <span class="proj-tag">SciPy · NumPy</span>
+            <span class="proj-tag">Streamlit</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" class="btn-pill primary">PyPI Package ↗</a>
+            <a href="https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer" target="_blank" class="btn-pill">Source Code ↗</a>
+          </div>
         </div>
-        <div class="flagship-links">
-          <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank">PyPI Package ↗</a>
-          <a href="https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer" target="_blank">GitHub Source ↗</a>
+        <div class="feature-mockup">
+          <div class="laptop-screen">
+            <div style="display:flex; justify-content:space-between; color:var(--accent); margin-bottom:10px;">
+              <span>● speclab-spectrum-analyzer v0.2.0</span>
+              <span>AsLS + Peak Fit</span>
+            </div>
+            <svg viewBox="0 0 360 130" width="100%" style="display:block;">
+              <path d="M10,115 Q90,110 170,104 T350,95" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M10,110 C45,108 55,35 72,35 C89,35 96,104 125,102 C148,100 162,18 178,18 C194,18 206,96 238,94 C258,92 270,48 286,48 C302,48 318,90 350,88" fill="none" stroke="var(--accent-alt)" stroke-width="2.4"/>
+              <circle cx="72" cy="35" r="4" fill="var(--accent)"/>
+              <circle cx="178" cy="18" r="4.5" fill="var(--accent)"/>
+              <circle cx="286" cy="48" r="4" fill="var(--accent)"/>
+            </svg>
+            <div style="color:#94a3b8; margin-top:6px;">Peaks Detected: 521 cm⁻¹ (Si) · 1332 cm⁻¹ · 1580 cm⁻¹ (G-Band)</div>
+          </div>
+          <div class="laptop-base"></div>
         </div>
-      </article>
+      </div>
 
-      <article class="flagship-card">
+      <!-- Project 2: AgentOps Engine -->
+      <div class="feature-row reverse">
         <div>
-          <span class="flagship-tag">MULTI-AGENT DAG · HITL SAFETY</span>
-          <h3>🤖 AgentOps Engine</h3>
-          <p>Distributed AI agent orchestration featuring topological DAG scheduling, reverse-topological rollback, complexity-based LLM cost routing, and deterministic HITL gates.</p>
+          <h3 class="proj-title">AGENTOPS <em>Engine</em></h3>
+          <div class="proj-lead">Distributed Multi-Agent DAG Orchestration &amp; HITL Safety.</div>
+          <p class="proj-desc">Production runtime with topological DAG task scheduling, reverse-topological rollback on failure, complexity-heuristic LLM routing, and strict Human-in-the-Loop approval gates.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">DAG Scheduler</span>
+            <span class="proj-tag">HITL Gates</span>
+          </div>
+          <a href="https://github.com/subratsahu3/agentops-platform" target="_blank" class="btn-pill primary">Inspect Architecture ↗</a>
         </div>
-        <div class="flagship-links">
-          <a href="https://github.com/subratsahu3/agentops-platform" target="_blank">GitHub Repo ↗</a>
+        <div class="feature-mockup">
+          <div class="laptop-screen">
+            <div style="display:flex; justify-content:space-between; color:#34d399; margin-bottom:10px;">
+              <span>● agentops-platform // DAG RUNTIME</span>
+              <span>94% Coverage</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; padding:12px 0;">
+              <div style="padding:10px; border:1px solid rgba(255,255,255,0.14); border-radius:8px; background:rgba(255,255,255,0.03);">1. Ingest<br><span style="color:#38bdf8;">Flash Tier</span></div>
+              <div style="padding:10px; border:1px solid var(--accent); border-radius:8px; background:var(--accent-soft);">2. Synthesize<br><span style="color:#fde047;">DAG Parallel</span></div>
+              <div style="padding:10px; border:1px solid #10b981; border-radius:8px; background:rgba(16,185,129,0.12);">3. Gate<br><span style="color:#34d399;">HITL Verified</span></div>
+            </div>
+            <div style="color:#94a3b8; margin-top:6px;">Rollback Manager: READY · Trace Telemetry: STREAMING</div>
+          </div>
+          <div class="laptop-base"></div>
         </div>
-      </article>
+      </div>
 
-      <article class="flagship-card">
+      <!-- Project 3: ISOMORPH & Systems Lab -->
+      <div class="feature-row">
         <div>
-          <span class="flagship-tag">AUTONOMOUS CONTENT STUDIO</span>
-          <h3>👑 Sheroe AI</h3>
-          <p>7-agent autonomous pipeline (TrendScout, Scriptwriter, VoiceGenerator, VisualFetcher, VideoEditor, YouTube &amp; Instagram Publishers) for automated 9:16 vertical media.</p>
+          <h3 class="proj-title">ISOMORPH <em>Hypergraphs</em></h3>
+          <div class="proj-lead">Discovering Hidden Mathematical Analogies Across Sciences.</div>
+          <p class="proj-desc">Translates scientific literature into Causal Dynamic Hypergraphs and uses Weisfeiler–Lehman graph invariant kernels, paired with the live 10 Systems Engineering Lab.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Neuro-Symbolic</span>
+            <span class="proj-tag">NanoHNSW</span>
+            <span class="proj-tag">DeltaCRDT</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://subratsahu3.github.io/isomorph/" target="_blank" class="btn-pill primary">Open ISOMORPH ↗</a>
+            <a href="systems/index.html" class="btn-pill">10 Systems Lab ↗</a>
+          </div>
         </div>
-        <div class="flagship-links">
-          <a href="#ai-workstation" onclick="setAiMode('sheroe', document.querySelectorAll('.ai-tab')[1])">Try Sheroe Hook Mode ↑</a>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div>
-          <span class="flagship-tag">CONVERSATIONAL MULTI-LLM BOT</span>
-          <h3>🧠 Senku AI (FriendlyAIBot)</h3>
-          <p>Telegram AI bot routing across Google Gemini, Groq Llama 3.3, and OpenAI with contextual conversation memory and live personality switching.</p>
-        </div>
-        <div class="flagship-links">
-          <a href="https://github.com/subratsahu3/FriendlyAIBot" target="_blank">GitHub Source ↗</a>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div>
-          <span class="flagship-tag">NEURO-SYMBOLIC HYPERGRAPHS</span>
-          <h3>🌌 ISOMORPH Discovery Engine</h3>
-          <p>Projects scientific literature into Causal Dynamic Hypergraphs and uses Weisfeiler–Lehman graph invariant kernels to discover cross-domain mathematical isomorphisms.</p>
-        </div>
-        <div class="flagship-links">
-          <a href="https://subratsahu3.github.io/isomorph/" target="_blank">Live Lab ↗</a>
-          <a href="https://github.com/subratsahu3/isomorph" target="_blank">GitHub Repo ↗</a>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div>
-          <span class="flagship-tag">10 CORE SYSTEMS + CYBER DECEPTION</span>
-          <h3>🛡️ Phantasm-Mesh &amp; Systems Lab</h3>
-          <p>Autonomous adaptive network tarpit plus 10 browser-interactive systems modules: NanoHNSW, DeltaCRDT, AdaptivePID, CoalesceMux, DeterministicChaos, PromptCI.</p>
-        </div>
-        <div class="flagship-links">
-          <a href="systems/index.html">Launch 10 Systems Lab ↗</a>
-          <a href="https://github.com/subratsahu3/phantasm-mesh" target="_blank">Phantasm-Mesh ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <!-- Live GitHub Repositories -->
-    <div id="live-repos" class="section-head">
-      <h2 class="section-title"><span>//</span> LIVE GITHUB REPOSITORIES</h2>
-      <div class="live-badge">
-        <div class="pulse-dot"></div>
-        <span>AUTO-SYNCED VIA GITHUB API</span>
-      </div>
-    </div>
-
-    <div class="controls-bar">
-      <input type="text" id="repo-search" class="search-box" placeholder="Filter repositories by keyword, language, or stack..." oninput="filterRepos()" />
-      <div class="filter-btn-group">
-        <button class="filter-btn active" onclick="setFilter('all', this)">ALL</button>
-        <button class="filter-btn" onclick="setFilter('Python', this)">PYTHON</button>
-        <button class="filter-btn" onclick="setFilter('AI', this)">AI &amp; AGENTS</button>
-        <button class="filter-btn" onclick="setFilter('Web', this)">WEB</button>
-      </div>
-    </div>
-
-    <div id="repos-grid" class="repos-grid">
-      <div style="grid-column:1/-1; text-align:center; padding:2.5rem; font-family:var(--mono); color:var(--accent-1);">
-        Connecting to GitHub API (@subratsahu3)...
-      </div>
-    </div>
-
-    <!-- Technical Skills Matrix -->
-    <div class="section-head">
-      <h2 class="section-title"><span>//</span> ARSENAL &amp; CRAFT TREE</h2>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skill-module">
-        <h4>⚡ Core Languages</h4>
-        <div class="chip-cloud">
-          <span class="chip">Python 3.10–3.14</span>
-          <span class="chip">TypeScript</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">C++</span>
-          <span class="chip">PowerShell / Bash</span>
+        <div class="feature-mockup">
+          <div class="laptop-screen">
+            <div style="display:flex; justify-content:space-between; color:var(--accent-alt); margin-bottom:10px;">
+              <span>● isomorph + systems-lab</span>
+              <span>Live Interactive</span>
+            </div>
+            <svg viewBox="0 0 360 120" width="100%" style="display:block;">
+              <line x1="60" y1="60" x2="155" y2="28" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="60" y1="60" x2="155" y2="92" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="155" y1="28" x2="295" y2="55" stroke="var(--accent)" stroke-width="1.8"/>
+              <line x1="155" y1="92" x2="295" y2="55" stroke="var(--accent-alt)" stroke-width="1.8"/>
+              <circle cx="60" cy="60" r="10" fill="var(--accent)"/>
+              <circle cx="155" cy="28" r="8" fill="#e2e8f0"/>
+              <circle cx="155" cy="92" r="8" fill="var(--accent-alt)"/>
+              <circle cx="295" cy="55" r="12" fill="var(--accent)" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+            <div style="color:#94a3b8; margin-top:4px;">Match: Fluid Sediment Jamming ↔ Liquidity Cascade (0.94 Invariant)</div>
+          </div>
+          <div class="laptop-base"></div>
         </div>
       </div>
 
-      <div class="skill-module">
-        <h4>🔮 AI &amp; Multi-Agent Systems</h4>
-        <div class="chip-cloud">
-          <span class="chip">Google Gemini API</span>
-          <span class="chip">Groq Cloud</span>
-          <span class="chip">OpenAI API</span>
-          <span class="chip">DAG Orchestration</span>
-          <span class="chip">HITL Safety &amp; Evals</span>
+      <!-- Filterable Live Repositories Grid -->
+      <div class="repo-controls">
+        <input type="text" id="repo-search" class="glass-field" placeholder="Search all GitHub repositories by keyword or language..." oninput="filterRepos()" />
+        <button class="q-chip active" style="padding:8px 14px; font-size:0.76rem;" onclick="setFilter('all', this)">ALL</button>
+        <button class="q-chip" style="padding:8px 14px; font-size:0.76rem;" onclick="setFilter('Python', this)">PYTHON</button>
+        <button class="q-chip" style="padding:8px 14px; font-size:0.76rem;" onclick="setFilter('AI', this)">AI &amp; AGENTS</button>
+        <button class="q-chip" style="padding:8px 14px; font-size:0.76rem;" onclick="setFilter('Web', this)">WEB</button>
+      </div>
+      <div id="repos-grid" class="repo-grid">
+        <div style="grid-column:1/-1; text-align:center; padding:2rem; font-family:var(--mono); color:var(--muted);">Syncing GitHub Repositories...</div>
+      </div>
+    </section>
+
+    <!-- 6. PLAY SECTION: BREAK IT IF YOU CAN (INTERACTIVE BRICK-BREAKER) -->
+    <section id="play" class="play-section">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE ARCADE SHOWCASE</div>
+      <h2 class="chrome-title" style="font-size:clamp(2.2rem, 5vw, 3.8rem);">BREAK IT IF YOU CAN</h2>
+      <p style="color:var(--muted); margin-top:8px; font-size:0.95rem;">Move your mouse or use ← / → arrow keys to shatter the destructible ASCII matrix bricks.</p>
+
+      <div class="arcade-wrap liquid-card">
+        <div class="arcade-hud">
+          <span>DESTRUCTIBLE TEXT MATRIX // PIXEL BITMAP</span>
+          <span>SCORE: <strong id="arcade-score" style="color:#fff;">0</strong> &nbsp;|&nbsp; BRICKS LEFT: <strong id="arcade-left" style="color:var(--accent);">--</strong></span>
+          <button class="q-chip" onclick="resetArcade()">↻ Reset Matrix</button>
+        </div>
+        <canvas id="arcade-canvas" width="1040" height="300"></canvas>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT & FOOTER -->
+    <section id="contact" class="contact-section">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> AVAILABLE FOR ARCHITECTURE, ENGINEERING &amp; ROLES</div>
+        <h2 class="contact-headline">LET'S BUILD <span class="hl">INTELLIGENT</span> SYSTEMS.</h2>
+        <p style="color:var(--muted); font-size:0.98rem; margin-bottom:1.6rem;">Open to remote AI / Python engineering roles, internships, scientific tooling collaborations, and systems architecture projects.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="mailto:subratsahu195@gmail.com" class="btn-pill primary">Send an email ↗</a>
+          <a href="Subrat_Sahu_Resume.pdf" target="_blank" class="btn-pill">Resume PDF ↗</a>
+          <button class="btn-pill" onclick="copyEmail()">Copy email</button>
         </div>
       </div>
 
-      <div class="skill-module">
-        <h4>🧪 Scientific Computing</h4>
-        <div class="chip-cloud">
-          <span class="chip">SciPy &amp; NumPy</span>
-          <span class="chip">Pandas &amp; Matplotlib</span>
-          <span class="chip">Streamlit &amp; PySide6</span>
-          <span class="chip">AsLS Baseline</span>
-          <span class="chip">Savitzky-Golay</span>
+      <div class="bento-contact liquid-card">
+        <div class="bento-row">
+          <div class="bento-k">EMAIL</div>
+          <div class="bento-v">subratsahu195@gmail.com</div>
+        </div>
+        <div class="bento-row">
+          <div class="bento-k">BASED IN</div>
+          <div class="bento-v">Baliapal, Odisha, India (Remote Worldwide)</div>
+        </div>
+        <div class="bento-row">
+          <div class="bento-k">FOCUS</div>
+          <div class="bento-v">Multi-Agent AI · Python · FastAPI · Scientific Computing</div>
+        </div>
+        <div class="bento-row">
+          <div class="bento-k">ELSEWHERE</div>
+          <div class="social-circles">
+            <a href="https://github.com/subratsahu3" target="_blank" rel="me noopener" class="soc-circle">GitHub</a>
+            <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" rel="me noopener" class="soc-circle">LinkedIn</a>
+            <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" class="soc-circle">PyPI</a>
+          </div>
         </div>
       </div>
-
-      <div class="skill-module">
-        <h4>🛡️ Infrastructure &amp; Web</h4>
-        <div class="chip-cloud">
-          <span class="chip">FastAPI</span>
-          <span class="chip">Docker &amp; Linux</span>
-          <span class="chip">GitHub Actions CI/CD</span>
-          <span class="chip">PyPI Publishing</span>
-          <span class="chip">Technical SEO</span>
-        </div>
-      </div>
-    </div>
+    </section>
 
     <footer>
-      <p>"If the rules don't exist in this database... we rewrite them." — The Villain in Mask (仮面の策士)</p>
-      <p style="margin-top: 8px; font-size:0.78rem;">
-        <a href="https://github.com/subratsahu3" target="_blank" rel="me noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" rel="me noopener">LinkedIn</a> ·
-        <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" rel="noopener">PyPI</a> ·
-        <a href="Subrat_Sahu_Resume.pdf" target="_blank">Resume PDF</a>
-      </p>
+      <span>© 2026 Subrat Sahu (@subratsahu3) · The Villain in Mask (仮面の策士)</span>
+      <a href="#home">Back to top ↑</a>
     </footer>
 
-  </div>
+  </main>
 
   <script>
-    // --- 1. AUDIO SYNTHESIZER SFX (Web Audio API) ---
-    let audioCtx = null;
-    let sfxEnabled = true;
+    // --- 0. CINEMATIC PRE-LOADER ---
+    setTimeout(() => {
+      const pre = document.getElementById('preloader');
+      if (pre) pre.remove();
+    }, 1350);
 
-    function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-    }
-
+    // --- 1. WEB AUDIO SYNTH SFX ---
+    let audioCtx = null, sfxEnabled = true;
     function toggleAudio() {
       sfxEnabled = !sfxEnabled;
-      document.getElementById('sfx-toggle').textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-      if (sfxEnabled) playSfx(640, 0.08);
+      document.getElementById('sfx-btn').textContent = sfxEnabled ? '🔊 SFX' : '🔇 MUTE';
+      if (sfxEnabled) playSfx(640, 0.06);
     }
-
-    function playSfx(freq = 440, duration = 0.05, type = "sine") {
+    function playSfx(freq = 440, dur = 0.04, type = 'sine') {
       if (!sfxEnabled) return;
       try {
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
 
-    // --- 2. ANIME RESONANCE THEME SWITCHER ---
-    const animeThemes = {
-      aizen: { label: "鏡花水月 · SOVEREIGN", p1: "#00f0ff", p2: "#a855f7" },
-      naruto: { label: "螺旋手裏剣 · SAGE MODE", p1: "#ff9f1c", p2: "#00f0ff" },
-      ichigo: { label: "天鎖斬月 · BANKAI", p1: "#ff2a5f", p2: "#c084fc" }
+    // --- 2. THEME SWITCHER (NOIR / AIZEN / NARUTO) ---
+    let currentAccentHex = '#ff4d2a';
+    const seals = {
+      noir: { seal: '仮面の策士 · 10 BILLION %', hex: '#ff4d2a' },
+      aizen: { seal: '鏡花水月 · SOVEREIGN', hex: '#a855f7' },
+      naruto: { seal: '螺旋手裏剣 · SAGE MODE', hex: '#ff8c00' }
     };
-    let currentAnimeTheme = "aizen";
-
     function setAnimeTheme(theme, btn) {
-      if (!animeThemes[theme]) return;
-      currentAnimeTheme = theme;
       document.body.setAttribute('data-theme', theme);
-      document.getElementById('anime-seal-label').textContent = animeThemes[theme].label;
-      document.querySelectorAll('.anime-theme-bar .theme-btn').forEach(b => b.classList.remove('active'));
-      if (btn) {
-        btn.classList.add('active');
-      } else {
-        const idx = theme === 'aizen' ? 0 : theme === 'naruto' ? 1 : 2;
-        document.querySelectorAll('.anime-theme-bar .theme-btn')[idx]?.classList.add('active');
+      const info = seals[theme] || seals.noir;
+      currentAccentHex = info.hex;
+      document.getElementById('jp-seal').textContent = info.seal;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else {
+        const idx = theme === 'noir' ? 0 : theme === 'aizen' ? 1 : 2;
+        document.querySelectorAll('.mode-btn')[idx]?.classList.add('active');
       }
-      particles.forEach((p, i) => {
-        p.color = i % 2 === 0 ? animeThemes[theme].p1 : animeThemes[theme].p2;
-      });
-      playSfx(theme === 'ichigo' ? 320 : theme === 'naruto' ? 680 : 520, 0.12, "triangle");
+      playSfx(theme === 'naruto' ? 680 : theme === 'aizen' ? 520 : 420, 0.1, 'triangle');
     }
 
-    // --- 3. SMOOTH CURSOR + HERO 3D TILT ---
-    const cursorDot = document.getElementById('cursor-dot');
-    const cursorOutline = document.getElementById('cursor-outline');
-    let mouseX = -100, mouseY = -100, outlineX = -100, outlineY = -100;
+    // --- 3. CURSOR + LIQUID GLASS SPOTLIGHT TRACKING ---
+    const cDot = document.getElementById('cursor-dot');
+    const cRing = document.getElementById('cursor-ring');
+    let mx = -200, my = -200, rx = -200, ry = -200;
 
     window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top = mouseY + 'px';
-    });
-
-    function animateCursor() {
-      outlineX += (mouseX - outlineX) * 0.16;
-      outlineY += (mouseY - outlineY) * 0.16;
-      cursorOutline.style.left = outlineX + 'px';
-      cursorOutline.style.top = outlineY + 'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    const heroCard = document.getElementById('hero-card');
-    heroCard.addEventListener('mousemove', (e) => {
-      const rect = heroCard.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      heroCard.style.transform = `rotateX(${-(y / rect.height) * 5}deg) rotateY(${(x / rect.width) * 5}deg)`;
-    });
-    heroCard.addEventListener('mouseleave', () => {
-      heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    });
-
-    // --- 4. ANIME SAKURA & ENERGY CONSTELLATION CANVAS ---
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let cw = canvas.width = window.innerWidth;
-    let ch = canvas.height = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-      cw = canvas.width = window.innerWidth;
-      ch = canvas.height = window.innerHeight;
-    });
-
-    const particles = [];
-    const pCount = window.innerWidth > 768 ? 55 : 24;
-    for (let i = 0; i < pCount; i++) {
-      particles.push({
-        x: Math.random() * cw,
-        y: Math.random() * ch,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: -0.25 - Math.random() * 0.45,
-        size: Math.random() * 2.2 + 1.1,
-        isSakura: i % 4 === 0,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.03,
-        color: i % 2 === 0 ? '#00f0ff' : '#a855f7'
+      mx = e.clientX; my = e.clientY;
+      cDot.style.left = mx + 'px'; cDot.style.top = my + 'px';
+      document.querySelectorAll('.liquid-card').forEach(card => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (mx - r.left) + 'px');
+        card.style.setProperty('--my', (my - r.top) + 'px');
       });
+    });
+    function animCursor() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      cRing.style.left = rx + 'px'; cRing.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
     }
+    animCursor();
 
-    function renderCanvas() {
-      ctx.clearRect(0, 0, cw, ch);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.angle += p.spin;
-        if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
-        if (p.x < -10) p.x = cw + 10;
-        if (p.x > cw + 10) p.x = -10;
+    // --- 4. HALFTONE / PARTICLE-ASSEMBLED MASKED ANIME PORTRAIT WITH SCROLL DISPERSION ---
+    const pCanvas = document.getElementById('portrait-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    const portraitDots = [];
+    let pW = 760, pH = 430;
+    let pointerLocalX = -999, pointerLocalY = -999;
 
-        if (p.isSakura) {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size * 2.1, p.size * 0.95, 0, 0, Math.PI * 2);
-          ctx.fillStyle = currentAnimeTheme === 'ichigo' ? 'rgba(255,42,95,0.55)' : 'rgba(244,114,182,0.5)';
-          ctx.fill();
-          ctx.restore();
-        } else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        }
+    function buildPortraitParticles() {
+      pCanvas.width = pW; pCanvas.height = pH;
+      const off = document.createElement('canvas');
+      off.width = pW; off.height = pH;
+      const octx = off.getContext('2d');
+      octx.clearRect(0, 0, pW, pH);
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          if (p.isSakura || q.isSakura) continue;
-          const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 115) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(148, 163, 184, ${0.14 * (1 - dist / 115)})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
+      // Draw crisp stylized masked anime architect bust on offscreen canvas, then sample dots!
+      const cx = pW / 2, cy = pH / 2 - 15;
+      // Halo glow ring
+      octx.strokeStyle = '#666';
+      octx.lineWidth = 3;
+      octx.beginPath(); octx.arc(cx, cy - 15, 138, 0, Math.PI * 2); octx.stroke();
+
+      // Shoulders & tactical cloak collar
+      octx.fillStyle = '#cfcfcf';
+      octx.beginPath();
+      octx.moveTo(cx - 145, cy + 165);
+      octx.lineTo(cx - 96, cy + 58);
+      octx.lineTo(cx - 38, cy + 44);
+      octx.lineTo(cx, cy + 78);
+      octx.lineTo(cx + 38, cy + 44);
+      octx.lineTo(cx + 96, cy + 58);
+      octx.lineTo(cx + 145, cy + 165);
+      octx.closePath();
+      octx.fill();
+
+      // Spiky Anime Silhouette Hair
+      octx.fillStyle = '#e5e5e5';
+      octx.beginPath();
+      octx.moveTo(cx - 64, cy - 10);
+      octx.lineTo(cx - 88, cy - 58);
+      octx.lineTo(cx - 48, cy - 68);
+      octx.lineTo(cx - 34, cy - 118);
+      octx.lineTo(cx - 4, cy - 84);
+      octx.lineTo(cx + 26, cy - 122);
+      octx.lineTo(cx + 52, cy - 68);
+      octx.lineTo(cx + 90, cy - 54);
+      octx.lineTo(cx + 64, cy - 10);
+      octx.closePath();
+      octx.fill();
+
+      // Face contour
+      octx.fillStyle = '#9ca3af';
+      octx.beginPath();
+      octx.moveTo(cx - 48, cy - 28);
+      octx.lineTo(cx + 48, cy - 28);
+      octx.lineTo(cx + 40, cy + 28);
+      octx.lineTo(cx, cy + 54);
+      octx.lineTo(cx - 40, cy + 28);
+      octx.closePath();
+      octx.fill();
+
+      // Half Cyber Mask / Visor highlight (accent dots!)
+      octx.fillStyle = '#ff4d2a';
+      octx.fillRect(cx - 34, cy - 16, 26, 9);
+      octx.fillRect(cx + 8, cy - 16, 26, 9);
+      octx.fillRect(cx - 32, cy + 14, 64, 18);
+
+      const img = octx.getImageData(0, 0, pW, pH).data;
+      portraitDots.length = 0;
+      const step = 5;
+      for (let y = 12; y < pH - 12; y += step) {
+        for (let x = 80; x < pW - 80; x += step) {
+          const i = (y * pW + x) * 4;
+          const a = img[i + 3];
+          if (a > 40) {
+            const isAccent = img[i] > 235 && img[i + 1] < 120;
+            portraitDots.push({
+              bx: x, by: y,
+              vx: (Math.random() - 0.5) * 180,
+              vy: -Math.random() * 240 - 40,
+              r: isAccent ? 2.1 : (img[i] > 200 ? 1.7 : 1.15),
+              isAccent,
+              phase: Math.random() * Math.PI * 2
+            });
           }
         }
       }
-      requestAnimationFrame(renderCanvas);
     }
-    renderCanvas();
+    buildPortraitParticles();
 
-    // --- 5. TYPEWRITER ---
-    const titles = [
-      "AI Systems Architect & Python / TypeScript Developer",
-      "PyPI Maintainer — SpecLab Spectrum Analyzer",
-      "Creator of AgentOps Engine, Sheroe AI & ISOMORPH",
-      "The Villain in Mask // Overclocking 0 to 1"
-    ];
-    let tIdx = 0, cIdx = 0, deleting = false;
-    const tElem = document.getElementById('typewriter-text');
-    function typeStep() {
-      const cur = titles[tIdx];
-      tElem.textContent = deleting ? cur.slice(0, cIdx--) : cur.slice(0, cIdx++);
-      let wait = deleting ? 26 : 52;
-      if (!deleting && cIdx > cur.length) { wait = 1900; deleting = true; }
-      else if (deleting && cIdx < 0) { deleting = false; tIdx = (tIdx + 1) % titles.length; cIdx = 0; wait = 300; }
-      setTimeout(typeStep, wait);
+    pCanvas.addEventListener('mousemove', (e) => {
+      const r = pCanvas.getBoundingClientRect();
+      pointerLocalX = ((e.clientX - r.left) / r.width) * pW;
+      pointerLocalY = ((e.clientY - r.top) / r.height) * pH;
+    });
+    pCanvas.addEventListener('mouseleave', () => { pointerLocalX = -999; pointerLocalY = -999; });
+
+    function drawPortraitParticles(ts) {
+      pCtx.clearRect(0, 0, pW, pH);
+      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / 420));
+      const t = ts * 0.0018;
+
+      for (let i = 0; i < portraitDots.length; i++) {
+        const d = portraitDots[i];
+        let x = d.bx + Math.sin(t + d.phase) * 1.4 + d.vx * scrollRatio * scrollRatio;
+        let y = d.by + Math.cos(t + d.phase) * 1.4 + d.vy * scrollRatio * scrollRatio;
+
+        // Magnetic cursor deflection
+        const dx = x - pointerLocalX, dy = y - pointerLocalY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 75 && dist > 0.1) {
+          const push = ((75 - dist) / 75) * 18;
+          x += (dx / dist) * push;
+          y += (dy / dist) * push;
+        }
+
+        const alpha = Math.max(0, 1 - scrollRatio * 1.15);
+        pCtx.globalAlpha = alpha;
+        pCtx.fillStyle = d.isAccent ? currentAccentHex : '#e5e7eb';
+        pCtx.beginPath();
+        pCtx.arc(x, y, d.r, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+      pCtx.globalAlpha = 1;
+      requestAnimationFrame(drawPortraitParticles);
     }
-    typeStep();
+    requestAnimationFrame(drawPortraitParticles);
 
-    // --- 6. INTEGRATED AI WORKSPACE (SENKU × SHEROE × AGENTOPS × VILLAIN IN MASK) ---
+    // --- 5. SERVICES EXPANDER ---
+    function toggleService(row) {
+      row.classList.toggle('open');
+      playSfx(540, 0.04);
+    }
+
+    // --- 6. INTEGRATED AI WORKSPACE ---
     let aiMode = 'senku';
-    const aiModeMeta = {
-      senku: { name: "SENKU AI // KNOWLEDGE CORE", sys: "You are Senku AI, Subrat Sahu's sharp, enthusiastic technical assistant. Answer concisely and accurately using facts: Subrat built SpecLab (PyPI v0.2.0, AsLS baseline, Savitzky-Golay, Streamlit), AgentOps Engine (DAG scheduler, rollback, HITL gates), Sheroe AI (7-agent short video pipeline), FriendlyAIBot, ISOMORPH (Causal Hypergraphs), Phantasm-Mesh, and studies CS Class 12 at Fakir Mohan University, Odisha." },
-      sheroe: { name: "SHEROE AI // VIRAL CONTENT ENGINE", sys: "You are Sheroe AI. Given any topic, produce a crisp 3-second viral hook, retention beat breakdown, and looping closing line for a 30-second YouTube Short." },
-      agentops: { name: "AGENTOPS // DAG ORCHESTRATOR", sys: "You are AgentOps Engine. Decompose the user's software or research goal into a 3-layer DAG plan with Flash vs Frontier model routing and a Human-in-the-Loop (HITL) safety gate." },
-      villain: { name: "THE VILLAIN IN MASK // STRATEGIST", sys: "You are Subrat's Log Horizon strategist persona ('The Villain in Mask'). Give analytical, systems-first architectural advice concisely." }
+    const aiModes = {
+      senku: { name: "SENKU AI // KNOWLEDGE CORE", sys: "You are Senku AI, Subrat Sahu's sharp, factual engineering assistant." },
+      sheroe: { name: "SHEROE AI // VIRAL HOOK ENGINE", sys: "You are Sheroe AI. Write punchy 3-second hooks and retention beats for short-form engineering videos." },
+      agentops: { name: "AGENTOPS // DAG ORCHESTRATOR", sys: "You are AgentOps Engine. Outline a 3-layer topological DAG workflow with Flash/Pro routing and HITL gates." },
+      villain: { name: "THE VILLAIN IN MASK // STRATEGIST", sys: "You are Subrat's Log Horizon strategist persona. Provide concise, systems-first architectural insight." }
     };
 
     function setAiMode(mode, btn) {
       aiMode = mode;
       document.querySelectorAll('.ai-tab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      playSfx(580, 0.05);
-      appendAiMessage('bot', `Switched neural core to <strong>${aiModeMeta[mode].name}</strong>. Ready for input.`);
+      playSfx(580, 0.04);
+      addAiMsg('bot', `Switched mode to <strong>${aiModes[mode].name}</strong>. Ready.`);
     }
-
-    function toggleByokDrawer() {
-      const d = document.getElementById('byok-drawer');
-      d.classList.toggle('open');
-      const saved = localStorage.getItem('subrat_gemini_key') || '';
-      if (saved) document.getElementById('gemini-key-input').value = saved;
+    function toggleByok() {
+      const box = document.getElementById('byok-box');
+      box.classList.toggle('open');
+      const k = localStorage.getItem('subrat_gemini_key') || '';
+      if (k) document.getElementById('gemini-key-in').value = k;
     }
-
-    function saveGeminiKey() {
-      const key = document.getElementById('gemini-key-input').value.trim();
-      if (key) {
-        localStorage.setItem('subrat_gemini_key', key);
-        showToast('Gemini API key saved locally in browser storage.');
-        document.getElementById('byok-drawer').classList.remove('open');
-      }
+    function saveKey() {
+      const k = document.getElementById('gemini-key-in').value.trim();
+      if (k) { localStorage.setItem('subrat_gemini_key', k); showToast('Gemini API key stored in local browser.'); document.getElementById('byok-box').classList.remove('open'); }
     }
-
-    function clearGeminiKey() {
-      localStorage.removeItem('subrat_gemini_key');
-      document.getElementById('gemini-key-input').value = '';
-      showToast('Cleared browser Gemini API key.');
+    function clearKey() {
+      localStorage.removeItem('subrat_gemini_key'); document.getElementById('gemini-key-in').value = ''; showToast('Cleared Gemini key.');
     }
-
-    function appendAiMessage(role, htmlBody) {
-      const feed = document.getElementById('ai-chat-feed');
-      const div = document.createElement('div');
-      div.className = `ai-msg ${role}`;
-      const sender = role === 'user' ? 'VISITOR' : aiModeMeta[aiMode].name;
-      div.innerHTML = `<span class="ai-sender">${sender}</span>${htmlBody}`;
-      feed.appendChild(div);
+    function addAiMsg(role, htmlBody) {
+      const feed = document.getElementById('ai-feed');
+      const d = document.createElement('div');
+      d.className = `ai-msg ${role}`;
+      d.innerHTML = `<span class="ai-sender">${role === 'user' ? 'VISITOR' : aiModes[aiMode].name}</span>${htmlBody}`;
+      feed.appendChild(d);
       feed.scrollTop = feed.scrollHeight;
     }
-
-    function sendQuickAi(q) {
-      document.getElementById('ai-input').value = q;
-      handleAiSend();
-    }
-
-    document.getElementById('ai-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleAiSend();
-    });
+    function sendQuickAi(q) { document.getElementById('ai-input').value = q; handleAiSend(); }
+    document.getElementById('ai-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAiSend(); });
 
     async function handleAiSend() {
-      const inputEl = document.getElementById('ai-input');
-      const prompt = inputEl.value.trim();
+      const el = document.getElementById('ai-input');
+      const prompt = el.value.trim();
       if (!prompt) return;
-      inputEl.value = '';
+      el.value = '';
       playSfx(620, 0.04);
-      appendAiMessage('user', escapeHtml(prompt));
+      addAiMsg('user', escapeHtml(prompt));
 
-      const userKey = localStorage.getItem('subrat_gemini_key');
-      if (userKey) {
+      const k = localStorage.getItem('subrat_gemini_key');
+      if (k) {
         try {
-          const resp = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(userKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                system_instruction: { parts: [{ text: aiModeMeta[aiMode].sys }] },
-                contents: [{ role: 'user', parts: [{ text: prompt }] }]
-              })
-            }
-          );
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(k)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ system_instruction: { parts: [{ text: aiModes[aiMode].sys }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }] })
+          });
           if (resp.ok) {
-            const data = await resp.json();
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (reply) {
-              appendAiMessage('bot', escapeHtml(reply).replace(/\n/g, '<br>'));
-              return;
-            }
+            const j = await resp.json();
+            const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (txt) { addAiMsg('bot', escapeHtml(txt).replace(/\n/g, '<br>')); return; }
           }
-        } catch (err) {
-          // Graceful fallback to built-in local neural engine
-        }
+        } catch (err) {}
       }
-
-      const localReply = generateLocalAiResponse(prompt, aiMode);
-      setTimeout(() => appendAiMessage('bot', localReply), 180);
+      setTimeout(() => addAiMsg('bot', localAiReply(prompt, aiMode)), 160);
     }
 
-    function generateLocalAiResponse(q, mode) {
+    function localAiReply(q, mode) {
       const t = q.toLowerCase();
       if (mode === 'sheroe') {
-        return `<strong>3-Second Pattern Interrupt:</strong> "Everyone thinks ${escapeHtml(q)} takes huge teams — wait until you see what one automated pipeline does in 4 seconds."<br><br><strong>Beat 1 (Context):</strong> Flash visual terminal + live metric.<br><strong>Beat 2 (Payoff):</strong> Show the working Python / FastAPI output.<br><strong>Loop Ending:</strong> "...which brings us straight back to why—"`;
+        return `<strong>3-Second Pattern Interrupt:</strong> "Everyone assumes <em>${escapeHtml(q)}</em> requires a full engineering squad — watch what happens in one Python script."<br>• <strong>Retention Beat:</strong> Live terminal execution + metric overlay.<br>• <strong>Loop Closing:</strong> "...which brings us back to why—"`;
       }
       if (mode === 'agentops') {
-        return `<strong>DAG Execution Plan for:</strong> <code>${escapeHtml(q)}</code><br>• <strong>Layer 1 (Flash Router):</strong> Ingest &amp; normalize context (complexity &lt; 0.40).<br>• <strong>Layer 2 (Frontier Synthesis):</strong> Generate architecture + rollback checkpoints.<br>• <strong>Layer 3 (HITL Safety Gate):</strong> Pause &amp; require explicit approval before any external write/deploy.`;
+        return `<strong>DAG Execution Graph:</strong> <code>${escapeHtml(q)}</code><br>• <strong>Layer 1 (Flash Router):</strong> Context ingestion.<br>• <strong>Layer 2 (Frontier Core):</strong> Parallel synthesis + rollback checkpoint.<br>• <strong>Layer 3 (HITL Gate):</strong> Mandatory human verification.`;
       }
-      if (t.includes('speclab') || t.includes('pypi') || t.includes('raman') || t.includes('spectrum')) {
-        return `<strong>SpecLab (<code>speclab-spectrum-analyzer v0.2.0</code>)</strong> is published on PyPI under MIT. It implements AsLS baseline subtraction, Savitzky-Golay smoothing, min-max normalization, and local-max peak detection with Streamlit &amp; PySide6 UI + pytest coverage.`;
+      if (t.includes('speclab') || t.includes('pypi') || t.includes('spectrum')) {
+        return `<strong>SpecLab (<code>speclab-spectrum-analyzer v0.2.0</code>)</strong> on PyPI delivers AsLS baseline correction, Savitzky-Golay filtering, peak detection, and Streamlit/PySide6 UIs.`;
       }
       if (t.includes('agentops') || t.includes('dag') || t.includes('hitl')) {
-        return `<strong>AgentOps Engine</strong> orchestrates distributed AI agents with a DAG topological scheduler, reverse-topological rollback manager, dynamic complexity LLM cost-routing, and strict Human-in-the-Loop (HITL) approval gates.`;
+        return `<strong>AgentOps Engine</strong> runs deterministic DAG agent workflows with reverse-topological rollbacks, complexity cost-routing, and strict HITL safety gates.`;
       }
-      if (t.includes('hire') || t.includes('resume') || t.includes('cv') || t.includes('subrat') || t.includes('contact')) {
-        return `Subrat Sahu is an AI Systems Architect &amp; Open-Source Developer (Python, TypeScript, C++, FastAPI, SciPy) based in Odisha, India.<br>• Resume: <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:var(--accent-1)">Subrat_Sahu_Resume.pdf</a><br>• Email: <code>subratsahu195@gmail.com</code> · <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:var(--accent-1)">LinkedIn</a>`;
-      }
-      if (t.includes('isomorph') || t.includes('sheroe') || t.includes('bot')) {
-        return `<strong>ISOMORPH</strong> builds Causal Dynamic Hypergraphs with Weisfeiler–Lehman kernels; <strong>Sheroe AI</strong> automates 7-agent short video production; <strong>FriendlyAIBot (Senku AI)</strong> routes Telegram conversations across Gemini, Groq &amp; OpenAI.`;
+      if (t.includes('hire') || t.includes('resume') || t.includes('subrat') || t.includes('contact')) {
+        return `Subrat Sahu builds Python, TypeScript, C++, FastAPI &amp; AI systems from Odisha, India.<br>• Resume: <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:var(--accent);">Subrat_Sahu_Resume.pdf</a> · Email: <code>subratsahu195@gmail.com</code>`;
       }
       if (mode === 'villain') {
-        return `<em>*Adjusts mask*</em> Query analyzed: <code>${escapeHtml(q)}</code>. Every complex problem yields once you map its contracts, isolate bottlenecks in modular Python/TypeScript, and automate verification cleanly.`;
+        return `<em>*Adjusts mask*</em> Contracts mapped for <code>${escapeHtml(q)}</code>: isolate interfaces cleanly, verify invariants deterministically, and automate every repeatable step.`;
       }
-      return `10 billion percent! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, <strong>Sheroe AI</strong>, or switch tabs above to test <strong>Sheroe Script</strong> and <strong>AgentOps DAG</strong> — or add your own Gemini API key via <code>🔑 Live Gemini Key</code> for full cloud LLM chat!`;
+      return `10 billion percent! Ask about <strong>SpecLab</strong>, <strong>AgentOps</strong>, <strong>ISOMORPH</strong>, <strong>Sheroe AI</strong>, or test PowerShell cmdlets like <code>Invoke-Bankai</code> on the right.`;
     }
 
-    // --- 7. LIQUID GLASS POWERSHELL 7 TERMINAL ---
-    const psInput = document.getElementById('ps-input');
-    const psOutput = document.getElementById('ps-output');
-    const psHistory = [];
-    let psHistIdx = -1;
+    // --- 7. LIQUID GLASS POWERSHELL 7 ---
+    const psIn = document.getElementById('ps-input');
+    const psLog = document.getElementById('ps-log');
+    const psHist = [];
+    let psIdx = -1;
+    const psCmds = ['Get-Help', 'Get-Profile', 'Get-ChildItem', 'Get-Skills', 'Get-Projects', 'Invoke-Bankai', 'Invoke-Jutsu', 'Invoke-AI', 'Start-Resume', 'Clear-Host'];
 
-    const psCommandsList = [
-      'Get-Help', 'Get-Profile', 'Get-ChildItem', 'Get-Skills', 'Get-Projects',
-      'Invoke-Bankai', 'Invoke-Jutsu', 'Invoke-AI', 'Start-Resume', 'Get-Divergence', 'Clear-Host'
-    ];
-
-    psInput.addEventListener('keydown', (e) => {
+    psIn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        const raw = psInput.value.trim();
-        psInput.value = '';
-        if (raw) {
-          psHistory.unshift(raw);
-          psHistIdx = -1;
-          runPsCommand(raw);
-        }
-      } else if (e.key === 'ArrowUp') {
-        if (psHistIdx + 1 < psHistory.length) {
-          psHistIdx++;
-          psInput.value = psHistory[psHistIdx];
-        }
-        e.preventDefault();
+        const raw = psIn.value.trim();
+        psIn.value = '';
+        if (raw) { psHist.unshift(raw); psIdx = -1; runPs(raw); }
+      } else if (e.key === 'ArrowUp' && psIdx + 1 < psHist.length) {
+        psIn.value = psHist[++psIdx]; e.preventDefault();
       } else if (e.key === 'ArrowDown') {
-        if (psHistIdx > 0) {
-          psHistIdx--;
-          psInput.value = psHistory[psHistIdx];
-        } else {
-          psHistIdx = -1;
-          psInput.value = '';
-        }
+        psIn.value = psIdx > 0 ? psHist[--psIdx] : (psIdx = -1, ''); e.preventDefault();
       } else if (e.key === 'Tab') {
         e.preventDefault();
-        const val = psInput.value.trim().toLowerCase();
-        const match = psCommandsList.find(c => c.toLowerCase().startsWith(val));
-        if (match) psInput.value = match;
+        const m = psCmds.find(c => c.toLowerCase().startsWith(psIn.value.trim().toLowerCase()));
+        if (m) psIn.value = m;
       }
     });
 
-    function runPsCommand(raw) {
-      playSfx(540, 0.04);
+    function runPs(raw) {
+      playSfx(520, 0.04);
       const parts = raw.trim().split(/\s+/);
       const cmd = (parts[0] || '').toLowerCase();
       const arg = parts.slice(1).join(' ');
       let out = '';
 
       switch (cmd) {
-        case 'get-help':
-        case 'help':
-          out = `<span style="color:#fde047;">CMDLETS:</span> Get-Profile, Get-ChildItem (dir/ls), Get-Skills, Get-Projects, Invoke-Bankai, Invoke-Jutsu, Invoke-AI &lt;prompt&gt;, Start-Resume, Get-Divergence, Clear-Host (cls)`;
+        case 'get-help': case 'help':
+          out = `<span style="color:#fde047;">CMDLETS:</span> Get-Profile, Get-ChildItem (dir/ls), Get-Skills, Get-Projects, Invoke-Bankai, Invoke-Jutsu, Invoke-AI &lt;prompt&gt;, Start-Resume, Clear-Host (cls)`;
           break;
-        case 'get-profile':
-        case 'whoami':
-          out = `Name     : Subrat Sahu (@subratsahu3)<br>Alias    : The Villain in Mask (仮面の策士)<br>Role     : AI Systems Architect &amp; PyPI Maintainer<br>Location : Baliapal, Odisha, India<br>Links    : <a href="https://github.com/subratsahu3" target="_blank" style="color:#60a5fa;">GitHub</a> | <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:#60a5fa;">LinkedIn</a> | <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" style="color:#60a5fa;">PyPI</a>`;
+        case 'get-profile': case 'whoami':
+          out = `Name: Subrat Sahu (@subratsahu3) | Title: AI Systems Architect<br>Links: <a href="https://github.com/subratsahu3" target="_blank" style="color:#60a5fa;">GitHub</a> · <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" style="color:#60a5fa;">LinkedIn</a> · <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:#60a5fa;">Resume PDF</a>`;
           break;
-        case 'get-childitem':
-        case 'dir':
-        case 'ls':
-          out = `Mode          Name<br>----          ----<br>d-----        SpecLab-Spectrum-Analyzer/  [PyPI v0.2.0]<br>d-----        agentops-platform/          [Multi-Agent DAG]<br>d-----        sheroe-ai/                  [Autonomous Media]<br>d-----        FriendlyAIBot/              [Senku AI Bot]<br>d-----        isomorph/                   [Hypergraphs]<br>d-----        phantasm-mesh/              [Cyber Deception]<br>-a----        Subrat_Sahu_Resume.pdf`;
+        case 'get-childitem': case 'dir': case 'ls':
+          out = `d-----  SpecLab-Spectrum-Analyzer/  [PyPI v0.2.0]<br>d-----  agentops-platform/          [Multi-Agent DAG]<br>d-----  sheroe-ai/                  [Autonomous Media]<br>d-----  FriendlyAIBot/              [Senku AI Bot]<br>d-----  isomorph/                   [Hypergraphs]<br>-a----  Subrat_Sahu_Resume.pdf`;
           break;
         case 'get-skills':
-          out = `Languages  : Python (3.10-3.14), TypeScript, JavaScript, C++, PowerShell<br>AI Stack   : Gemini API, Groq, OpenAI, DAG Routing, HITL, NanoHNSW<br>Scientific : NumPy, SciPy, Pandas, Streamlit, PySide6, AsLS, Savitzky-Golay<br>DevOps     : FastAPI, Docker, Linux, GitHub Actions, PyPI`;
+          out = `Languages: Python, TypeScript, JavaScript, C++, PowerShell<br>AI Stack : Gemini API, Groq, OpenAI, DAG Routing, HITL<br>Science  : SciPy, NumPy, Pandas, Streamlit, AsLS`;
           break;
         case 'get-projects':
-          out = `1. SpecLab (PyPI) &nbsp; 2. AgentOps Engine &nbsp; 3. Sheroe AI<br>4. FriendlyAIBot &nbsp;&nbsp; 5. ISOMORPH &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 6. Phantasm-Mesh &amp; 10 Systems Lab`;
+          out = `SpecLab (PyPI) · AgentOps Engine · Sheroe AI · FriendlyAIBot · ISOMORPH · 10 Systems Lab`;
           break;
         case 'invoke-bankai':
-          setAnimeTheme(currentAnimeTheme === 'ichigo' ? 'aizen' : 'ichigo');
-          out = `<span style="color:#ff2a5f; font-weight:700;">【 卍解 】 BANKAI RELEASED!</span> Resonance switched to <strong>${currentAnimeTheme.toUpperCase()}</strong> Liquid Glass Mode.`;
+          setAnimeTheme('aizen');
+          out = `<span style="color:#c084fc; font-weight:700;">【 卍解 】 BANKAI ACTIVE!</span> Switched palette to Aizen Violet × Cyan.`;
           break;
         case 'invoke-jutsu':
           setAnimeTheme('naruto');
-          out = `<span style="color:#ff9f1c; font-weight:700;">【 風遁・螺旋手裏剣 】</span> Sage Mode active! Resonance shifted to <strong>NARUTO</strong> Gold × Cyan.`;
+          out = `<span style="color:#ff8c00; font-weight:700;">【 螺旋丸 】 SAGE JUTSU ACTIVE!</span> Switched palette to Amber × Sky.`;
           break;
         case 'invoke-ai':
-          if (!arg) {
-            out = `Usage: Invoke-AI "your question here"`;
-          } else {
-            sendQuickAi(arg);
-            out = `Dispatched query to Integrated Neural AI Core -> check AI panel on left.`;
-          }
+          if (!arg) out = 'Usage: Invoke-AI "your prompt"';
+          else { sendQuickAi(arg); out = 'Sent prompt to Neural AI Core on left.'; }
           break;
         case 'start-resume':
           window.open('Subrat_Sahu_Resume.pdf', '_blank');
-          out = `Opening <a href="Subrat_Sahu_Resume.pdf" target="_blank" style="color:#34d399;">Subrat_Sahu_Resume.pdf</a>...`;
+          out = 'Opened Subrat_Sahu_Resume.pdf.';
           break;
-        case 'get-divergence':
-          out = `Worldline: <span style="color:#ff9f1c; font-weight:700;">1.048596%</span> [Steins;Gate Confirmed]`;
-          break;
-        case 'date':
-        case 'get-date':
-          out = escapeHtml(new Date().toString());
-          break;
-        case 'pwd':
-          out = `D:\\Subrat\\subratsahu3`;
-          break;
-        case 'clear-host':
-        case 'cls':
-        case 'clear':
-          psOutput.innerHTML = '';
-          return;
+        case 'clear-host': case 'cls': case 'clear':
+          psLog.innerHTML = ''; return;
         default:
-          out = `<span style="color:#f87171;">${escapeHtml(cmd)} : The term '${escapeHtml(cmd)}' is not recognized. Type Get-Help for cmdlets.</span>`;
+          out = `<span style="color:#f87171;">${escapeHtml(cmd)}: unrecognized cmdlet. Type Get-Help.</span>`;
       }
 
-      const block = document.createElement('div');
-      block.style.marginBottom = '8px';
-      block.innerHTML = `<div><span style="color:#60a5fa;">PS D:\\Subrat&gt;</span> <span style="color:#fef08a;">${escapeHtml(raw)}</span></div><div>${out}</div>`;
-      psOutput.appendChild(block);
-      psOutput.scrollTop = psOutput.scrollHeight;
+      const d = document.createElement('div');
+      d.style.marginBottom = '8px';
+      d.innerHTML = `<div><span style="color:#60a5fa;">PS D:\\Subrat&gt;</span> <span style="color:#fef08a;">${escapeHtml(raw)}</span></div><div>${out}</div>`;
+      psLog.appendChild(d);
+      psLog.scrollTop = psLog.scrollHeight;
     }
 
-    // --- 8. REAL-TIME GITHUB REPO SYNC ---
-    const langColors = {
-      Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6',
-      HTML: '#e34c26', CSS: '#563d7c', Shell: '#89e051', 'C++': '#f34b7d'
-    };
-    let allRepos = [];
-    let currentFilter = 'all';
+    // --- 8. GITHUB API LIVE REPO LOADER ---
+    const langColors = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', HTML: '#e34c26', CSS: '#563d7c', 'C++': '#f34b7d' };
+    let allRepos = [], currentFilter = 'all';
 
     async function loadRepos() {
       try {
@@ -1762,118 +1952,192 @@
         if (!res.ok) throw new Error();
         const data = await res.json();
         allRepos = data.filter(r => r.name !== 'subratsahu3');
-        renderRepoCards(allRepos);
+        renderRepos(allRepos);
       } catch (e) {
-        renderFallbackRepos();
+        allRepos = [
+          { name: 'SpecLab-Spectrum-Analyzer', html_url: 'https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer', description: 'IR & Raman spectroscopy analyzer on PyPI.', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() },
+          { name: 'agentops-platform', html_url: 'https://github.com/subratsahu3/agentops-platform', description: 'Distributed multi-agent DAG orchestration with HITL safety.', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() },
+          { name: 'isomorph', html_url: 'https://github.com/subratsahu3/isomorph', description: 'Causal hypergraph isomorphism discovery engine.', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() },
+          { name: 'FriendlyAIBot', html_url: 'https://github.com/subratsahu3/FriendlyAIBot', description: 'Multi-provider AI assistant bot (Gemini, Groq, OpenAI).', language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString() }
+        ];
+        renderRepos(allRepos);
       }
     }
-
-    function renderRepoCards(repos) {
-      const container = document.getElementById('repos-grid');
-      if (!repos || repos.length === 0) {
-        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2.5rem; font-family:var(--mono); color:var(--text-muted)">No matching repositories found.</div>`;
-        return;
-      }
-      container.innerHTML = repos.map(r => {
-        const lang = r.language || 'Codebase';
-        const color = langColors[lang] || '#00f0ff';
-        const desc = r.description || 'Autonomous software artifact constructed for the digital grid.';
-        const updated = new Date(r.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    function renderRepos(list) {
+      const g = document.getElementById('repos-grid');
+      if (!list.length) { g.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">No repositories match filter.</div>`; return; }
+      g.innerHTML = list.map(r => {
+        const lang = r.language || 'System';
         return `
-          <div class="repo-card" onmouseenter="playSfx(680, 0.02)">
+          <div class="repo-item liquid-card">
             <div>
-              <div class="repo-head">
-                <a href="${r.html_url}" target="_blank" class="repo-title">${escapeHtml(r.name)}</a>
-                <span style="color:var(--accent-1); font-family:var(--mono);">↗</span>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <a href="${r.html_url}" target="_blank" class="rtitle">${escapeHtml(r.name)}</a>
+                <span style="color:var(--accent);">↗</span>
               </div>
-              <p class="repo-desc">${escapeHtml(desc)}</p>
+              <p style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">${escapeHtml(r.description || 'Autonomous software system artifact.')}</p>
             </div>
-            <div class="repo-bottom">
-              <div class="repo-lang-box">
-                <span class="color-dot" style="background:${color}"></span>
-                <span>${escapeHtml(lang)}</span>
-              </div>
-              <div class="repo-meta">
-                <span>★ ${r.stargazers_count}</span>
-                <span>⑂ ${r.forks_count}</span>
-                <span>${updated}</span>
-              </div>
+            <div style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.74rem; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">
+              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${langColors[lang] || '#ff4d2a'};margin-right:6px;"></span>${escapeHtml(lang)}</span>
+              <span style="color:var(--muted);">★ ${r.stargazers_count} · ⑂ ${r.forks_count}</span>
             </div>
           </div>`;
       }).join('');
     }
-
-    function renderFallbackRepos() {
-      renderRepoCards([
-        {
-          name: 'SpecLab-Spectrum-Analyzer',
-          html_url: 'https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer',
-          description: 'Scientific Python toolkit & Streamlit app for IR & Raman spectroscopy, AsLS baselines, and peak detection.',
-          language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString()
-        },
-        {
-          name: 'agentops-platform',
-          html_url: 'https://github.com/subratsahu3/agentops-platform',
-          description: 'Distributed AI agent orchestration with DAG scheduling, dynamic model routing, and HITL safety gates.',
-          language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString()
-        },
-        {
-          name: 'isomorph',
-          html_url: 'https://github.com/subratsahu3/isomorph',
-          description: 'Cross-disciplinary structural isomorphism discovery engine via Causal Dynamic Hypergraphs.',
-          language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString()
-        },
-        {
-          name: 'FriendlyAIBot',
-          html_url: 'https://github.com/subratsahu3/FriendlyAIBot',
-          description: 'Multi-provider conversational AI assistant supporting Google Gemini, Groq, and OpenAI.',
-          language: 'Python', stargazers_count: 1, forks_count: 0, updated_at: new Date().toISOString()
-        }
-      ]);
-    }
-
     function filterRepos() {
       const q = document.getElementById('repo-search').value.toLowerCase();
       const filtered = allRepos.filter(r => {
-        const matchesQuery = r.name.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q) || (r.language || '').toLowerCase().includes(q);
-        const matchesFilter = currentFilter === 'all'
-          ? true
-          : currentFilter === 'AI'
-            ? (r.name.toLowerCase().includes('ai') || r.name.toLowerCase().includes('agent') || r.name.toLowerCase().includes('bot') || (r.description || '').toLowerCase().includes('ai'))
-            : currentFilter === 'Web'
-              ? ['html', 'css', 'javascript', 'typescript'].includes((r.language || '').toLowerCase())
-              : (r.language || '').toLowerCase() === currentFilter.toLowerCase();
-        return matchesQuery && matchesFilter;
+        const mQ = r.name.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q) || (r.language || '').toLowerCase().includes(q);
+        const mF = currentFilter === 'all' ? true
+          : currentFilter === 'AI' ? (r.name + ' ' + (r.description || '')).toLowerCase().includes('ai') || r.name.toLowerCase().includes('agent')
+          : currentFilter === 'Web' ? ['html', 'css', 'javascript', 'typescript'].includes((r.language || '').toLowerCase())
+          : (r.language || '').toLowerCase() === currentFilter.toLowerCase();
+        return mQ && mF;
       });
-      renderRepoCards(filtered);
+      renderRepos(filtered);
     }
-
     function setFilter(cat, btn) {
       currentFilter = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      playSfx(500, 0.04);
+      document.querySelectorAll('.repo-controls .q-chip').forEach(b => { b.style.borderColor = ''; b.style.color = ''; });
+      btn.style.borderColor = 'var(--accent)'; btn.style.color = '#fff';
       filterRepos();
     }
+    loadRepos();
 
-    function showToast(msg) {
-      const toast = document.getElementById('cyber-toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2800);
+    // --- 9. PLAY SECTION: INTERACTIVE ASCII MATRIX BRICK BREAKER ("AI THAT SHIPS") ---
+    const aCanvas = document.getElementById('arcade-canvas');
+    const aCtx = aCanvas.getContext('2d');
+    const BITMAP_FONT = {
+      A: ['01110','10001','10001','11111','10001','10001'],
+      H: ['10001','10001','11111','10001','10001','10001'],
+      I: ['11111','00100','00100','00100','00100','11111'],
+      P: ['11110','10001','11110','10000','10000','10000'],
+      S: ['01111','10000','01110','00001','00001','11110'],
+      T: ['11111','00100','00100','00100','00100','00100'],
+      ' ': ['00','00','00','00','00','00']
+    };
+    let bricks = [], sparks = [], paddleX = 460, ball = { x: 520, y: 230, vx: 4.1, vy: -3.8 }, score = 0;
+    const paddleW = 128, paddleH = 11;
+
+    function resetArcade() {
+      bricks = []; sparks = []; score = 0;
+      ball = { x: 520, y: 235, vx: 4.1, vy: -3.8 };
+      const phrase = 'AI THAT SHIPS';
+      let cursorX = 88;
+      const bs = 14, gap = 3, startY = 34;
+      for (const ch of phrase) {
+        const glyph = BITMAP_FONT[ch] || BITMAP_FONT[' '];
+        for (let r = 0; r < glyph.length; r++) {
+          for (let c = 0; c < glyph[r].length; c++) {
+            if (glyph[r][c] === '1') {
+              bricks.push({ x: cursorX + c * (bs + gap), y: startY + r * (bs + gap), w: bs, h: bs, alive: true, row: r });
+            }
+          }
+        }
+        cursorX += (glyph[0].length + 1.3) * (bs + gap);
+      }
+      updateArcadeHud();
     }
+    function updateArcadeHud() {
+      document.getElementById('arcade-score').textContent = score;
+      document.getElementById('arcade-left').textContent = bricks.filter(b => b.alive).length;
+    }
+    resetArcade();
 
+    aCanvas.addEventListener('mousemove', (e) => {
+      const r = aCanvas.getBoundingClientRect();
+      const scaleX = aCanvas.width / r.width;
+      paddleX = Math.max(0, Math.min(aCanvas.width - paddleW, (e.clientX - r.left) * scaleX - paddleW / 2));
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') paddleX = Math.max(0, paddleX - 36);
+      if (e.key === 'ArrowRight') paddleX = Math.min(aCanvas.width - paddleW, paddleX + 36);
+    });
+
+    function tickArcade() {
+      aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
+
+      // Update ball
+      ball.x += ball.vx; ball.y += ball.vy;
+      if (ball.x < 7 || ball.x > aCanvas.width - 7) ball.vx *= -1;
+      if (ball.y < 7) ball.vy *= -1;
+
+      // Paddle bounce
+      const py = aCanvas.height - 26;
+      if (ball.vy > 0 && ball.y >= py - 7 && ball.y <= py + paddleH && ball.x >= paddleX - 4 && ball.x <= paddleX + paddleW + 4) {
+        const hitPos = (ball.x - (paddleX + paddleW / 2)) / (paddleW / 2);
+        ball.vx = hitPos * 5.6;
+        ball.vy = -Math.abs(ball.vy);
+        playSfx(480, 0.03);
+      }
+      if (ball.y > aCanvas.height + 20) {
+        ball.x = paddleX + paddleW / 2; ball.y = py - 14; ball.vy = -4;
+      }
+
+      // Brick collisions + shatter sparks
+      let remaining = 0;
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        remaining++;
+        if (ball.x > b.x - 5 && ball.x < b.x + b.w + 5 && ball.y > b.y - 5 && ball.y < b.y + b.h + 5) {
+          b.alive = false;
+          ball.vy *= -1;
+          score += 10;
+          playSfx(680 + b.row * 40, 0.03);
+          for (let k = 0; k < 5; k++) {
+            sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 22 });
+          }
+          updateArcadeHud();
+        } else {
+          aCtx.fillStyle = b.row < 2 ? '#ffffff' : b.row < 4 ? '#cbd5e1' : currentAccentHex;
+          aCtx.fillRect(b.x, b.y, b.w, b.h);
+        }
+      }
+      if (remaining === 0 && bricks.length > 0) resetArcade();
+
+      // Draw shatter sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.life--;
+        aCtx.fillStyle = currentAccentHex;
+        aCtx.globalAlpha = Math.max(0, s.life / 22);
+        aCtx.fillRect(s.x, s.y, 3, 3);
+        if (s.life <= 0) sparks.splice(i, 1);
+      }
+      aCtx.globalAlpha = 1;
+
+      // Draw Paddle & Ball
+      aCtx.fillStyle = currentAccentHex;
+      aCtx.beginPath();
+      aCtx.roundRect(paddleX, py, paddleW, paddleH, 6);
+      aCtx.fill();
+
+      aCtx.fillStyle = '#ffffff';
+      aCtx.shadowColor = currentAccentHex;
+      aCtx.shadowBlur = 14;
+      aCtx.beginPath();
+      aCtx.arc(ball.x, ball.y, 6.5, 0, Math.PI * 2);
+      aCtx.fill();
+      aCtx.shadowBlur = 0;
+
+      requestAnimationFrame(tickArcade);
+    }
+    requestAnimationFrame(tickArcade);
+
+    // --- 10. UTILS ---
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
     function copyEmail() {
       navigator.clipboard.writeText('subratsahu195@gmail.com');
-      playSfx(880, 0.08);
-      showToast('[SIGNAL RECEIVED] Email copied: subratsahu195@gmail.com');
+      playSfx(840, 0.06);
+      showToast('Copied subratsahu195@gmail.com');
     }
-
     function escapeHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
-    loadRepos();
   </script>
 </body>
 </html>
