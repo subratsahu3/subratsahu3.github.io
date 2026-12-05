@@ -9,16 +9,24 @@
   <meta name="author" content="Subrat Sahu" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://subratsahu3.github.io/" />
+  <link rel="icon" type="image/png" href="profile.png" />
+  <link rel="apple-touch-icon" href="profile.png" />
   <meta name="google-site-verification" content="mFoO114vO7GsFqmc2RVn1Y21M6rjHbf9S5KUzObAJxE" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Subrat Sahu (subratsahu3) — AI Systems Architect" />
-  <meta property="og:description" content="Creator of SpecLab (PyPI), AgentOps Engine, Sheroe AI, ISOMORPH, and Phantasm-Mesh. Interactive Portfolio, AI Core, PowerShell &amp; Arcade." />
+  <!-- Open Graph & Social Cards -->
+  <meta property="og:site_name" content="Subrat Sahu" />
+  <meta property="og:title" content="Subrat Sahu (subratsahu3) — AI Systems Architect &amp; Open-Source Developer" />
+  <meta property="og:description" content="Official portfolio of Subrat Sahu (subratsahu3): Creator of SpecLab (PyPI), AgentOps Engine, Sheroe AI, ISOMORPH, and Phantasm-Mesh." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://subratsahu3.github.io/" />
   <meta property="og:image" content="https://subratsahu3.github.io/profile.png" />
+  <meta property="og:image:alt" content="Subrat Sahu (subratsahu3) — AI Systems Architect" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Subrat Sahu (subratsahu3) — AI Systems Architect &amp; Python Developer" />
+  <meta name="twitter:description" content="Official portfolio of Subrat Sahu (subratsahu3): SpecLab (PyPI), AgentOps Engine, Sheroe AI, ISOMORPH, and Phantasm-Mesh." />
+  <meta name="twitter:image" content="https://subratsahu3.github.io/profile.png" />
 
-  <!-- Google Search Entity Schema -->
+  <!-- Google Search Entity Schema (ProfilePage + Person + WebSite) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,9 +35,17 @@
         "@type": "Person",
         "@id": "https://subratsahu3.github.io/#person",
         "name": "Subrat Sahu",
-        "alternateName": ["subratsahu3", "The Villain in Mask"],
+        "givenName": "Subrat",
+        "familyName": "Sahu",
+        "alternateName": ["subratsahu3", "Subrat Sahu (subratsahu3)", "The Villain in Mask"],
+        "disambiguatingDescription": "Indian AI Systems Architect, open-source Python developer, and PyPI maintainer of SpecLab from Baliapal, Odisha (@subratsahu3).",
         "url": "https://subratsahu3.github.io/",
-        "image": "https://subratsahu3.github.io/profile.png",
+        "mainEntityOfPage": "https://subratsahu3.github.io/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://subratsahu3.github.io/profile.png",
+          "caption": "Subrat Sahu (@subratsahu3) — AI Systems Architect"
+        },
         "email": "mailto:subratsahu195@gmail.com",
         "jobTitle": "AI Systems Architect & Open-Source Software Developer",
         "address": {
@@ -58,14 +74,25 @@
         "sameAs": [
           "https://github.com/subratsahu3",
           "https://www.linkedin.com/in/subratsahu3",
-          "https://pypi.org/project/speclab-spectrum-analyzer/"
+          "https://pypi.org/project/speclab-spectrum-analyzer/",
+          "https://subratsahu3.github.io/systems/",
+          "https://subratsahu3.github.io/shiroe/"
         ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://subratsahu3.github.io/#profilepage",
+        "url": "https://subratsahu3.github.io/",
+        "name": "Subrat Sahu (subratsahu3) — Official Portfolio",
+        "dateModified": "2026-12-04",
+        "mainEntity": { "@id": "https://subratsahu3.github.io/#person" }
       },
       {
         "@type": "WebSite",
         "@id": "https://subratsahu3.github.io/#website",
         "url": "https://subratsahu3.github.io/",
-        "name": "Subrat Sahu (subratsahu3) — Portfolio & Systems Lab",
+        "name": "Subrat Sahu",
+        "alternateName": "subratsahu3",
         "publisher": { "@id": "https://subratsahu3.github.io/#person" }
       }
     ]
@@ -543,7 +570,7 @@
     }
     .hero-portfolio-title {
       font-family: var(--display);
-      font-size: clamp(1.75rem, 8.2vw, 6.5rem);
+      font-size: clamp(1.65rem, 6.8vw, 5.4rem);
       max-width: 100%;
       font-weight: 800;
       letter-spacing: -0.025em;
@@ -876,7 +903,7 @@
       .hero-section { max-width: 100%; padding: 1rem 0 2.5rem; }
       .hero-top-meta { justify-content: center; text-align: center; font-size: 0.6rem; letter-spacing: 0.08em; }
       .hero-headline-wrap { margin-top: -24px; width: 100%; max-width: 100%; padding: 0 4px; }
-      .hero-portfolio-title { font-size: clamp(1.35rem, 6.2vw, 2.8rem); letter-spacing: -0.02em; }
+      .hero-portfolio-title { font-size: clamp(1.25rem, 5.8vw, 2.5rem); letter-spacing: -0.02em; }
       .hero-italic-role { font-size: 1.08rem; }
       .hero-jp-badge { font-size: 0.68rem; padding: 3px 10px; }
       .hero-cta-bar { gap: 8px; margin-top: 1.25rem; }
@@ -1084,7 +1111,8 @@
       </div>
 
       <div class="hero-headline-wrap">
-        <h1 class="hero-portfolio-title">PORTFOLIO</h1>
+        <div class="eyebrow" style="margin-bottom:6px; justify-content:center; letter-spacing:0.26em;"><span class="eyebrow-dot"></span> OFFICIAL PORTFOLIO</div>
+        <h1 class="hero-portfolio-title">SUBRAT SAHU</h1>
         <div class="hero-subtitle-line">
           <span class="hero-italic-role">AI Systems Architect &amp; Developer</span>
           <span class="hero-jp-badge" id="jp-seal">仮面の策士 · 10 BILLION %</span>
@@ -1503,7 +1531,7 @@
           <div class="social-circles">
             <a href="https://github.com/subratsahu3" target="_blank" rel="me noopener" class="soc-circle">GitHub</a>
             <a href="https://www.linkedin.com/in/subratsahu3" target="_blank" rel="me noopener" class="soc-circle">LinkedIn</a>
-            <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" class="soc-circle">PyPI</a>
+            <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" rel="me noopener" class="soc-circle">PyPI</a>
           </div>
         </div>
       </div>
