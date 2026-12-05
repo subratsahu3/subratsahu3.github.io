@@ -1,0 +1,25 @@
+# Subrat Sahu (subratsahu3)
+
+> Official entity record for Subrat Sahu (@subratsahu3) — AI Systems Architect, PyPI Maintainer, and Open-Source Software Engineer based in Baliapal, Odisha, India.
+
+## Identity & Quick Facts
+- **Full Name**: Subrat Sahu
+- **Handle / Alias**: subratsahu3, The Villain in Mask
+- **Role**: AI Systems Architect & Open-Source Software Developer
+- **Location**: Baliapal, Odisha, India (Available for remote global roles)
+- **Education**: Fakir Mohan (FM) University, Baleswar
+- **Official Website**: https://subratsahu3.github.io/
+- **Profile Image**: https://subratsahu3.github.io/profile.png
+- **Resume (PDF)**: https://subratsahu3.github.io/Subrat_Sahu_Resume.pdf
+- **GitHub**: https://github.com/subratsahu3
+- **LinkedIn**: https://www.linkedin.com/in/subratsahu3
+- **PyPI**: https://pypi.org/project/speclab-spectrum-analyzer/
+- **Email**: subratsahu195@gmail.com
+
+## Flagship Software & Open-Source Systems
+- **SpecLab (`speclab-spectrum-analyzer`)**: MIT-licensed IR & Raman spectroscopy analysis toolkit on PyPI featuring AsLS baseline subtraction, Savitzky-Golay smoothing, peak detection, and Streamlit/PySide6 apps.
+- **AgentOps Engine (`agentops-platform`)**: Distributed multi-agent DAG orchestration runtime with complexity routing, reverse-topological rollback, and deterministic Human-in-the-Loop (HITL) safety gates.
+- **Sheroe AI / SHEROE-BBX**: Autonomous content & vulnerability triage tooling suite (https://subratsahu3.github.io/shiroe/).
+- **ISOMORPH**: Neuro-symbolic Causal Dynamic Hypergraph engine discovering cross-domain mathematical analogies.
+- **10 Neural Systems Lab**: Interactive live showcase covering ContextMux, AdaptivePID, NanoHNSW, DeltaCRDT, DeterministicChaos, and more (https://subratsahu3.github.io/systems/).
+- **Phantasm-Mesh & FriendlyAIBot**: Programmable cyber-deception defense mesh and async multi-provider AI bot (Gemini, Groq Llama 3.3, OpenAI).
