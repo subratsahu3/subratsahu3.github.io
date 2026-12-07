@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Backend Deterministic Scientific Simulation Workbenches — Research Paper | Subrat Sahu</title>
+  <meta name="description" content="Research paper by Subrat Sahu (@subratsahu3): Mathematical formulation and client-side TypeScript benchmarks across nine deterministic scientific simulation workbenches." />
+  <meta name="author" content="Subrat Sahu" />
+  <link rel="canonical" href="https://subratsahu3.github.io/papers/" />
+  <link rel="icon" type="image/png" href="../profile.png" />
+
+  <!-- Highwire Press / Google Scholar Indexing Meta Tags -->
+  <meta name="citation_title" content="Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins" />
+  <meta name="citation_author" content="Sahu, Subrat" />
+  <meta name="citation_publication_date" content="2026/12/06" />
+  <meta name="citation_online_date" content="2026/12/06" />
+  <meta name="citation_technical_report_institution" content="Independent Scientific Software Research (@subratsahu3)" />
+  <meta name="citation_pdf_url" content="https://subratsahu3.github.io/papers/Frontier_Science_Workbenches_2026.pdf" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_keywords" content="scientific computing; acoustic levitation crystallization; fungal computing; battery digital twin; TypeScript simulation" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins",
+    "author": {
+      "@type": "Person",
+      "name": "Subrat Sahu",
+      "alternateName": "subratsahu3",
+      "url": "https://subratsahu3.github.io/"
+    },
+    "datePublished": "2026-12-06",
+    "encodingFormat": "application/pdf",
+    "url": "https://subratsahu3.github.io/papers/",
+    "mainEntityOfPage": "https://subratsahu3.github.io/papers/",
+    "sameAs": "https://github.com/subratsahu3/frontier-science-paper",
+    "associatedMedia": {
+      "@type": "MediaObject",
+      "contentUrl": "https://subratsahu3.github.io/papers/Frontier_Science_Workbenches_2026.pdf",
+      "encodingFormat": "application/pdf"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #04050a;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #ff4d2a;
+      --accent-alt: #00f0ff;
+      --text: #f5f5f7;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 18% 10%, rgba(255, 77, 42, 0.14), transparent 42%),
+                  radial-gradient(circle at 86% 20%, rgba(0, 240, 255, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+      padding: 28px 18px 64px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { color: #fff; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent); object-fit: cover; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(18px);
+    }
+    .eyebrow {
+      font-family: Consolas, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-alt);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.24; color: #fff; margin-bottom: 10px; }
+    .meta { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); }
+    .btn.cyan { border-color: rgba(0, 240, 255, 0.45); color: #a5f3fc; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .metric {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .metric strong { display: block; font-size: 1.15rem; color: #fff; font-family: Consolas, monospace; }
+    .metric span { font-size: 0.75rem; color: var(--muted); }
+    pre {
+      background: #070a12;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 10px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sim-link {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sim-link:hover { border-color: var(--accent-alt); color: #fff; }
+    .pdf-frame {
+      width: 100%;
+      height: 680px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #111827;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="../" class="brand"><img src="../profile.png" alt="Subrat Sahu"/> <span>&larr; Subrat Sahu (@subratsahu3)</span></a>
+      <div class="btn-row" style="margin-top:0;">
+        <a href="Frontier_Science_Workbenches_2026.pdf" target="_blank" class="btn primary">Download PDF (4 Pages) &#8599;</a>
+        <a href="paper.tex" target="_blank" class="btn cyan">LaTeX (.tex) &#8599;</a>
+        <a href="https://github.com/subratsahu3/frontier-science-paper" target="_blank" class="btn">Paper Repository &#8599;</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="eyebrow">&#9670; RESEARCH PREPRINT // DECEMBER 2026</div>
+      <h1>Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins</h1>
+      <div class="meta">Author: Subrat Sahu (subratsahu195@gmail.com) &middot; Fakir Mohan University / Balasore, Odisha, India &middot; Interactive Open Science</div>
+      <p style="color:#cbd5e1;">
+        We formalize and benchmark nine zero-backend deterministic TypeScript scientific simulation engines compiled into 240.4–245.9 KB static bundles and verified with 23/23 Vitest assertions. Executed natively across Node v24.22.3 (<i>n</i> = 100 iterations), seven models execute below 0.50 ms mean wall time and all nine complete cleanly within a 16.67 ms (60 Hz) interactive frame budget.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><strong>0.0088–10.72 ms</strong><span>Mean Latency (All &lt; 60 Hz frame budget)</span></div>
+        <div class="metric"><strong>23 / 23 Pass</strong><span>Verified Vitest Invariants Across 9 Engines</span></div>
+        <div class="metric"><strong>57.23–57.36%</strong><span>Acoustic Defect Reduction (158–164 dB Window)</span></div>
+        <div class="metric"><strong>Yr 10 Knee</strong><span>Orbital NMC Inflection Missed by Linear Models</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="Frontier_Science_Workbenches_2026.pdf" target="_blank" class="btn primary">Open Full PDF &#8599;</a>
+        <a href="paper.tex" download class="btn">Download LaTeX Source</a>
+        <a href="references.bib" download class="btn">Download BibTeX (.bib)</a>
+        <button type="button" class="btn cyan" onclick="navigator.clipboard.writeText(document.getElementById('bib').textContent); this.textContent='Copied BibTeX ✓';">Copy BibTeX</button>
+      </div>
+
+      <pre id="bib">@article{sahu2026frontierpaper,
+  title   = {Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins},
+  author  = {Sahu, Subrat},
+  year    = {2026},
+  url     = {https://subratsahu3.github.io/papers/Frontier_Science_Workbenches_2026.pdf}
+}</pre>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">&#9670; LIVE INTERACTIVE COMPANION WORKBENCHES</div>
+      <div class="sim-grid">
+        <a class="sim-link" href="https://subratsahu3.github.io/acoustic-levitation-crystallizer/" target="_blank"><span>Acoustic Levitation Crystallizer</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/fungal-computing-networks/" target="_blank"><span>Fungal Computing Networks</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/coral-cryobank-gene-flow/" target="_blank"><span>Coral Cryobank Gene Flow</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/ewaste-isotope-forensics/" target="_blank"><span>E-Waste Isotope Forensics</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/extremophile-self-healing-concrete/" target="_blank"><span>Extremophile Self-Healing Concrete</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/murmuration-disaster-logistics/" target="_blank"><span>Murmuration Disaster Logistics</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/seismic-extraction-detector/" target="_blank"><span>Seismic Extraction Detector</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/urban-microclimate-refugia/" target="_blank"><span>Urban Microclimate Refugia</span><span>&#8599;</span></a>
+        <a class="sim-link" href="https://subratsahu3.github.io/octopus-distributed-soft-robotics/" target="_blank"><span>Octopus Distributed Soft Robotics</span><span>&#8599;</span></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">&#9670; INLINE PDF VIEWER</div>
+      <embed src="Frontier_Science_Workbenches_2026.pdf" type="application/pdf" class="pdf-frame" />
+    </section>
+  </div>
+</body>
+</html>

@@ -125,11 +125,21 @@
         "author": { "@id": "https://subratsahu3.github.io/#person" }
       },
       {
+        "@type": "ScholarlyArticle",
+        "headline": "Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins",
+        "url": "https://subratsahu3.github.io/papers/",
+        "datePublished": "2026-12-06",
+        "encodingFormat": "application/pdf",
+        "sameAs": "https://github.com/subratsahu3/frontier-science-paper",
+        "author": { "@id": "https://subratsahu3.github.io/#person" }
+      },
+      {
         "@type": "SiteNavigationElement",
-        "name": ["10 Systems Lab", "Sheroe BBX Suite", "Resume PDF", "GitHub"],
+        "name": ["10 Systems Lab", "Sheroe BBX Suite", "Research Papers", "Resume PDF", "GitHub"],
         "url": [
           "https://subratsahu3.github.io/systems/",
           "https://subratsahu3.github.io/shiroe/",
+          "https://subratsahu3.github.io/papers/",
           "https://subratsahu3.github.io/Subrat_Sahu_Resume.pdf",
           "https://github.com/subratsahu3"
         ]
@@ -1534,6 +1544,7 @@
         <a href="#services" class="nav-link">Services</a>
         <a href="#workstation" class="nav-link">AI &amp; Shell</a>
         <a href="#projects" class="nav-link">Projects</a>
+        <a href="#publications" class="nav-link">Papers</a>
         <a href="#play" class="nav-link">Play</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -2041,6 +2052,53 @@
       </div>
     </section>
 
+    <!-- 5B. RESEARCH PAPERS & PREPRINTS -->
+    <section id="publications" class="projects-section reveal" style="padding-top: 24px;">
+      <div style="margin-bottom: 1.8rem;">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> RESEARCH PAPERS &amp; PREPRINTS</div>
+        <h2 class="chrome-title" style="font-size: clamp(1.9rem, 4vw, 3rem);">Publications &amp; LaTeX Works</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        <article class="liquid-card" style="padding: 24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div style="font-family:var(--mono); font-size:0.7rem; color:var(--accent-alt); letter-spacing:0.12em; margin-bottom:6px;">PREPRINT MANUSCRIPT // DEC 2026 · 4 PAGES (PDF + LaTeX)</div>
+            <h3 style="font-size:1.18rem; line-height:1.35; color:#fff; margin-bottom:8px;">Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins</h3>
+            <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">Benchmarks nine pure-TypeScript simulation workbenches (23/23 passing Vitest checks, 0.0088–10.72 ms runtime inside 60 Hz budgets), isolating the 158–164 dB acoustic crystallization sweet spot and Year-10 orbital NMC knee inflection.</p>
+            <div class="proj-tags">
+              <span class="proj-tag">LaTeX (.tex)</span>
+              <span class="proj-tag">TypeScript Physics</span>
+              <span class="proj-tag">BibTeX Cited</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="papers/Frontier_Science_Workbenches_2026.pdf" target="_blank" class="btn-pill primary">Read PDF ↗</a>
+            <a href="papers/" class="btn-pill">Preprint Page ↗</a>
+            <a href="papers/paper.tex" target="_blank" class="btn-pill">LaTeX (.tex) ↗</a>
+            <a href="https://github.com/subratsahu3/frontier-science-paper" target="_blank" class="btn-pill">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="liquid-card" style="padding: 24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div style="font-family:var(--mono); font-size:0.7rem; color:var(--accent); letter-spacing:0.12em; margin-bottom:6px;">TECHNICAL PAPER &amp; PYPI TOOLKIT // 2026</div>
+            <h3 style="font-size:1.18rem; line-height:1.35; color:#fff; margin-bottom:8px;">Building SpecLab: An Open-Source Scientific IR &amp; Raman Spectrum Analyzer in Python</h3>
+            <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">Presents Asymmetric Least Squares (AsLS) fluorescence baseline removal, Savitzky–Golay spectral smoothing, vector normalization, and Streamlit comparative visualization packaged on PyPI (<code>speclab-spectrum-analyzer v0.2.0</code>).</p>
+            <div class="proj-tags">
+              <span class="proj-tag">PyPI v0.2.0</span>
+              <span class="proj-tag">SciPy AsLS</span>
+              <span class="proj-tag">Spectroscopy</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://pypi.org/project/speclab-spectrum-analyzer/" target="_blank" class="btn-pill primary">PyPI Package ↗</a>
+            <a href="https://github.com/subratsahu3/SpecLab-Spectrum-Analyzer" target="_blank" class="btn-pill">Source Code ↗</a>
+            <a href="https://subratsahu3.github.io/papers/" class="btn-pill">All Citations ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- 6. PLAY SECTION: BREAK IT IF YOU CAN (AUTO-DEMO + PLAYER CONTROL + NEON TRAIL) -->
     <section id="play" class="play-section reveal">
       <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE ARCADE SHOWCASE</div>
@@ -2263,7 +2321,7 @@
     }
 
     // Active Nav ScrollSpy
-    const navSections = ['home', 'about', 'aizen-nexus', 'services', 'workstation', 'projects', 'play', 'contact']
+    const navSections = ['home', 'about', 'aizen-nexus', 'services', 'workstation', 'projects', 'publications', 'play', 'contact']
       .map(id => document.getElementById(id)).filter(Boolean);
     window.addEventListener('scroll', () => {
       const y = window.scrollY + 140;
