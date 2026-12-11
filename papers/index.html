@@ -16,6 +16,8 @@
   <meta name="citation_online_date" content="2026/12/06" />
   <meta name="citation_technical_report_institution" content="Independent Scientific Software Research (@subratsahu3)" />
   <meta name="citation_pdf_url" content="https://subratsahu3.github.io/papers/Frontier_Science_Workbenches_2026.pdf" />
+  <meta name="citation_fulltext_html_url" content="https://subratsahu3.github.io/papers/" />
+  <meta name="citation_abstract_html_url" content="https://subratsahu3.github.io/papers/" />
   <meta name="citation_language" content="en" />
   <meta name="citation_keywords" content="scientific computing; acoustic levitation crystallization; fungal computing; battery digital twin; TypeScript simulation" />
 
@@ -153,6 +155,13 @@
       background: #111827;
       margin-top: 14px;
     }
+    h2 { font-size: 1.15rem; color: #fff; margin: 18px 0 8px; }
+    .prose { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 10px; }
+    .bench-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
+    .bench-table th, .bench-table td { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 8px 10px; text-align: right; }
+    .bench-table th:first-child, .bench-table td:first-child { text-align: left; }
+    .bench-table th { color: #a5f3fc; font-family: Consolas, monospace; font-size: 0.78rem; }
+    .bib-list { padding-left: 20px; color: #cbd5e1; font-size: 0.86rem; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -195,6 +204,48 @@
   year    = {2026},
   url     = {https://subratsahu3.github.io/papers/Frontier_Science_Workbenches_2026.pdf}
 }</pre>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">&#9670; FULL-TEXT COMPANION &amp; EMPIRICAL BENCHMARKS</div>
+      <h2>Abstract &amp; Motivation</h2>
+      <p class="prose">
+        Interactive browser-based scientific instrumentation frequently offloads numerical integration and sensitivity sweeps to remote compute servers, introducing network latency (50–300 ms), cold-start costs, and availability failures. This work presents an architecture and quantitative empirical evaluation for nine deterministic, zero-backend scientific simulation workbenches compiled into static ES modules (240.4–245.9 KB JavaScript, 9.0 KB CSS) and verified with 23/23 unit tests under Vitest 3.0.8.
+      </p>
+      <p class="prose">
+        Three flagship mathematical formulations are formalized end-to-end: (1) containerless acoustic levitation pharmaceutical crystallization coupling Gor'kov acoustic radiation pressure (&Gamma;<sub>lev</sub> &ge; 1.05, acoustic Bond number Bo) with Classical Nucleation Theory wetting factors and USP Type II dissolution; (2) an 18-node FitzHugh–Nagumo-inspired bioelectrical fungal mycelium lattice (&Delta;t = 0.5 s) executing sub-microwatt analog logic gates (ANALOG_AND, ANALOG_OR, DAMAGE_INHIBIT, CHEMOTACTIC_WTA) with Kuramoto inter-hemisphere coherence; and (3) a spacecraft-to-terrestrial battery degradation digital twin transferring long-duration aerospace datasets (ISS LEO 24 yr, GOES GEO 19 yr, GPS MEO 16 yr, Hubble/RFC 31 yr) into Arrhenius thermal scaling and non-linear Year-10 NMC knee-point capacity fade trajectories.
+      </p>
+
+      <h2>Client-Side Execution Latency Table (Node v24.22.3, n = 100 iterations)</h2>
+      <div style="overflow-x:auto;">
+        <table class="bench-table">
+          <thead>
+            <tr><th>Workbench Module</th><th>Tests</th><th>JS / CSS (KB)</th><th>CSV (B)</th><th>Samples</th><th>Mean (ms)</th><th>p95 (ms)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>E-Waste Isotope Forensics</td><td>3/3</td><td>242.0 / 9.0</td><td>&mdash;</td><td>6 hubs</td><td>0.0088</td><td>0.0114</td></tr>
+            <tr><td>Extremophile Concrete Healing</td><td>2/2</td><td>240.4 / 9.0</td><td>1,023</td><td>43 days</td><td>0.0121</td><td>0.0171</td></tr>
+            <tr><td>Satellite Battery Aging Twin</td><td>2/2</td><td>240.6 / 9.0</td><td>604</td><td>19 yrs</td><td>0.0163</td><td>0.0583</td></tr>
+            <tr><td>Coral Cryobank Gene Flow</td><td>3/3</td><td>240.6 / 9.0</td><td>1,923</td><td>31 gens</td><td>0.0220</td><td>0.0332</td></tr>
+            <tr><td>Acoustic Levitation Crystallizer</td><td>3/3</td><td>243.1 / 9.0</td><td>1,037</td><td>46 min</td><td>0.0423</td><td>0.0891</td></tr>
+            <tr><td>Urban Microclimate Refugia</td><td>2/2</td><td>240.8 / 9.0</td><td>8,362</td><td>192 cells</td><td>0.0498</td><td>0.1769</td></tr>
+            <tr><td>Seismic Extraction Detector</td><td>3/3</td><td>241.0 / 9.0</td><td>9,247</td><td>400 pts</td><td>0.4843</td><td>1.0373</td></tr>
+            <tr><td>Fungal Bio-Compute Networks</td><td>3/3</td><td>245.9 / 9.0</td><td>13,527</td><td>481 steps</td><td>3.8167</td><td>5.6142</td></tr>
+            <tr><td>Murmuration Disaster Logistics</td><td>2/2</td><td>241.7 / 9.0</td><td>3,057</td><td>141 steps</td><td>10.7199</td><td>13.9667</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Key Empirical Findings &amp; References</h2>
+      <p class="prose">
+        Across active pharmaceutical ingredients (Acetaminophen, Carbamazepine, Indomethacin, Ritonavir) at 40 kHz and R = 1.15 mm, stable containerless levitation locks between 158 and 164 dB SPL, reducing crystal defects by 57.23–57.36% relative to glass-vial seeding before Bond-number droplet flattening degrades polymorph purity above 166 dB. In mycelial bio-computing at 68% hydration, <em>Pleurotus ostreatus</em> reaches 0.5566 ANALOG_AND gain at 332.28 nW while <em>Schizophyllum commune</em> achieves 0.6086 Kuramoto phase coherence at 406.75 nW.
+      </p>
+      <ol class="bib-list">
+        <li>L. P. Gor'kov, &ldquo;On the forces acting on a small particle in an acoustical field in an ideal fluid,&rdquo; <em>Soviet Physics Doklady</em>, vol. 6, pp. 773–775, 1962.</li>
+        <li>A. Adamatzky, &ldquo;Towards fungal computer,&rdquo; <em>Interface Focus</em>, vol. 8, no. 6, 2018.</li>
+        <li>K. A. Severson et al., &ldquo;Data-driven prediction of battery cycle life before capacity degradation,&rdquo; <em>Nature Energy</em>, vol. 4, pp. 383–391, 2019.</li>
+        <li>S. Sahu, &ldquo;SpecLab: Open-Source IR and Raman Spectroscopy Toolkit,&rdquo; PyPI package <code>speclab-spectrum-analyzer</code> v0.2.0, 2026.</li>
+      </ol>
     </section>
 
     <section class="card">
