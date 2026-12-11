@@ -265,11 +265,11 @@
       text-transform: uppercase;
     }
     @keyframes glitchPulse {
-      0% { transform: scale(0.98); letter-spacing: 0.14em; }
-      100% { transform: scale(1.01); letter-spacing: 0.08em; filter: drop-shadow(0 0 22px var(--accent-glow)); }
+      0% { transform: scale3d(0.98, 0.98, 1); letter-spacing: 0.14em; opacity: 0.85; }
+      100% { transform: scale3d(1.01, 1.01, 1); letter-spacing: 0.08em; opacity: 1; }
     }
 
-    /* Ambient Drifting Aurora Orbs + Cosmic Canvas */
+    /* Ambient Drifting Aurora Orbs + Cosmic Canvas (GPU-friendly radial gradients, zero blur filter) */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -279,20 +279,19 @@
     }
     .ambient-spot {
       position: absolute;
-      width: 660px; height: 660px;
+      width: 720px; height: 720px;
       border-radius: 50%;
-      filter: blur(135px);
-      opacity: 0.16;
-      background: radial-gradient(circle, var(--accent), transparent 70%);
-      transition: background 0.5s ease;
+      opacity: 0.28;
+      background: radial-gradient(circle, var(--accent-glow) 0%, var(--accent-soft) 30%, transparent 68%);
       animation: auroraDrift 16s ease-in-out infinite alternate;
+      will-change: transform;
     }
-    .spot-top { top: -230px; left: 50%; transform: translateX(-50%); }
-    .spot-mid { top: 42%; right: -220px; opacity: 0.12; animation-delay: -6s; }
-    .spot-bot { bottom: -250px; left: -160px; opacity: 0.14; animation-delay: -11s; }
+    .spot-top { top: -250px; left: 50%; transform: translate3d(-50%, 0, 0); }
+    .spot-mid { top: 42%; right: -240px; opacity: 0.2; animation-delay: -6s; }
+    .spot-bot { bottom: -270px; left: -180px; opacity: 0.24; animation-delay: -11s; }
     @keyframes auroraDrift {
-      0% { transform: translate(-2%, 0) scale(1); }
-      100% { transform: translate(3%, -3%) scale(1.08); }
+      0% { transform: translate3d(-2%, 0, 0) scale(1); }
+      100% { transform: translate3d(3%, -3%, 0) scale(1.06); }
     }
 
     #ambient-canvas {
@@ -441,13 +440,14 @@
 
     /* Liquid Glass Container + Magnetic Pointer Spotlight */
     .liquid-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 12, 18, 0.72) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 12, 18, 0.78) 100%);
       border: 1px solid var(--border);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), var(--glass-bevel);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58), var(--glass-bevel);
       position: relative;
       overflow: hidden;
+      contain: layout style paint;
     }
     .liquid-card::before {
       content: '';
@@ -463,13 +463,17 @@
     /* Smooth Scroll-Reveal Physics (Slow-In Slow-Out + Follow-Through Spring) */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 26px, 0) scale(0.975);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.34, 1.38, 0.64, 1);
+      transform: translate3d(0, 22px, 0) scale(0.98);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.34, 1.38, 0.64, 1);
       will-change: transform, opacity;
     }
     .reveal.visible {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+      will-change: auto;
+    }
+    .is-offscreen, .is-offscreen * {
+      animation-play-state: paused !important;
     }
 
     .eyebrow {
@@ -562,7 +566,7 @@
       border-top-color: var(--accent);
       border-right-color: var(--accent-soft);
       animation: spinCCW 14s linear infinite;
-      filter: drop-shadow(0 0 10px var(--accent-glow));
+      box-shadow: 0 0 14px var(--accent-soft);
     }
     .ring-3 {
       width: 372px; height: 372px;
@@ -810,14 +814,13 @@
     .tech-pill {
       padding: 9px 18px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.038);
+      background: rgba(20, 20, 30, 0.85);
       border: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 0.8rem;
       color: #e2e8f0;
       white-space: nowrap;
-      backdrop-filter: blur(12px);
-      transition: all 0.2s;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s;
     }
     .tech-pill:hover { border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 
@@ -943,7 +946,7 @@
 
     .repo-controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 4rem 0 1.4rem; }
     .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 1.1rem; }
-    .repo-item { border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.24s ease, border-color 0.24s ease; }
+    .repo-item { border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.24s ease, border-color 0.24s ease; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: linear-gradient(145deg, rgba(22, 22, 32, 0.88) 0%, rgba(10, 10, 16, 0.94) 100%); }
     .repo-item:hover { transform: translateY(-4px); border-color: var(--accent); }
     .repo-item a.rtitle { font-family: var(--mono); font-size: 1rem; font-weight: 700; color: #fff; text-decoration: none; }
     .repo-item a.rtitle:hover { color: var(--accent); }
@@ -960,6 +963,7 @@
       width: 100%; max-width: 1040px; height: 300px;
       background: #050509; border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 14px; display: block; margin: 0 auto; cursor: ew-resize;
+      touch-action: pan-y;
     }
 
     /* ==================== 7. CONTACT & FOOTER ==================== */
@@ -1079,7 +1083,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(22, 22, 32, 0.86);
       border: 1px solid var(--border);
       color: #e2e8f0;
       font-family: var(--mono);
@@ -1087,7 +1091,6 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(12px);
       transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s, color 0.2s;
     }
     .jutsu-btn:hover {
@@ -1521,6 +1524,29 @@
       .dual-flame-frame-img { opacity: 0.32; width: 140%; }
       .dual-flame-hud { width: 100%; padding: 18px 16px; }
     }
+    @media (max-width: 960px), (hover: none), (pointer: coarse) {
+      .top-nav {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(6, 6, 11, 0.94);
+      }
+      .liquid-card, .ps-panel, .hero-jp-badge, .btn-pill, .celebrity-stats-bar, .clearance-modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .liquid-card {
+        background: linear-gradient(145deg, rgba(20, 20, 30, 0.9) 0%, rgba(10, 10, 16, 0.95) 100%);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), var(--glass-bevel);
+      }
+      .liquid-card::before { display: none; }
+      .ps-panel {
+        background: linear-gradient(155deg, rgba(14, 28, 68, 0.92) 0%, rgba(7, 13, 30, 0.96) 100%);
+      }
+      .ambient-spot { animation: none; }
+      .spot-mid, .spot-bot { display: none; }
+      .hero-portfolio-title { filter: none; }
+      .profile-orb { box-shadow: 0 0 28px var(--accent-soft), 0 16px 36px rgba(0, 0, 0, 0.8); }
+    }
   </style>
 </head>
 <body data-theme="noir">
@@ -1629,7 +1655,7 @@
 
         <aside class="liquid-card knowledge-card" aria-label="Subrat Sahu Quick Facts">
           <div class="kp-head">
-            <img src="profile.png" alt="Subrat Sahu" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:1.5px solid var(--accent-alt);" />
+            <img src="profile.png" alt="Subrat Sahu" loading="lazy" decoding="async" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:1.5px solid var(--accent-alt);" />
             <div>
               <div style="font-weight:800; color:#fff; font-size:0.98rem;">Subrat Sahu <span class="verified-seal" style="width:16px;height:16px;font-size:0.62rem;">✓</span></div>
               <div style="font-family:var(--mono); font-size:0.68rem; color:var(--muted);">Public Developer Entity · @subratsahu3</div>
@@ -1645,7 +1671,7 @@
 
       <div class="liquid-card about-card">
         <div class="about-header-badge">
-          <img src="profile.png" alt="Subrat Sahu" class="about-avatar" />
+          <img src="profile.png" alt="Subrat Sahu" class="about-avatar" loading="lazy" decoding="async" />
           <div>
             <div style="font-weight:700; font-size:1.05rem; color:#fff;">Subrat Sahu <span class="verified-seal" style="width:17px;height:17px;font-size:0.64rem;">✓</span> <span style="color:var(--accent); font-family:var(--mono); font-size:0.78rem; margin-left:4px;">@subratsahu3</span></div>
             <div style="font-family:var(--mono); font-size:0.74rem; color:var(--muted);">AI Systems Architect · PyPI Maintainer · The Villain in Mask</div>
@@ -1715,7 +1741,7 @@
 
       <div class="aizen-cmd-card liquid-card">
         <div class="aizen-art-stage">
-          <img src="assets/aizen_panel.jpg" alt="Sōsuke Aizen Sovereign Command Art" class="aizen-art-img" />
+          <img src="assets/aizen_panel.jpg" alt="Sōsuke Aizen Sovereign Command Art" class="aizen-art-img" loading="lazy" decoding="async" />
           <div class="hogyoku-orb" title="Hōgyoku Sovereign Core"></div>
           <span class="az-spark" style="left:18%; bottom:12%; animation-duration:4.6s;"></span>
           <span class="az-spark" style="left:36%; bottom:8%; animation-duration:5.4s; animation-delay:1.1s;"></span>
@@ -1762,7 +1788,7 @@
 
       <!-- DUAL ICE-BLUE & CRIMSON FLAME CYBER BANNER: CLEARANCE ID & NETWORK LEDGER -->
       <div id="clearance-ledger" class="dual-flame-stage">
-        <img src="assets/cyber_frame.png" alt="Dual Blue &amp; Crimson Cyber HUD Frame" class="dual-flame-frame-img" />
+        <img src="assets/cyber_frame.png" alt="Dual Blue &amp; Crimson Cyber HUD Frame" class="dual-flame-frame-img" loading="lazy" decoding="async" />
         <div class="dual-flame-hud">
           <div class="dual-flame-scan"></div>
           <div class="hud-top-row">
@@ -2248,10 +2274,12 @@
 
   <script src="anime-fx.js"></script>
   <script>
-    // --- 0. PRELOADER CLEANUP ---
-    setTimeout(() => { const p = document.getElementById('preloader'); if (p) p.remove(); }, 1250);
+    // --- 0. PRELOADER CLEANUP & PERFORMANCE FLAGS ---
+    const isMobilePerf = window.matchMedia('(max-width: 960px), (hover: none), (pointer: coarse)').matches;
+    const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    setTimeout(() => { const p = document.getElementById('preloader'); if (p) p.remove(); }, 1150);
 
-    // --- 1. SCROLL PROGRESS + SCROLL REVEAL OBSERVER + PORTRAIT PARALLAX ---
+    // --- 1. SCROLL PROGRESS + SCROLL REVEAL OBSERVER + PORTRAIT PARALLAX (RAF-BATCHED, ZERO LAYOUT THRASH) ---
     const scrollBar = document.getElementById('scroll-progress');
     const profileOrb = document.getElementById('profile-orb');
     const portraitStage = document.getElementById('portrait-stage');
@@ -2265,21 +2293,77 @@
             obs.unobserve(en.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.06 });
       revEls.forEach(el => obs.observe(el));
+
+      // Pause infinite CSS animations inside offscreen sections
+      const animContainers = document.querySelectorAll('.hero-section, .stack-marquee-wrap, .aizen-nexus-section, .projects-section');
+      const animObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          en.target.classList.toggle('is-offscreen', !en.isIntersecting);
+        });
+      }, { rootMargin: '120px 0px' });
+      animContainers.forEach(el => animObs.observe(el));
     }
     setTimeout(() => revEls.forEach(el => el.classList.add('visible')), 900);
 
-    window.addEventListener('scroll', () => {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docH > 0 ? window.scrollY / docH : 0;
+    const navSections = ['home', 'about', 'aizen-nexus', 'services', 'workstation', 'projects', 'publications', 'play', 'contact']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const navLinkEls = Array.from(document.querySelectorAll('.nav-link'));
+    let cachedDocH = 1;
+    let cachedNavOffsets = [];
+    let lastActiveNavId = 'home';
+    let lastPortraitHidden = false;
+    let scrollTicking = false;
+
+    function measureScrollMetrics() {
+      cachedDocH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      cachedNavOffsets = navSections.map(sec => ({ id: sec.id, top: sec.offsetTop }));
+    }
+    measureScrollMetrics();
+    window.addEventListener('resize', measureScrollMetrics, { passive: true });
+    window.addEventListener('load', measureScrollMetrics, { passive: true });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(measureScrollMetrics).observe(document.body);
+    }
+
+    function flushScrollFrame() {
+      scrollTicking = false;
+      const sy = window.scrollY;
+      const ratio = sy / cachedDocH;
       scrollBar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
 
-      // Smooth scroll-linked dispersion & parallax on Portrait Orb
-      const s = Math.min(1, window.scrollY / 420);
       if (profileOrb && portraitStage) {
-        portraitStage.style.opacity = String(Math.max(0.15, 1 - s * 0.9));
-        portraitStage.style.transform = `translateY(${-s * 28}px) scale(${1 + s * 0.06})`;
+        if (sy <= 460) {
+          lastPortraitHidden = false;
+          const s = sy / 420;
+          portraitStage.style.opacity = String(Math.max(0.15, 1 - s * 0.9));
+          portraitStage.style.transform = `translate3d(0, ${-s * 28}px, 0) scale(${1 + s * 0.06})`;
+        } else if (!lastPortraitHidden) {
+          lastPortraitHidden = true;
+          portraitStage.style.opacity = '0.15';
+          portraitStage.style.transform = 'translate3d(0, -28px, 0) scale(1.06)';
+        }
+      }
+
+      const y = sy + 140;
+      let activeId = 'home';
+      for (let i = 0; i < cachedNavOffsets.length; i++) {
+        if (y >= cachedNavOffsets[i].top) activeId = cachedNavOffsets[i].id;
+      }
+      if (activeId !== lastActiveNavId) {
+        lastActiveNavId = activeId;
+        for (let i = 0; i < navLinkEls.length; i++) {
+          const a = navLinkEls[i];
+          a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(flushScrollFrame);
       }
     }, { passive: true });
 
@@ -2345,83 +2429,87 @@
       return k;
     }
 
-    // Active Nav ScrollSpy
-    const navSections = ['home', 'about', 'aizen-nexus', 'services', 'workstation', 'projects', 'publications', 'play', 'contact']
-      .map(id => document.getElementById(id)).filter(Boolean);
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY + 140;
-      let activeId = 'home';
-      for (const sec of navSections) {
-        if (y >= sec.offsetTop) activeId = sec.id;
-      }
-      document.querySelectorAll('.nav-link').forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
-      });
-    }, { passive: true });
     if (window.bindPremiumPageFX) window.bindPremiumPageFX();
 
-    // --- 4. CURSOR + 3D PORTRAIT TILT + LIQUID CARD SPOTLIGHT ---
+    // --- 4. CURSOR + 3D PORTRAIT TILT + LIQUID CARD SPOTLIGHT (DESKTOP FINE POINTER ONLY) ---
     const cDot = document.getElementById('cursor-dot');
     const cRing = document.getElementById('cursor-ring');
     let mx = -200, my = -200, rx = -200, ry = -200, lastCurTs = 0;
 
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      cDot.style.left = mx + 'px'; cDot.style.top = my + 'px';
-      document.querySelectorAll('.liquid-card').forEach(card => {
+    if (canHoverFine && cDot && cRing) {
+      let curMovePending = false;
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        if (curMovePending) return;
+        curMovePending = true;
+        requestAnimationFrame(() => {
+          curMovePending = false;
+          cDot.style.left = mx + 'px'; cDot.style.top = my + 'px';
+          if (portraitStage && profileOrb && window.scrollY < 450) {
+            const pr = portraitStage.getBoundingClientRect();
+            if (my >= pr.top - 100 && my <= pr.bottom + 100) {
+              const dx = (mx - (pr.left + pr.width / 2)) / pr.width;
+              const dy = (my - (pr.top + pr.height / 2)) / pr.height;
+              profileOrb.style.transform = `perspective(800px) rotateY(${dx * 14}deg) rotateX(${-dy * 14}deg)`;
+            }
+          }
+        });
+      }, { passive: true });
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest?.('.liquid-card');
+        if (!card) return;
         const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (mx - r.left) + 'px');
-        card.style.setProperty('--my', (my - r.top) + 'px');
-      });
-      if (portraitStage && profileOrb) {
-        const pr = portraitStage.getBoundingClientRect();
-        if (my >= pr.top - 100 && my <= pr.bottom + 100) {
-          const dx = (mx - (pr.left + pr.width / 2)) / pr.width;
-          const dy = (my - (pr.top + pr.height / 2)) / pr.height;
-          profileOrb.style.transform = `perspective(800px) rotateY(${dx * 14}deg) rotateX(${-dy * 14}deg)`;
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+
+      function animCursor(now) {
+        if (!document.hidden) {
+          const dt = lastCurTs ? Math.min(2.2, (now - lastCurTs) / 16.667) : 1;
+          lastCurTs = now;
+          const ease = 1 - Math.pow(1 - 0.19, dt);
+          rx += (mx - rx) * ease; ry += (my - ry) * ease;
+          cRing.style.left = rx + 'px'; cRing.style.top = ry + 'px';
+        } else {
+          lastCurTs = 0;
         }
+        requestAnimationFrame(animCursor);
       }
-    });
-    function animCursor(now) {
-      const dt = lastCurTs ? Math.min(2.2, (now - lastCurTs) / 16.667) : 1;
-      lastCurTs = now;
-      const ease = 1 - Math.pow(1 - 0.19, dt);
-      rx += (mx - rx) * ease; ry += (my - ry) * ease;
-      cRing.style.left = rx + 'px'; cRing.style.top = ry + 'px';
       requestAnimationFrame(animCursor);
     }
-    requestAnimationFrame(animCursor);
 
     // --- 5. DT-NORMALIZED AMBIENT EMBER FIELD + HIDPI ORBITAL PORTRAIT PARTICLES ---
     const aB = document.getElementById('ambient-canvas');
     const aBCtx = aB.getContext('2d');
     let cw = window.innerWidth, ch = window.innerHeight, bgDpr = 1;
     function resizeAmbient() {
-      bgDpr = Math.min(window.devicePixelRatio || 1, 2);
+      bgDpr = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       cw = window.innerWidth; ch = window.innerHeight;
       aB.width = Math.floor(cw * bgDpr); aB.height = Math.floor(ch * bgDpr);
       aBCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
     }
     resizeAmbient();
-    window.addEventListener('resize', resizeAmbient);
+    window.addEventListener('resize', resizeAmbient, { passive: true });
 
     const bgDots = [];
-    for (let i = 0; i < (window.innerWidth > 768 ? 50 : 20); i++) {
+    const bgDotCount = isMobilePerf ? 14 : 42;
+    for (let i = 0; i < bgDotCount; i++) {
       bgDots.push({
         x: Math.random() * cw, y: Math.random() * ch,
         vx: (Math.random() - 0.5) * 0.35, vy: -0.2 - Math.random() * 0.45,
-        r: Math.random() * 1.9 + 0.7, petal: i % 4 === 0, angle: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.025,
+        r: Math.random() * 1.9 + 0.7, petal: !isMobilePerf && i % 4 === 0, angle: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.025,
         phase: Math.random() * 6.28
       });
     }
 
     const pCanvas = document.getElementById('portrait-aura-canvas');
     const pCtx = pCanvas.getContext('2d');
-    const pDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pDpr = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     pCanvas.width = Math.floor(440 * pDpr); pCanvas.height = Math.floor(365 * pDpr);
     pCtx.setTransform(pDpr, 0, 0, pDpr, 0, 0);
-    const auraSparks = Array.from({ length: 46 }, (_, idx) => ({
-      angle: (idx / 46) * Math.PI * 2,
+    const auraCount = isMobilePerf ? 20 : 42;
+    const auraSparks = Array.from({ length: auraCount }, (_, idx) => ({
+      angle: (idx / auraCount) * Math.PI * 2,
       radius: 148 + Math.random() * 44,
       speed: (idx % 2 === 0 ? 1 : -1) * (0.004 + Math.random() * 0.006),
       size: Math.random() * 2.2 + 1,
@@ -2429,11 +2517,23 @@
     }));
 
     let lastAmbTs = 0;
+    let pCanvasCleared = false;
     function drawAmbientAndAura(ts) {
+      if (document.hidden) {
+        lastAmbTs = 0;
+        requestAnimationFrame(drawAmbientAndAura);
+        return;
+      }
+      if (isMobilePerf && lastAmbTs && (ts - lastAmbTs) < 28) {
+        requestAnimationFrame(drawAmbientAndAura);
+        return;
+      }
       const dt = lastAmbTs ? Math.min(2.2, (ts - lastAmbTs) / 16.667) : 1;
       lastAmbTs = ts;
+
       aBCtx.clearRect(0, 0, cw, ch);
-      for (const p of bgDots) {
+      for (let i = 0; i < bgDots.length; i++) {
+        const p = bgDots[i];
         p.phase += 0.03 * dt;
         p.x += (p.vx + Math.sin(p.phase) * 0.16) * dt;
         p.y += p.vy * dt;
@@ -2447,25 +2547,34 @@
           aBCtx.restore();
         } else {
           aBCtx.beginPath(); aBCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          aBCtx.fillStyle = '#e5e7eb'; aBCtx.globalAlpha = 0.28; aBCtx.fill();
+          aBCtx.fillStyle = (isMobilePerf && i % 3 === 0) ? currentAccentHex : '#e5e7eb';
+          aBCtx.globalAlpha = 0.28; aBCtx.fill();
         }
       }
       aBCtx.globalAlpha = 1;
 
-      pCtx.clearRect(0, 0, 440, 365);
-      const s = Math.min(1, window.scrollY / 380);
-      pCtx.save();
-      pCtx.globalCompositeOperation = 'lighter';
-      for (const sp of auraSparks) {
-        sp.angle += sp.speed * dt;
-        const rad = sp.radius + s * 110;
-        const x = 220 + Math.cos(sp.angle) * rad;
-        const y = 182 + Math.sin(sp.angle) * rad - s * 75;
-        pCtx.globalAlpha = Math.max(0.15, (1 - s) * 0.88);
-        pCtx.fillStyle = sp.accent ? currentAccentHex : '#00f0ff';
-        pCtx.beginPath(); pCtx.arc(x, y, sp.size, 0, Math.PI * 2); pCtx.fill();
+      const sy = window.scrollY;
+      if (sy <= 520) {
+        pCanvasCleared = false;
+        pCtx.clearRect(0, 0, 440, 365);
+        const s = Math.min(1, sy / 380);
+        pCtx.save();
+        if (!isMobilePerf) pCtx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < auraSparks.length; i++) {
+          const sp = auraSparks[i];
+          sp.angle += sp.speed * dt;
+          const rad = sp.radius + s * 110;
+          const x = 220 + Math.cos(sp.angle) * rad;
+          const y = 182 + Math.sin(sp.angle) * rad - s * 75;
+          pCtx.globalAlpha = Math.max(0.15, (1 - s) * 0.88);
+          pCtx.fillStyle = sp.accent ? currentAccentHex : '#00f0ff';
+          pCtx.beginPath(); pCtx.arc(x, y, sp.size, 0, Math.PI * 2); pCtx.fill();
+        }
+        pCtx.restore();
+      } else if (!pCanvasCleared) {
+        pCanvasCleared = true;
+        pCtx.clearRect(0, 0, 440, 365);
       }
-      pCtx.restore();
       requestAnimationFrame(drawAmbientAndAura);
     }
     requestAnimationFrame(drawAmbientAndAura);
@@ -2955,6 +3064,7 @@
             </div>
           </div>`;
       }).join('');
+      measureScrollMetrics();
     }
     function filterRepos() {
       const q = document.getElementById('repo-search').value.toLowerCase();
@@ -2978,7 +3088,7 @@
 
     // --- 11. PLAY SECTION: "SHIROE WATCHING" BRICK BREAKER + GLASSES TRACKING + SQUASH & STRETCH ---
     const aCanvas = document.getElementById('arcade-canvas'), aCtx = aCanvas.getContext('2d');
-    const aDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const aDpr = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     const AW = 1040, AH = 300;
     aCanvas.width = Math.floor(AW * aDpr);
     aCanvas.height = Math.floor(AH * aDpr);
@@ -3037,12 +3147,16 @@
     }
     resetArcade('SHIROE WATCHING');
 
-    aCanvas.addEventListener('mousemove', (e) => {
+    function setArcadePaddleClientX(clientX) {
       lastManualInput = Date.now();
       document.getElementById('arcade-mode').textContent = 'PLAYER CONTROL';
       const r = aCanvas.getBoundingClientRect();
-      paddleX = Math.max(0, Math.min(AW - paddleW, (e.clientX - r.left) * (AW / r.width) - paddleW / 2));
-    });
+      paddleX = Math.max(0, Math.min(AW - paddleW, (clientX - r.left) * (AW / r.width) - paddleW / 2));
+    }
+    aCanvas.addEventListener('mousemove', (e) => setArcadePaddleClientX(e.clientX), { passive: true });
+    aCanvas.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) setArcadePaddleClientX(e.touches[0].clientX);
+    }, { passive: true });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         lastManualInput = Date.now();
@@ -3097,7 +3211,32 @@
     }
 
     let lastArcTs = 0;
+    let arcadeVisible = true;
+    let arcadeRunning = false;
+    function startArcadeLoop() {
+      if (!arcadeRunning && arcadeVisible && !document.hidden) {
+        arcadeRunning = true;
+        lastArcTs = 0;
+        requestAnimationFrame(tickArcade);
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      const arcObs = new IntersectionObserver((entries) => {
+        arcadeVisible = entries[0]?.isIntersecting ?? true;
+        if (arcadeVisible) startArcadeLoop();
+      }, { rootMargin: '100px 0px' });
+      arcObs.observe(aCanvas);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) startArcadeLoop();
+    });
+
     function tickArcade(now) {
+      if (!arcadeVisible || document.hidden) {
+        arcadeRunning = false;
+        lastArcTs = 0;
+        return;
+      }
       const dt = lastArcTs ? Math.min(2.2, (now - lastArcTs) / 16.667) : 1;
       lastArcTs = now;
       aCtx.clearRect(0, 0, AW, AH);
@@ -3189,7 +3328,7 @@
 
       requestAnimationFrame(tickArcade);
     }
-    requestAnimationFrame(tickArcade);
+    startArcadeLoop();
 
     // --- 12. UTILS & DUAL-FLAME CLEARANCE LEDGER ---
     let flameToastTimer = null;

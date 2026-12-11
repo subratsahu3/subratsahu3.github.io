@@ -35,6 +35,9 @@
     kunai:      { group: 'shinobi', label: 'Kunai Cut',           jp: '苦無 · 瞬身斬',       sub: 'SHINOBI KUNAI BARRAGE // CUT MATRIX', color: '#facc15' }
   };
 
+  const isMobilePerf = window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
+  const pScale = (n) => (isMobilePerf ? Math.max(4, Math.ceil(n * 0.45)) : n);
+
   // 2. Smooth Hardware-Accelerated CSS
   const style = document.createElement('style');
   style.textContent = `
@@ -54,7 +57,7 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, backdrop-filter;
+      will-change: opacity;
     }
     #anime-vfx-banner {
       position: fixed;
@@ -106,12 +109,22 @@
     }
     .fx-shake { animation: fxScreenShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
     .fx-aizen-warp {
-      backdrop-filter: hue-rotate(48deg) contrast(1.22) saturate(1.4);
-      -webkit-backdrop-filter: hue-rotate(48deg) contrast(1.22) saturate(1.4);
+      background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.34), rgba(56, 189, 248, 0.14), rgba(10, 6, 24, 0.45)) !important;
     }
     .fx-tsukuyomi {
-      backdrop-filter: sepia(0.45) hue-rotate(-40deg) contrast(1.32) brightness(0.84);
-      -webkit-backdrop-filter: sepia(0.45) hue-rotate(-40deg) contrast(1.32) brightness(0.84);
+      background: radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.38), rgba(0, 0, 0, 0.62)) !important;
+    }
+    @media (max-width: 900px), (hover: none), (pointer: coarse) {
+      #anime-vfx-banner {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(8, 9, 16, 0.95);
+      }
+      .vfx-pill {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(255, 255, 255, 0.08);
+      }
     }
     @keyframes fxOutputPop {
       0% { transform: translate3d(0, 0, 0) scale3d(0.96, 1.03, 1); box-shadow: 0 0 0 rgba(0, 240, 255, 0); }
@@ -205,7 +218,7 @@
   const ctx = canvas.getContext('2d');
   let W = window.innerWidth, H = window.innerHeight, DPR = 1;
   function resizeCanvas() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.floor(W * DPR);
@@ -299,7 +312,7 @@
     entities.push({ kind: 'getsuga', x: W + 100, y: H * 0.72, vx: -W / 24, vy: -H / 34, angle: Math.PI + 0.44, life: 40, maxLife: 40 });
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.72, '#ff2a3c', 42, 7);
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.5, '#09090d', 36, 12);
-    for (let i = 0; i < 65; i++) {
+    for (let i = 0; i < pScale(65); i++) {
       addSpark(W * 0.1 + Math.random() * W * 0.8, H + 8, (Math.random() - 0.5) * 3, -9 - Math.random() * 14, i % 3 === 0 ? '#09090f' : i % 3 === 1 ? '#ff2a3c' : '#ff7b54', 3 + Math.random() * 4.5, 48 + Math.random() * 20, -0.1);
     }
   }
@@ -310,11 +323,11 @@
     playTone(880, 310, 0.45, 'sine', 0.06); playTone(1320, 620, 0.35, 'triangle', 0.04, 0.07);
     flash.classList.add('fx-aizen-warp');
     setTimeout(() => flash.classList.remove('fx-aizen-warp'), 820);
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < pScale(36); i++) {
       const cx = Math.random() * W, cy = Math.random() * H;
       entities.push({ kind: 'shard', x: cx, y: cy, vx: (cx - W / 2) * 0.024 + (Math.random() - 0.5) * 4, vy: (cy - H / 2) * 0.024 + Math.random() * 3.5 + 1.5, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.16, size: 16 + Math.random() * 40, color: i % 2 === 0 ? '#f3e8ff' : '#a855f7', life: 60, maxLife: 60 });
     }
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < pScale(26); i++) {
       entities.push({ kind: 'butterfly', x: Math.random() * W, y: H * (0.2 + Math.random() * 0.7), vx: (Math.random() - 0.5) * 4, vy: -1.8 - Math.random() * 2.8, phase: Math.random() * 6.28, size: 7 + Math.random() * 6, color: i % 3 === 0 ? '#38bdf8' : '#c084fc', life: 92, maxLife: 92 });
     }
   }
@@ -324,7 +337,7 @@
     screenFlash('radial-gradient(circle at 50% 50%, rgba(244,114,182,0.28), transparent)', 240);
     playTone(1100, 520, 0.4, 'sine', 0.05); playTone(1540, 740, 0.35, 'triangle', 0.04, 0.08);
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.48, '#f472b6', 44, 3);
-    for (let i = 0; i < 115; i++) {
+    for (let i = 0; i < pScale(115); i++) {
       const ang = Math.random() * Math.PI * 2;
       const dist = 40 + Math.random() * 240;
       entities.push({
@@ -350,7 +363,7 @@
     playTone(1680, 620, 0.42, 'sine', 0.06); playTone(2100, 980, 0.3, 'triangle', 0.04, 0.06);
     entities.push({ kind: 'eyeSeal', x: W * 0.5, y: H * 0.48, maxR: Math.min(W, H) * 0.36, color: '#38bdf8', mode: 'frost', life: 68, maxLife: 68 });
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.6, '#bae6fd', 42, 4);
-    for (let i = 0; i < 55; i++) {
+    for (let i = 0; i < pScale(55); i++) {
       const a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 10;
       entities.push({ kind: 'shard', x: W * 0.5, y: H * 0.5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.14, size: 10 + Math.random() * 24, color: i % 2 === 0 ? '#e0f2fe' : '#38bdf8', life: 58, maxLife: 58 });
     }
@@ -364,7 +377,7 @@
     entities.push({ kind: 'katanaSlash', x1: W * 0.06, y1: H * 0.12, x2: W * 0.94, y2: H * 0.88, delay: 0, col: '#facc15', life: 48, maxLife: 48 });
     entities.push({ kind: 'katanaSlash', x1: W * 0.92, y1: H * 0.14, x2: W * 0.08, y2: H * 0.86, delay: 5, col: '#f59e0b', life: 48, maxLife: 48 });
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.68, '#facc15', 38, 9);
-    for (let i = 0; i < 65; i++) {
+    for (let i = 0; i < pScale(65); i++) {
       addSpark(W * 0.5 + (Math.random() - 0.5) * W * 0.5, H * 0.95, (Math.random() - 0.5) * 5, -10 - Math.random() * 14, i % 2 === 0 ? '#fde047' : '#f59e0b', 4 + Math.random() * 4, 46, -0.09);
     }
   }
@@ -375,7 +388,7 @@
     shakeScreen();
     playTone(120, 42, 0.6, 'sawtooth', 0.09); playTone(380, 140, 0.4, 'triangle', 0.06, 0.06);
     addRing(W * 0.5, H * 0.65, Math.max(W, H) * 0.65, '#ff5e1a', 46, 8);
-    for (let i = 0; i < 95; i++) {
+    for (let i = 0; i < pScale(95); i++) {
       addSpark(Math.random() * W, H + Math.random() * 20, (Math.random() - 0.5) * 4.5, -7 - Math.random() * 15, i % 3 === 0 ? '#fef08a' : i % 3 === 1 ? '#ff5e1a' : '#dc2626', 3.5 + Math.random() * 5.5, 52 + Math.random() * 24, -0.11);
     }
   }
@@ -497,7 +510,7 @@
     shakeScreen();
     playTone(220, 75, 0.45, 'triangle', 0.07);
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.45, '#eab308', 46, 5);
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < pScale(110); i++) {
       const a = Math.random() * Math.PI * 2;
       const dist = 60 + Math.random() * Math.max(W, H) * 0.45;
       entities.push({ kind: 'sakuraBlade', x: W * 0.5 + Math.cos(a) * dist, y: H * 0.5 + Math.sin(a) * dist, ang: a, orbitSpd: 0.06, rad: dist, radVel: -5.2, rot: a, vrot: 0.2, size: 3.5 + Math.random() * 3.5, color: i % 2 === 0 ? '#fde047' : '#ca8a04', life: 62, maxLife: 62 });
@@ -512,7 +525,7 @@
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.72, '#f43f5e', 40, 9);
     addRing(W * 0.5, H * 0.5, Math.max(W, H) * 0.42, '#fb7185', 34, 6);
     entities.push({ kind: 'katanaSlash', x1: -20, y1: H * 0.65, x2: W + 20, y2: H * 0.35, delay: 0, col: '#f43f5e', life: 42, maxLife: 42 });
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < pScale(70); i++) {
       const a = Math.random() * Math.PI * 2, sp = 6 + Math.random() * 14;
       addSpark(W * 0.5, H * 0.5, Math.cos(a) * sp, Math.sin(a) * sp, i % 2 === 0 ? '#f43f5e' : '#fecdd3', 4 + Math.random() * 4, 42, 0.03);
     }
@@ -523,7 +536,7 @@
     screenFlash('radial-gradient(circle at 50% 50%, rgba(52,211,153,0.28), transparent)', 240);
     playTone(440, 220, 0.48, 'sine', 0.06); playTone(880, 440, 0.35, 'triangle', 0.04, 0.08);
     entities.push({ kind: 'eyeSeal', x: W * 0.5, y: H * 0.5, maxR: Math.min(W, H) * 0.34, color: '#34d399', mode: 'sageRing', life: 68, maxLife: 68 });
-    for (let i = 0; i < 55; i++) {
+    for (let i = 0; i < pScale(55); i++) {
       addSpark(Math.random() * W, H + 5, (Math.random() - 0.5) * 3, -5 - Math.random() * 10, i % 2 === 0 ? '#34d399' : '#d9f99d', 3.5 + Math.random() * 3.5, 58, -0.04);
     }
   }
@@ -577,6 +590,11 @@
   }
 
   function tick(now) {
+    if (document.hidden) {
+      running = false;
+      lastTs = 0;
+      return;
+    }
     if (!lastTs) lastTs = now;
     const dt = Math.min(2.2, Math.max(0.25, (now - lastTs) / 16.667));
     lastTs = now;
@@ -754,8 +772,11 @@
   }
 
   function kickLoop() {
-    if (!running) { running = true; lastTs = 0; requestAnimationFrame(tick); }
+    if (!running && !document.hidden) { running = true; lastTs = 0; requestAnimationFrame(tick); }
   }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && entities.length > 0) kickLoop();
+  });
 
   // ==================== 7. UNIFIED DISPATCHER + ALIASES ====================
   const DISPATCH = {
