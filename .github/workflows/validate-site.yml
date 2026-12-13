@@ -1,0 +1,19 @@
+name: Validate SEO & Structured Data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify pure-ASCII sitemap.xml, JSON-LD blocks, and robots.txt
+        run: |
+          python -c "import xml.etree.ElementTree as ET, re, json, pathlib; ET.parse('sitemap.xml'); raw=pathlib.Path('sitemap.xml').read_bytes(); assert all(b < 128 for b in raw), 'sitemap must be ASCII'; pat=re.compile(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', re.S); blocks=[json.loads(m) for p in ('index.html','papers/index.html') for m in pat.findall(pathlib.Path(p).read_text(encoding='utf-8'))]; assert len(blocks) >= 2; assert pathlib.Path('robots.txt').exists(); print(f'SEO validation passed ({len(blocks)} JSON-LD graphs)')"
