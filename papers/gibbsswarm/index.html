@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GibbsSwarm: Thermodynamic &amp; CRN Consensus in Multi-Agent AI Swarms | Subrat Sahu</title>
+  <meta name="description" content="Research paper by Subrat Sahu (@subratsahu3): Thermodynamic and Chemical-Reaction-Network consensus in autonomous multi-agent AI swarms with Gibbs free-energy minimization and Gillespie SSA benchmarks." />
+  <meta name="author" content="Subrat Sahu" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://subratsahu3.github.io/papers/gibbsswarm/" />
+  <link rel="icon" type="image/png" href="../../profile.png" />
+
+  <meta name="citation_title" content="Thermodynamic and Chemical-Reaction-Network Consensus in Autonomous Multi-Agent AI Swarms: Gibbs Free-Energy Minimization, Le Chatelier Perturbation Resilience, and Stochastic Gillespie Benchmarks" />
+  <meta name="citation_author" content="Sahu, Subrat" />
+  <meta name="citation_publication_date" content="2026/12/16" />
+  <meta name="citation_author_orcid" content="0009-0003-4409-1389" />
+  <meta name="citation_online_date" content="2026/12/16" />
+  <meta name="citation_technical_report_institution" content="Department of Chemistry, Remuna Degree College (Fakir Mohan University)" />
+  <meta name="citation_pdf_url" content="https://subratsahu3.github.io/papers/gibbsswarm/GibbsSwarm_Thermodynamic_Consensus_2026.pdf" />
+  <meta name="citation_fulltext_html_url" content="https://subratsahu3.github.io/papers/gibbsswarm/" />
+  <meta name="citation_abstract_html_url" content="https://subratsahu3.github.io/papers/gibbsswarm/" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_keywords" content="chemical reaction network theory; multi-agent systems; Gillespie SSA; Lyapunov free energy; Le Chatelier principle; allosteric Hill inhibition" />
+  <meta name="citation_abstract" content="We introduce GibbsSwarm, modeling heterogeneous multi-agent AI pools as reacting chemical species in an open chemostat governed by Boltzmann chemical-potential weights and Hill-type allosteric contention inhibition. Across 40 paired Monte Carlo trials under a 2.6x burst and 40% pool crash, tuned GibbsSwarm* (T=4.0, nH=4.0) achieves 99.45% completion, 1.36 s mean latency, 3.71 s p95 tail latency, and 10.75% compute waste." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Thermodynamic and Chemical-Reaction-Network Consensus in Autonomous Multi-Agent AI Swarms: Gibbs Free-Energy Minimization, Le Chatelier Perturbation Resilience, and Stochastic Gillespie Benchmarks",
+    "author": {
+      "@type": "Person",
+      "name": "Subrat Sahu",
+      "alternateName": "subratsahu3",
+      "url": "https://subratsahu3.github.io/",
+      "sameAs": "https://orcid.org/0009-0003-4409-1389"
+    },
+    "datePublished": "2026-12-16",
+    "encodingFormat": "application/pdf",
+    "url": "https://subratsahu3.github.io/papers/gibbsswarm/",
+    "sameAs": [
+      "https://github.com/subratsahu3/gibbsswarm-paper"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #11141c;
+      --raised: #1a1e28;
+      --hairline: rgba(238, 240, 245, 0.08);
+      --hairline-strong: rgba(238, 240, 245, 0.16);
+      --text: #eef0f5;
+      --text-secondary: #a3a9b8;
+      --text-muted: #7a8296;
+      --accent: #06b6d4;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.6; padding: 24px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .brand { color: var(--text); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 10px; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--hairline-strong); object-fit: cover; }
+    .brand-handle { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+    .card { background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px; }
+    .section-index { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+    .index-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--accent); display: inline-block; }
+    h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 500; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h2 { font-size: 18px; font-weight: 500; margin: 18px 0 10px; }
+    .meta { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+    .lead { color: var(--text-secondary); margin-bottom: 18px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .metric { background: var(--raised); border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; }
+    .metric strong { display: block; font-size: 18px; color: #fff; margin-bottom: 4px; }
+    .metric span { font-size: 12px; color: var(--text-muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--hairline-strong); background: var(--raised); color: var(--text); text-decoration: none; font-size: 13px; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #04131a; border-color: transparent; font-weight: 600; }
+    pre { background: #07090f; border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; font-family: var(--mono); font-size: 12px; overflow-x: auto; color: #cbd5e1; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--hairline); padding: 8px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--text-muted); font-family: var(--mono); font-size: 12px; }
+    .fig-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+    .fig-grid img { width: 100%; border-radius: 10px; border: 1px solid var(--hairline); background: #fff; }
+    .pdf-frame { width: 100%; height: 760px; border: 1px solid var(--hairline); border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="../../" class="brand">
+        <img src="../../profile.png" alt="Subrat Sahu" />
+        <span>Subrat Sahu</span>
+        <span class="brand-handle">@subratsahu3</span>
+      </a>
+      <div class="btn-row" style="margin:0;">
+        <a href="../" class="btn">All Papers</a>
+        <a href="https://github.com/subratsahu3/gibbsswarm-paper" target="_blank" rel="noopener" class="btn">GitHub Repo</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="section-index"><span class="index-dot"></span><span>Preprint &middot; December 16, 2026</span></div>
+      <h1>Thermodynamic and Chemical-Reaction-Network Consensus in Autonomous Multi-Agent AI Swarms: Gibbs Free-Energy Minimization, Le Chatelier Perturbation Resilience, and Stochastic Gillespie Benchmarks</h1>
+      <div class="meta">Subrat Sahu (subratsahu195@gmail.com) &middot; Department of Chemistry, Remuna Degree College (Fakir Mohan University) &middot; ORCID 0009-0003-4409-1389</div>
+      <p class="lead">
+        We model heterogeneous multi-agent AI pools as reacting chemical species in an open chemostat governed by Boltzmann chemical-potential routing, Hill-type allosteric contention inhibition, and Feinberg&ndash;Horn&ndash;Jackson Lyapunov free-energy minimization. Evaluated across 40 paired Monte Carlo trials under a mid-run 2.6&times; workload burst and 40% primary-pool outage, tuned GibbsSwarm* (<em>T</em>=4.0, <em>n</em><sub>H</sub>=4.0) achieves the highest completion rate, lowest tail latency, and 57.5% lower compute waste than static Quorum+Backoff.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><strong>3.71 s p95 latency</strong><span>85.7% lower than PID (25.99 s), 37.3% lower than Quorum (5.92 s)</span></div>
+        <div class="metric"><strong>10.75% compute waste</strong><span>57.5% less waste than Quorum+Backoff (25.29%)</span></div>
+        <div class="metric"><strong>max &Delta;F = 3.33e-15</strong><span>Verified closed-core Lyapunov monotonicity</span></div>
+        <div class="metric"><strong>5 / 5 pytest pass</strong><span>40-seed paired trials + 25-cell phase sweep</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="GibbsSwarm_Thermodynamic_Consensus_2026.pdf" target="_blank" rel="noopener" class="btn primary">Open Full PDF (4 Pages)</a>
+        <a href="https://github.com/subratsahu3/gibbsswarm-paper" target="_blank" rel="noopener" class="btn">Source &amp; Benchmarks</a>
+        <a href="paper.tex" download class="btn">Download .tex</a>
+        <a href="references.bib" download class="btn">Download .bib</a>
+        <a href="https://orcid.org/0009-0003-4409-1389" target="_blank" rel="noopener" class="btn">ORCID 0009-0003-4409-1389</a>
+        <button type="button" class="btn" id="copy-bib-btn" onclick="copyBibtex()">Copy BibTeX</button>
+      </div>
+
+      <pre id="bib">@misc{sahu2026gibbsswarm,
+  title  = {Thermodynamic and Chemical-Reaction-Network Consensus in Autonomous Multi-Agent AI Swarms: Gibbs Free-Energy Minimization, Le Chatelier Perturbation Resilience, and Stochastic Gillespie Benchmarks},
+  author = {Sahu, Subrat},
+  year   = {2026},
+  month  = {December},
+  url    = {https://subratsahu3.github.io/papers/gibbsswarm/},
+  note   = {Code and data: https://github.com/subratsahu3/gibbsswarm-paper}
+}</pre>
+    </section>
+
+    <section class="card">
+      <div class="section-index"><span class="index-dot"></span><span>01 &middot; Empirical 40-Seed Shock Benchmark</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Coordination Policy</th><th>Completion (%)</th><th>Throughput (s<sup>&minus;1</sup>)</th><th>Waste (%)</th><th>Mean Lat. (s)</th><th>p95 Lat. (s)</th><th>Recovery (s)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Greedy Round-Robin</td><td>99.38 &plusmn; 0.20</td><td>14.86 &plusmn; 0.42</td><td>10.83 &plusmn; 1.01</td><td>1.41 &plusmn; 0.29</td><td>4.17 &plusmn; 1.19</td><td>3.18 &plusmn; 1.24</td></tr>
+            <tr><td>Quorum + Exp. Backoff</td><td>99.42 &plusmn; 0.18</td><td>14.87 &plusmn; 0.42</td><td>25.29 &plusmn; 1.15</td><td>2.20 &plusmn; 0.37</td><td>5.92 &plusmn; 0.92</td><td>8.45 &plusmn; 1.97</td></tr>
+            <tr><td>PID Queue Controller</td><td>75.76 &plusmn; 3.72</td><td>11.32 &plusmn; 0.51</td><td>6.74 &plusmn; 0.98</td><td>6.71 &plusmn; 0.97</td><td>25.99 &plusmn; 2.28</td><td>30.00 &plusmn; 0.00</td></tr>
+            <tr><td>GibbsSwarm (T=1, nH=2)</td><td>99.46 &plusmn; 0.17</td><td>14.87 &plusmn; 0.42</td><td>11.99 &plusmn; 1.40</td><td>1.43 &plusmn; 0.25</td><td>3.96 &plusmn; 0.73</td><td>4.48 &plusmn; 1.19</td></tr>
+            <tr><td><strong>GibbsSwarm* (T=4, nH=4)</strong></td><td><strong>99.45 &plusmn; 0.19</strong></td><td><strong>14.87 &plusmn; 0.42</strong></td><td><strong>10.75 &plusmn; 1.46</strong></td><td><strong>1.36 &plusmn; 0.28</strong></td><td><strong>3.71 &plusmn; 0.83</strong></td><td><strong>3.88 &plusmn; 1.25</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fig-grid">
+        <img src="figures/fig1_lyapunov_and_ssa.svg" alt="Figure 1: Lyapunov Decay and Gillespie SSA" />
+        <img src="figures/fig2_shock_response.svg" alt="Figure 2: Le Chatelier Shock Response" />
+        <img src="figures/fig3_policy_comparison.svg" alt="Figure 3: Policy Comparison" />
+        <img src="figures/fig4_pareto_sweep.svg" alt="Figure 4: Thermodynamic Phase Sweep" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-index"><span class="index-dot"></span><span>02 &middot; Inline PDF Viewer</span></div>
+      <embed src="GibbsSwarm_Thermodynamic_Consensus_2026.pdf" type="application/pdf" class="pdf-frame" />
+    </section>
+  </div>
+
+  <script>
+    function copyBibtex() {
+      const btn = document.getElementById('copy-bib-btn');
+      const text = document.getElementById('bib').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
+        }).catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>
