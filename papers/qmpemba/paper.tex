@@ -1,0 +1,68 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\title{\textbf{Schur--Horn Unitary Bounds on the Quantum Mpemba Effect and Non-Markovian Memory Acceleration in Interacting Spin Chains:\\
+Exact $64\times64$ Davies Liouvillian Spectrum, Information Backflow, and Thermalization Speedups}}
+
+\author{
+  Subrat Sahu\\
+  \small Department of Chemistry, Remuna Degree College (Fakir Mohan University), Balasore, Odisha, India\\
+  \small ORCID: \texttt{0009-0003-4409-1389} \quad|\quad \texttt{subratsahu195@gmail.com} \quad|\quad \url{https://subratsahu3.github.io}
+}
+
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional thermodynamic intuition predicts that a state farther from thermal equilibrium should relax more slowly than a closer one. Yet in open quantum systems, unitary state preparation can suppress overlap with the slowest decaying Liouvillian eigenmode and trigger the Quantum Mpemba Effect (QME). Here we investigate an interacting three-qubit open-boundary Heisenberg XXZ spin chain coupled to a detailed-balance Davies thermal bath ($\beta_{\text{bath}}=2.4$) via an exact $64\times64$ Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) superoperator. We show that by the Schur--Horn theorem, unitary rotations acting on a finite-temperature Gibbs state cannot always reach an exact zero overlap ($c_1 = 0$) in cold baths, because the Hermitianized slowest left eigenmode $l_1$ exhibits strongly asymmetric eigenvalues; nevertheless, the optimal Schur--Horn unitary $U^*_{\text{SH}}$ achieves the exact global minimum $|c_1^*| = 0.0833$---a $41.76\%$ reduction from the unrotated hot state ($|c_1| = 0.1430$) and strictly below the colder comparison state ($|c_1| = 0.0913$). Despite starting farther from equilibrium ($D_0 = 0.7126$ vs.\ $0.6307$ hot and $0.4999$ cold), the rotated hot state overtakes the unrotated hot state at $t_M = 3.78\,\omega_0^{-1}$ in trace distance ($t_S = 2.84\,\omega_0^{-1}$ in relative entropy), overtakes the colder state ($\beta_{\text{cold}}=0.60$) at $t_C = 51.32\,\omega_0^{-1}$, and reaches $D \le 0.05$ in $36.4\,\omega_0^{-1}$ versus $45.8\,\omega_0^{-1}$ ($20.5\%$ faster thermalization). Under an oscillatory non-Markovian memory kernel exhibiting verified Breuer--Laine--Piilo (BLP) information backflow ($\mathcal{N}_{\text{BLP}} = 2.12\times10^{-3}$, $\lambda_{\min}(\rho) \ge 1.66\times10^{-5}$), the cold-state crossing shifts slightly earlier to $t_C^{\text{NM}} = 51.20\,\omega_0^{-1}$.
+\end{abstract}
+
+\section{Introduction}
+The relaxation speed of open quantum systems coupled to thermal reservoirs governs quantum refrigeration, state initialization, and dissipative computing. In the Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) formalism \cite{Lindblad1976}, relaxation toward the unique steady state $\rho_{\text{th}}$ is expanded across biorthogonal right and left eigenmodes of the Liouvillian superoperator $\mathcal{L}$, with asymptotic decay governed by the spectral gap $-\mathrm{Re}(\lambda_1)$. Carollo, Lasanta, and Lesanovsky \cite{Carollo2021} demonstrated that applying an entropy-preserving unitary rotation $U$ to eliminate overlap with the slowest mode ($c_1 = \langle\!\langle l_1 | U\rho_0 U^\dagger \rangle\!\rangle = 0$) produces an exponentially accelerated Quantum Mpemba Effect (QME), while symmetry-breaking and entanglement asymmetry frameworks have further generalized anomalous relaxation \cite{Ares2023Entanglement}.
+
+However, for cold thermal baths where $\rho_{\text{th}}$ concentrates near the ground state, the Hermitianized left eigenmode $l_1$ has a heavily skewed spectrum. This raises a fundamental question: \emph{when exact strong QME ($c_1=0$) is forbidden by the spectrum of $\rho_0$, what is the tightest unitary thermalization speedup achievable, and how does non-Markovian memory backflow \cite{Breuer2009Measure} modify the crossing?} We answer this exactly on a three-qubit Heisenberg XXZ spin chain, extending our reproducible scientific computation suite \cite{sahu2026frontier,sahu2026gibbsswarm}.
+
+\section{Model \& Exact Davies Master Equation}
+We consider a three-qubit open-boundary Heisenberg XXZ chain ($d=2^3=8$):
+\begin{equation}
+  H = \frac{\omega_0}{2}\sum_{i=1}^3 \sigma_i^z + J\sum_{i=1}^2 \left(\sigma_i^x \sigma_{i+1}^x + \sigma_i^y \sigma_{i+1}^y + \Delta\,\sigma_i^z \sigma_{i+1}^z\right),
+\end{equation}
+with $\omega_0=1.0$, $J=0.6$, and $\Delta=0.8$. Thermal coupling uses asymmetric boundary spin operators $S_x = \sigma_1^x + 0.65\,\sigma_3^x$ constructing exact global Davies jump operators $L_{ab} = |E_a\rangle\langle E_b|$ with Bose--Einstein detailed-balance rates ($\gamma_0=0.35$, $\beta_{\text{bath}}=2.4$), guaranteeing $\mathcal{L}(\rho_{\text{th}}) = 0$ identically (verified numerically to $\|\mathcal{L}(\rho_{\text{th}})\|_F < 10^{-11}$).
+
+\subsection{Schur--Horn Unitary Bound}
+For a Hermitianized left eigenmode $l_1 = \frac{1}{2}(L_1 + L_1^\dagger)$ with ascending eigenvalues $\mu_1 \le \dots \le \mu_8$ and an initial thermal state $\rho_{\text{hot}}$ with ascending Boltzmann eigenvalues $p_1 \le \dots \le p_8$, the Schur--Horn theorem bounds the achievable slow-mode overlap over all unitaries $U \in \mathrm{SU}(8)$:
+\begin{equation}
+  \sum_{k=1}^8 \mu_k p_{9-k} \;\le\; \mathrm{Tr}\!\left(l_1 U \rho_{\text{hot}} U^\dagger\right) \;\le\; \sum_{k=1}^8 \mu_k p_k.
+\end{equation}
+When $\sum_k \mu_k p_k < 0$, exact cancellation ($c_1 = 0$) is spectrally impossible; instead, $|c_1|$ is minimized uniquely by aligning the largest populations of $\rho_{\text{hot}}$ with the largest eigenvalues of $l_1$ via $U^*_{\text{SH}}$.
+
+\subsection{Non-Markovian Memory Kernel}
+To probe memory effects, we also integrate the time-local master equation $\dot{\rho} = [\mathcal{L}_U + f(t)\mathcal{L}_D]\rho$ using 4th-order Runge--Kutta with the oscillatory kernel
+\begin{equation}
+  f(t) = 1 + \kappa e^{-\eta t}\cos(\omega_m t),
+\end{equation}
+choosing $\kappa=1.85$, $\eta=0.28$, and $\omega_m=2.1$. Transient negativity $f(t)<0$ induces Breuer--Laine--Piilo (BLP) information backflow $\mathcal{N}_{\text{BLP}} = \int_{\dot{D}>0}\dot{D}(\rho_1(t),\rho_2(t))\,dt$ \cite{Breuer2009Measure}.
+
+\section{Results}
+\subsection{Exact Spectrum \& Slow-Mode Suppression}
+Diagonalizing the $64\times64$ Davies Liouvillian yields $\lambda_0=0$ and spectral gap $-\mathrm{Re}(\lambda_1)=0.02144\,\omega_0$ (Fig.~1A). Along the geodesic unitary interpolation $U(s) = \exp(s\log U^*_{\text{SH}})$ for $s \in [0,1]$, the hot state ($\beta_{\text{hot}}=0.35$) reduces its slow-mode overlap monotonically from $|c_1(0)|=0.1430$ to $|c_1(1)|=0.0833$---a $41.76\%$ suppression crossing strictly below the colder state ($\beta_{\text{cold}}=0.60$, $|c_1|=0.0913$; Fig.~1B).
+
+\subsection{Quantum Mpemba Crossings \& Thermalization Speedup}
+Table~1 and Figure~2 confirm the anomalous relaxation hierarchy. Despite starting farther from $\rho_{\text{th}}$ ($D_0=0.7126$ vs.\ $0.6307$ unrotated hot and $0.4999$ cold), the Schur--Horn-rotated hot state overtakes the unrotated hot state at $t_M = 3.78\,\omega_0^{-1}$ in trace distance ($t_S = 2.84\,\omega_0^{-1}$ in relative entropy), overtakes the colder state at $t_C = 51.32\,\omega_0^{-1}$, and reaches $D \le 0.05$ in $36.4\,\omega_0^{-1}$ ($20.5\%$ faster than the unrotated hot state at $45.8\,\omega_0^{-1}$).
+
+\subsection{Non-Markovian Backflow \& Phase Diagram}
+Under the oscillatory kernel, genuine BLP information backflow occurs ($\mathcal{N}_{\text{BLP}} = 2.12\times10^{-3}$) while preserving complete positivity ($\lambda_{\min}(\rho) \ge 1.66\times10^{-5}$; Fig.~3A). The cold-state crossing shifts slightly earlier to $t_C^{\text{NM}} = 51.20\,\omega_0^{-1}$. Notably, the optimal endpoint $s^*=1.0$ achieves pure population reshuffling with vanishing energy-basis coherence ($C_{l_1} = 2.52\times10^{-12}$), while intermediate geodesic states (e.g.\ $s=0.5$, Fig.~3B) carry transient coherence that decays alongside energy variance $\mathrm{Var}(H)$. Figure~4 maps crossing time $t_M$ across $(\beta_{\text{hot}}, s)$, demonstrating faster crossings at higher initial temperatures ($\beta_{\text{hot}}=0.15$: $t_M \approx 2.7\,\omega_0^{-1}$).
+
+\section{Conclusion \& Reproducibility}
+We prove and numerically verify a tight Schur--Horn unitary bound governing the Quantum Mpemba Effect in a cold-bath interacting Heisenberg spin chain, demonstrating $41.8\%$ slow-mode suppression, dual crossings against both hot and cold references, and verified non-Markovian BLP information backflow. All Python source code, 4 passing \texttt{pytest} physics checks, CSV/JSON telemetry, and vector figures are openly archived at \url{https://github.com/subratsahu3/qmpemba-paper}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

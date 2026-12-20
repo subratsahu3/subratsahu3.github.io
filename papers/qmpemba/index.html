@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schur-Horn Unitary Bounds on the Quantum Mpemba Effect | Subrat Sahu</title>
+  <meta name="description" content="Quantum physics research paper by Subrat Sahu (@subratsahu3): Exact 64x64 Davies Liouvillian spectrum, Schur-Horn unitary bounds on the Quantum Mpemba Effect, and non-Markovian BLP information backflow." />
+  <meta name="author" content="Subrat Sahu" />
+  <link rel="canonical" href="https://subratsahu3.github.io/papers/qmpemba/" />
+  <link rel="icon" type="image/png" href="../../profile.png" />
+
+  <meta name="citation_title" content="Schur-Horn Unitary Bounds on the Quantum Mpemba Effect and Non-Markovian Memory Acceleration in Interacting Spin Chains" />
+  <meta name="citation_author" content="Sahu, Subrat" />
+  <meta name="citation_publication_date" content="2026/12/20" />
+  <meta name="citation_author_orcid" content="0009-0003-4409-1389" />
+  <meta name="citation_pdf_url" content="https://subratsahu3.github.io/papers/qmpemba/QMpemba_NonMarkovian_SpinChain_2026.pdf" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_keywords" content="quantum Mpemba effect; Lindblad master equation; Davies generator; Schur-Horn theorem; non-Markovianity; spin chains" />
+
+  <style>
+    :root { --bg: #0b0d14; --card: #11141c; --raised: #1a1e28; --hairline: rgba(238,240,245,0.08); --hairline-strong: rgba(238,240,245,0.16); --text: #eef0f5; --text-secondary: #a3a9b8; --text-muted: #7a8296; --accent: #7c3aed; --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', Consolas, monospace; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.6; padding: 24px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .brand { color: var(--text); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 10px; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--hairline-strong); object-fit: cover; }
+    .brand-handle { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+    .card { background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px; }
+    .section-index { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+    .index-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--accent); display: inline-block; }
+    h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 500; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .meta { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+    .lead { color: var(--text-secondary); margin-bottom: 18px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .metric { background: var(--raised); border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; }
+    .metric strong { display: block; font-size: 18px; color: #fff; margin-bottom: 4px; }
+    .metric span { font-size: 12px; color: var(--text-muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--hairline-strong); background: var(--raised); color: var(--text); text-decoration: none; font-size: 13px; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+    pre { background: #07090f; border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; font-family: var(--mono); font-size: 12px; overflow-x: auto; color: #cbd5e1; }
+    .fig-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+    .fig-grid img { width: 100%; border-radius: 10px; border: 1px solid var(--hairline); background: #fff; }
+    .pdf-frame { width: 100%; height: 760px; border: 1px solid var(--hairline); border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="../../" class="brand">
+        <img src="../../profile.png" alt="Subrat Sahu" />
+        <span>Subrat Sahu</span>
+        <span class="brand-handle">@subratsahu3</span>
+      </a>
+      <div class="btn-row" style="margin:0;">
+        <a href="../" class="btn">All Papers</a>
+        <a href="https://github.com/subratsahu3/qmpemba-paper" target="_blank" rel="noopener" class="btn">GitHub Repo</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="section-index"><span class="index-dot"></span><span>Preprint &middot; December 20, 2026</span></div>
+      <h1>Schur&ndash;Horn Unitary Bounds on the Quantum Mpemba Effect and Non-Markovian Memory Acceleration in Interacting Spin Chains</h1>
+      <div class="meta">Subrat Sahu (subratsahu195@gmail.com) &middot; Department of Chemistry, Remuna Degree College (Fakir Mohan University) &middot; ORCID 0009-0003-4409-1389</div>
+      <p class="lead">
+        Using an exact 64&times;64 detailed-balance Davies Liouvillian on a 3-qubit Heisenberg XXZ spin chain (&beta;<sub>bath</sub>=2.4), we establish a tight Schur&ndash;Horn unitary bound on the Quantum Mpemba Effect when exact zero slow-mode overlap is spectrally forbidden. The optimal unitary suppresses |<em>c</em><sub>1</sub>| by 41.76%, yields dual crossings against both unrotated hot and colder states, accelerates thermalization to <em>D</em>&le;0.05 by 20.5%, and exhibits verified non-Markovian BLP information backflow.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><strong>41.76% lower |c<sub>1</sub>|</strong><span>0.1430 &rarr; 0.0833 (below cold 0.0913)</span></div>
+        <div class="metric"><strong>t<sub>M</sub>=3.78 / t<sub>C</sub>=51.32</strong><span>Crossings vs. hot &amp; cold (&omega;<sub>0</sub><sup>&minus;1</sup>)</span></div>
+        <div class="metric"><strong>20.5% faster cooling</strong><span>36.4 vs. 45.8 &omega;<sub>0</sub><sup>&minus;1</sup> to D&le;0.05</span></div>
+        <div class="metric"><strong>N<sub>BLP</sub> = 2.12e-3</strong><span>Verified memory backflow (&lambda;<sub>min</sub>&ge;1.66e-5)</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="QMpemba_NonMarkovian_SpinChain_2026.pdf" target="_blank" rel="noopener" class="btn primary">Open Full PDF (3 Pages)</a>
+        <a href="https://github.com/subratsahu3/qmpemba-paper" target="_blank" rel="noopener" class="btn">Source &amp; Benchmarks</a>
+        <a href="paper.tex" download class="btn">Download .tex</a>
+        <a href="references.bib" download class="btn">Download .bib</a>
+        <a href="https://orcid.org/0009-0003-4409-1389" target="_blank" rel="noopener" class="btn">ORCID 0009-0003-4409-1389</a>
+        <button type="button" class="btn" id="copy-bib-btn" onclick="copyBibtex()">Copy BibTeX</button>
+      </div>
+
+      <pre id="bib">@misc{sahu2026qmpemba,
+  title  = {Schur-Horn Unitary Bounds on the Quantum Mpemba Effect and Non-Markovian Memory Acceleration in Interacting Spin Chains},
+  author = {Sahu, Subrat},
+  year   = {2026},
+  month  = {December},
+  url    = {https://subratsahu3.github.io/papers/qmpemba/},
+  note   = {Code and data: https://github.com/subratsahu3/qmpemba-paper}
+}</pre>
+    </section>
+
+    <section class="card">
+      <div class="section-index"><span class="index-dot"></span><span>01 &middot; Exact Figures</span></div>
+      <div class="fig-grid">
+        <img src="figures/fig1_liouvillian_and_overlap.svg" alt="Figure 1: Davies Liouvillian Spectrum and Schur-Horn Suppression" />
+        <img src="figures/fig2_quantum_mpemba_crossing.svg" alt="Figure 2: Quantum Mpemba Crossings" />
+        <img src="figures/fig3_nonmarkovian_and_coherence.svg" alt="Figure 3: Non-Markovian Backflow and Coherence" />
+        <img src="figures/fig4_mpemba_phase_map.svg" alt="Figure 4: Quantum Mpemba Phase Diagram" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-index"><span class="index-dot"></span><span>02 &middot; Inline PDF Viewer</span></div>
+      <embed src="QMpemba_NonMarkovian_SpinChain_2026.pdf" type="application/pdf" class="pdf-frame" />
+    </section>
+  </div>
+
+  <script>
+    function copyBibtex() {
+      const btn = document.getElementById('copy-bib-btn');
+      const text = document.getElementById('bib').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
+        }).catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>
