@@ -1,0 +1,16 @@
+{
+  "name": "Subrat Sahu (subratsahu3)",
+  "short_name": "Subrat Sahu",
+  "description": "Official portfolio, research preprints, and interactive systems lab of Subrat Sahu (@subratsahu3).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030306",
+  "theme_color": "#030306",
+  "icons": [
+    {
+      "src": "/profile.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

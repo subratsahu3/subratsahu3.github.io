@@ -14,6 +14,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify pure-ASCII sitemap.xml, JSON-LD blocks, and robots.txt
+      - name: Verify sitemap.xml, feed.xml, JSON-LD blocks, canonicals, and robots.txt
         run: |
-          python -c "import xml.etree.ElementTree as ET, re, json, pathlib; ET.parse('sitemap.xml'); raw=pathlib.Path('sitemap.xml').read_bytes(); assert all(b < 128 for b in raw), 'sitemap must be ASCII'; pat=re.compile(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', re.S); blocks=[json.loads(m) for p in ('index.html','papers/index.html') for m in pat.findall(pathlib.Path(p).read_text(encoding='utf-8'))]; assert len(blocks) >= 2; assert pathlib.Path('robots.txt').exists(); print(f'SEO validation passed ({len(blocks)} JSON-LD graphs)')"
+          python - <<'EOF'
+          import xml.etree.ElementTree as ET, re, json, pathlib
+          ET.parse('sitemap.xml')
+          ET.parse('feed.xml')
+          ET.parse('opensearch.xml')
+          json.loads(pathlib.Path('site.webmanifest').read_text(encoding='utf-8'))
+          raw = pathlib.Path('sitemap.xml').read_bytes()
+          assert all(b < 128 for b in raw), 'sitemap.xml must be pure ASCII'
+          assert b'subratsahu.me' in raw and b'subratsahu3.github.io' not in raw, 'sitemap must use canonical subratsahu.me'
+          robots = pathlib.Path('robots.txt').read_text(encoding='utf-8')
+          assert 'https://subratsahu.me/sitemap.xml' in robots, 'robots.txt sitemap mismatch'
+          pages = ('index.html', 'papers/index.html', 'papers/qmpemba/index.html', 'papers/gibbsswarm/index.html', 'systems/index.html', 'shiroe/index.html')
+          pat = re.compile(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', re.S)
+          blocks = []
+          for p in pages:
+              html = pathlib.Path(p).read_text(encoding='utf-8')
+              assert 'https://subratsahu3.github.io' not in html, f'Legacy github.io URL found in {p}'
+              found = [json.loads(m) for m in pat.findall(html)]
+              assert found, f'Missing JSON-LD in {p}'
+              blocks.extend(found)
+          assert pathlib.Path('CNAME').read_text(encoding='utf-8').strip() == 'subratsahu.me'
+          assert pathlib.Path('google682e7bb3c52a5c4f.html').exists()
+          print(f'SEO validation passed ({len(blocks)} JSON-LD graphs across {len(pages)} pages)')
+          EOF

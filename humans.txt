@@ -1,11 +1,13 @@
 /* TEAM */
 Creator & Architect: Subrat Sahu (@subratsahu3)
-Site: https://subratsahu3.github.io/
+Site: https://subratsahu.me/
 GitHub: https://github.com/subratsahu3
 LinkedIn: https://www.linkedin.com/in/subratsahu3
+ORCID: https://orcid.org/0009-0003-4409-1389
+Google Scholar: https://scholar.google.com/citations?user=e9-qdiUAAAAJ&hl=en
 PyPI: https://pypi.org/project/speclab-spectrum-analyzer/
 Location: Baliapal, Odisha, India
 
 /* SITE */
-Last update: 2026-12-05
-Standards: HTML5, CSS3, Schema.org JSON-LD, WebAudio API, HiDPI Canvas
+Last update: 2026-12-28
+Standards: HTML5, CSS3, Schema.org JSON-LD, Highwire Press Citations, RSS 2.0, OpenSearch, IndexNow, WebAudio API, HiDPI Canvas

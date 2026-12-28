@@ -1,0 +1,59 @@
+# Subrat Sahu (@subratsahu3) — Complete Entity & Research Index
+
+Canonical Domain: https://subratsahu.me/
+Alternate Legacy URL: https://subratsahu3.github.io/ (301 redirects to https://subratsahu.me/)
+Sitemap: https://subratsahu.me/sitemap.xml
+RSS Feed: https://subratsahu.me/feed.xml
+Resume: https://subratsahu.me/Subrat_Sahu_Resume.pdf
+Profile Image: https://subratsahu.me/profile.png
+Contact: subratsahu195@gmail.com
+
+## Biography
+Subrat Sahu (online handle `subratsahu3`, also known as "The Villain in Mask") is an Indian AI Systems Architect, scientific computing researcher, PyPI maintainer, and open-source developer based in Baliapal, Odisha, India. He studies at Fakir Mohan (FM) University, Baleswar (Department of Chemistry, Remuna Degree College). His work bridges physical chemistry, quantum non-Markovian dynamics, chemical reaction network theory, deterministic client-side simulation, and production-grade multi-agent AI orchestration.
+
+## Persistent Identifiers & Verified Profiles
+- ORCID: https://orcid.org/0009-0003-4409-1389 (`0009-0003-4409-1389`)
+- Google Scholar: https://scholar.google.com/citations?user=e9-qdiUAAAAJ&hl=en
+- GitHub: https://github.com/subratsahu3
+- LinkedIn: https://www.linkedin.com/in/subratsahu3
+- PyPI: https://pypi.org/project/speclab-spectrum-analyzer/
+- DEV Community: https://dev.to/subratsahu3 | https://dev.to/subratlabs
+- Instagram: https://www.instagram.com/subratsahu_3/
+- Research Portal (Vercel): https://subrat-sahu-research.vercel.app/
+
+## Preprints & Peer-Inspectable Research
+1. **Schur-Horn Unitary Bounds on the Quantum Mpemba Effect and Non-Markovian Memory Acceleration in Interacting Spin Chains** (December 20, 2026)
+   - HTML: https://subratsahu.me/papers/qmpemba/
+   - PDF: https://subratsahu.me/papers/qmpemba/QMpemba_NonMarkovian_SpinChain_2026.pdf
+   - DOI: https://doi.org/10.5281/zenodo.25453598
+   - Source: https://github.com/subratsahu3/qmpemba-paper
+   - Summary: Exact 64x64 detailed-balance Davies Liouvillian on a 3-qubit Heisenberg XXZ spin chain establishing tight Schur-Horn unitary bounds (41.76% lower |c1|, dual crossings, 20.5% faster thermalization, verified BLP information backflow N_BLP = 2.12e-3).
+
+2. **Thermodynamic and Chemical-Reaction-Network Consensus in Autonomous Multi-Agent AI Swarms: Gibbs Free-Energy Minimization, Le Chatelier Perturbation Resilience, and Stochastic Gillespie Benchmarks** (December 16, 2026)
+   - HTML: https://subratsahu.me/papers/gibbsswarm/
+   - PDF: https://subratsahu.me/papers/gibbsswarm/GibbsSwarm_Thermodynamic_Consensus_2026.pdf
+   - DOI: https://doi.org/10.5281/zenodo.25294988
+   - Source: https://github.com/subratsahu3/gibbsswarm-paper
+   - Summary: Models multi-agent AI pools as reacting chemical species in an open chemostat using Boltzmann chemical-potential weights and Hill-type allosteric contention inhibition (99.45% completion, 1.36 s mean latency, 3.71 s p95 tail latency, 10.75% waste across 40 Monte Carlo trials).
+
+3. **Zero-Backend Deterministic Scientific Simulation Workbenches: Mathematical Formulation and Client-Side Benchmarks Across Acoustic Levitation, Neuromorphic Mycelial Networks, and Orbital Battery Twins** (December 6, 2026)
+   - HTML: https://subratsahu.me/papers/
+   - PDF: https://subratsahu.me/papers/Frontier_Science_Workbenches_2026.pdf
+   - DOI: https://doi.org/10.5281/zenodo.25093272
+   - Source: https://github.com/subratsahu3/frontier-science-paper
+   - Summary: Formalizes and benchmarks nine zero-backend deterministic TypeScript scientific simulation workbenches executing within a 16.67 ms (60 Hz) interactive frame budget.
+
+4. **Morphogenetic Reservoir Computing at the Turing-Chaos Edge: Self-Tuning Reaction-Diffusion Computation** (December 8, 2026)
+   - HTML: https://subrat-sahu-research.vercel.app/turing-reservoir.html
+   - DOI: https://doi.org/10.5281/zenodo.24982347
+
+5. **Thermodynamic Ollivier-Ricci Flow: Breaking the Efficiency-Fragility Trade-off in Self-Organizing Transport Networks** (December 7, 2026)
+   - HTML: https://subrat-sahu-research.vercel.app/
+   - DOI: https://doi.org/10.5281/zenodo.24942132
+
+## Technical Focus & Domains
+- Multi-Agent AI Orchestration, Evaluation & Flight Recording (`agentops-platform`, `traceforge-ai`, `prompt-ci`, `ai-slop-lint`)
+- Scientific Computing, IR/Raman/FTIR/UV-Vis Spectroscopy (`speclab-spectrum-analyzer` on PyPI, `sci-prism`, `ftir-spectral-analysis`, `hplc-chromatography-lab`)
+- Distributed Systems & Algorithms (`context-mux`, `adaptive-pid`, `compact-mmr`, `nano-hnsw`, `coalesce-mux`, `deterministic-chaos`, `delta-crdt`, `schema-drift`, `heap-sentinel`, `ephemeral-ring`)
+- Physics & Simulation (`ergo-engine`, `astro-gravity-lab`, `comp-physics-lab`, `applied-physics-lab`, `quantum-matter-lab`, `qmed-quantum-lab`, `isomorph`)
+- Security & Forensics (`shiroe`, `phantasm-mesh`, `dns-oracle`, `lockfile-xray`, `canary-pixels`, `shamir-deadman`, `env-contract-guard`)

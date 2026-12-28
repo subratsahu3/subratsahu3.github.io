@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Subrat Sahu (subratsahu3) - Research &amp; Systems</title>
+    <link>https://subratsahu.me/</link>
+    <description>Official updates, research preprints, and open-source systems by Subrat Sahu (@subratsahu3).</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 28 Dec 2026 17:00:00 +0000</lastBuildDate>
+    <atom:link href="https://subratsahu.me/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Schur-Horn Unitary Bounds on the Quantum Mpemba Effect</title>
+      <link>https://subratsahu.me/papers/qmpemba/</link>
+      <guid isPermaLink="true">https://subratsahu.me/papers/qmpemba/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Exact 64x64 Davies Liouvillian spectrum on a 3-qubit Heisenberg XXZ spin chain establishing tight Schur-Horn unitary bounds on the Quantum Mpemba Effect. DOI: 10.5281/zenodo.25453598.</description>
+    </item>
+    <item>
+      <title>GibbsSwarm: Thermodynamic and CRN Consensus in Multi-Agent AI Swarms</title>
+      <link>https://subratsahu.me/papers/gibbsswarm/</link>
+      <guid isPermaLink="true">https://subratsahu.me/papers/gibbsswarm/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Thermodynamic and Chemical-Reaction-Network consensus in autonomous multi-agent AI swarms with Gibbs free-energy minimization and Gillespie SSA benchmarks. DOI: 10.5281/zenodo.25294988.</description>
+    </item>
+    <item>
+      <title>Zero-Backend Deterministic Scientific Simulation Workbenches</title>
+      <link>https://subratsahu.me/papers/</link>
+      <guid isPermaLink="true">https://subratsahu.me/papers/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Mathematical formulation and client-side TypeScript benchmarks across nine deterministic scientific simulation workbenches. DOI: 10.5281/zenodo.25093272.</description>
+    </item>
+    <item>
+      <title>Neural Systems Lab - 10 Core Architectures</title>
+      <link>https://subratsahu.me/systems/</link>
+      <guid isPermaLink="true">https://subratsahu.me/systems/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Interactive live showcase covering ContextMux, AdaptivePID, CompactMMR, NanoHNSW, CoalesceMux, DeterministicChaos, DeltaCRDT, SchemaDrift, HeapSentinel, and EphemeralRing.</description>
+    </item>
+    <item>
+      <title>SHEROE-BBX Autonomous Security &amp; Triage Suite</title>
+      <link>https://subratsahu.me/shiroe/</link>
+      <guid isPermaLink="true">https://subratsahu.me/shiroe/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Autonomous security and vulnerability triage suite engineered by Subrat Sahu (subratsahu3).</description>
+    </item>
+    <item>
+      <title>Ergo Engine - 3D WebGL Kerr Black Hole Simulator</title>
+      <link>https://subratsahu.me/ergo-engine/</link>
+      <guid isPermaLink="true">https://subratsahu.me/ergo-engine/</guid>
+      <pubDate>Sun, 27 Dec 2026 14:16:19 +0000</pubDate>
+      <description>3D WebGL GPU ray-marched Kerr black hole simulator with real geodesics, Doppler beaming, Blandford-Znajek jets, and Penrose energy harvester.</description>
+    </item>
+  </channel>
+</rss>
