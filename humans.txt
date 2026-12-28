@@ -3,6 +3,8 @@ Creator & Architect: Subrat Sahu (@subratsahu3)
 Site: https://subratsahu.me/
 GitHub: https://github.com/subratsahu3
 LinkedIn: https://www.linkedin.com/in/subratsahu3
+Freelancer: https://www.freelancer.com/u/subratsahu3
+Semantic Scholar: https://www.semanticscholar.org/author/Subrat-Sahu/2603849269
 ORCID: https://orcid.org/0009-0003-4409-1389
 Google Scholar: https://scholar.google.com/citations?user=e9-qdiUAAAAJ&hl=en
 PyPI: https://pypi.org/project/speclab-spectrum-analyzer/
