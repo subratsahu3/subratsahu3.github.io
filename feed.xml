@@ -49,5 +49,12 @@
       <pubDate>Sun, 27 Dec 2026 14:16:19 +0000</pubDate>
       <description>3D WebGL GPU ray-marched Kerr black hole simulator with real geodesics, Doppler beaming, Blandford-Znajek jets, and Penrose energy harvester.</description>
     </item>
+    <item>
+      <title>3D Crystal Portfolio (Cloudflare Workers Edge Edition)</title>
+      <link>https://subratsahu3-portfolio.edge-node-6eade761.workers.dev/</link>
+      <guid isPermaLink="true">https://subratsahu3-portfolio.edge-node-6eade761.workers.dev/</guid>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+      <description>Interactive 3D crystal portfolio of Subrat Sahu (@subratsahu3) featuring SpecLab (PyPI), AgentOps, ISOMORPH, and research preprints, deployed on Cloudflare Workers.</description>
+    </item>
   </channel>
 </rss>

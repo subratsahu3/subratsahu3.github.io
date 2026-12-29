@@ -9,6 +9,7 @@
 - **Location**: Baliapal, Odisha, India (Available for remote global roles)
 - **Education**: Fakir Mohan (FM) University, Baleswar (Department of Chemistry, Remuna Degree College)
 - **Official Website**: https://subratsahu.me/
+- **3D Crystal Portfolio (Cloudflare Workers)**: https://subratsahu3-portfolio.edge-node-6eade761.workers.dev/
 - **Profile Image**: https://subratsahu.me/profile.png
 - **Resume (PDF)**: https://subratsahu.me/Subrat_Sahu_Resume.pdf
 - **RSS Feed**: https://subratsahu.me/feed.xml
