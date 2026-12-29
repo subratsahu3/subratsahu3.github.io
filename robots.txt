@@ -1,7 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /.env
+Disallow: /.git
+Disallow: /wp-admin
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin
+Disallow: /cgi-bin/
 
-# Major Search Engines
+# Major Search Engines (Allowed)
 User-agent: Googlebot
 Allow: /
 
@@ -29,7 +36,10 @@ Allow: /
 User-agent: MojeekBot
 Allow: /
 
-# AI Search & Answer Engines
+User-agent: SeznamBot
+Allow: /
+
+# AI Search & Answer Engines (Allowed)
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -53,6 +63,55 @@ Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
+
+# Aggressive Scrapers, Spam Crawlers & Site Rippers (Blocked)
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: MegaIndex.ru
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: MauiBot
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: SiteSnagger
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
 
 Host: subratsahu.me
 Sitemap: https://subratsahu.me/sitemap.xml
