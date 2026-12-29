@@ -22,7 +22,7 @@ Subrat Sahu (online handle `subratsahu3`, also known as "The Villain in Mask") i
 - DEV Community: https://dev.to/subratsahu3 | https://dev.to/subratlabs
 - Instagram: https://www.instagram.com/subratsahu_3/
 - Research Portal (Vercel): https://subrat-sahu-research.vercel.app/
-- 3D Crystal Portfolio (Cloudflare Workers): https://subratsahu3-portfolio.edge-node-6eade761.workers.dev/
+- 3D Crystal Portfolio (Cloudflare Workers): https://3d.subratsahu.me/
 
 ## Preprints & Peer-Inspectable Research
 1. **Schur-Horn Unitary Bounds on the Quantum Mpemba Effect and Non-Markovian Memory Acceleration in Interacting Spin Chains** (December 20, 2026)
