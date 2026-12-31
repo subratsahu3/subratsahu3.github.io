@@ -2209,6 +2209,78 @@
         </div>
       </div>
 
+      <div class="feature-row">
+        <div>
+          <h3 class="proj-title">MORPHO-LOOP <em>Swarm</em></h3>
+          <div class="proj-lead">Zero-Camera, Self-Healing Tensegrity Soft Robot.</div>
+          <p class="proj-desc">A 12-node closed-loop soft robot driven by neighbor-coupled Kuramoto CPG oscillators with an antipodal chord to eliminate twisted states. Morphs between Roll, Crawl, Bridge, and Grasp, and self-heals around severed actuators in 0.02 s.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Robotics</span>
+            <span class="proj-tag">ESP32-S3</span>
+            <span class="proj-tag">MuJoCo MJCF</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://subratsahu3.github.io/morpho-loop/" target="_blank" class="btn-pill primary">Launch Live Sim ↗</a>
+            <a href="https://github.com/subratsahu3/morpho-loop" target="_blank" class="btn-pill">Source &amp; Firmware ↗</a>
+          </div>
+        </div>
+        <div class="feature-mockup">
+          <div class="laptop-screen">
+            <div style="display:flex; justify-content:space-between; color:#22d3ee; margin-bottom:10px;">
+              <span>● morpho-loop v2.0</span>
+              <span>SYNC R = 1.00</span>
+            </div>
+            <svg viewBox="0 0 360 120" width="100%" style="display:block;">
+              <circle cx="180" cy="60" r="42" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2.2"/>
+              <circle cx="180" cy="60" r="7" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+              <line x1="180" y1="60" x2="222" y2="60" stroke="#38bdf8" stroke-width="1.2" opacity="0.6"/>
+              <line x1="180" y1="60" x2="180" y2="18" stroke="#38bdf8" stroke-width="1.2" opacity="0.6"/>
+              <line x1="180" y1="60" x2="138" y2="60" stroke="#38bdf8" stroke-width="1.2" opacity="0.6"/>
+              <line x1="180" y1="60" x2="180" y2="102" stroke="#38bdf8" stroke-width="1.2" opacity="0.6"/>
+              <circle cx="222" cy="60" r="4.5" fill="#22d3ee"/>
+              <circle cx="180" cy="18" r="4.5" fill="#34d399"/>
+              <circle cx="138" cy="60" r="4.5" fill="#22d3ee"/>
+              <circle cx="180" cy="102" r="4.5" fill="#fbbf24"/>
+            </svg>
+            <div style="color:#94a3b8; margin-top:4px;">Recovery: 0.02 s after triple-node fault · 12/12 Kuramoto oscillators</div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div>
+          <h3 class="proj-title">ERGO-ENGINE <em>3D</em></h3>
+          <div class="proj-lead">GPU Ray-Marched Kerr Black Hole &amp; Penrose Harvester.</div>
+          <p class="proj-desc">Real-time WebGL GLSL null-geodesic ray tracer featuring Lense–Thirring frame-dragging, Doppler-beamed volumetric plasma, Blandford–Znajek polar jets, exact ISCO(a*), and 3 interactive rotatable 3D GR scientific graphs.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">WebGL GLSL</span>
+            <span class="proj-tag">Kerr Metric</span>
+            <span class="proj-tag">3D Graphs</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://subratsahu3.github.io/ergo-engine/" target="_blank" class="btn-pill primary">Launch 3D Black Hole ↗</a>
+            <a href="https://github.com/subratsahu3/ergo-engine" target="_blank" class="btn-pill">Source &amp; Verifier ↗</a>
+          </div>
+        </div>
+        <div class="feature-mockup">
+          <div class="laptop-screen">
+            <div style="display:flex; justify-content:space-between; color:#fbbf24; margin-bottom:10px;">
+              <span>● ergo-engine v3.5 3d</span>
+              <span>MAX η = 29.3%</span>
+            </div>
+            <svg viewBox="0 0 360 120" width="100%" style="display:block;">
+              <ellipse cx="180" cy="60" rx="115" ry="18" fill="none" stroke="#f59e0b" stroke-width="5" opacity="0.45"/>
+              <ellipse cx="180" cy="60" rx="82" ry="12" fill="none" stroke="#fde68a" stroke-width="2.5" opacity="0.7"/>
+              <line x1="180" y1="6" x2="180" y2="114" stroke="#a78bfa" stroke-width="2.2" opacity="0.55"/>
+              <circle cx="180" cy="60" r="24" fill="#000" stroke="#fef08a" stroke-width="2"/>
+            </svg>
+            <div style="color:#94a3b8; margin-top:4px;">a* = 0.920 · r+ = 1.39 M · ISCO = 2.18 M · Blandford–Znajek jets</div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+      </div>
+
       <div class="repo-controls">
         <input type="text" id="repo-search" class="glass-field" placeholder="Search all GitHub repositories by keyword or language..." oninput="filterRepos()" />
         <button class="q-chip active" style="padding:8px 14px; font-size:0.76rem;" onclick="setFilter('all', this)">ALL</button>
